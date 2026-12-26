@@ -25,6 +25,7 @@ namespace o2g.Events.CallCenterRealtimeNS
     /// <summary>
     /// <c>QueueType</c> represents the possible type of queue in a realtime event.
     /// </summary>
+    [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: QueueType.Unknown)]
     public enum QueueType
     {
         /// <summary>

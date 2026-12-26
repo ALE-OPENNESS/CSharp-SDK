@@ -19,6 +19,7 @@
 
 
 using o2g.Types.CommonNS;
+using System.Text.Json.Serialization;
 
 namespace o2g.Events.CallCenterRealtimeNS
 {
@@ -59,6 +60,10 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// Gets the number of withdrawn agents.
         /// </summary>
         public int NbOfWithdrawnAgents { get; init; }
+
+        // Spelling used by the O2G documentation
+        [JsonInclude, JsonPropertyName("nbOfWidthdrawnAgents")]
+        internal int NbOfWithdrawnAgentsAlias { init => NbOfWithdrawnAgents = value; }
 
         /// <summary>
         /// Gets the number of agents currently in private call.
@@ -169,6 +174,10 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// Gets the longest waiting time in queues serving this processing group.
         /// </summary>
         public int QueuesLongestWaitingTime { get; init; }
+
+        // Spelling used by the O2G documentation
+        [JsonInclude, JsonPropertyName("queuesLonguestWaitingTime")]
+        internal int QueuesLongestWaitingTimeAlias { init => QueuesLongestWaitingTime = value; }
 
         /// <summary>
         /// Gets the CCD key.

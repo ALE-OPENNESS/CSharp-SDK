@@ -356,7 +356,7 @@ namespace o2g.Internal.Rest
 
         public async Task<bool> RequestSnapshotAsync(string loginName = null)
         {
-            Uri uriPost = uri.Append("state/snapshot");
+            Uri uriPost = uri.Append("state", "snapshot");
             if (loginName != null)
             {
                 uriPost = uriPost.AppendQuery("loginName", loginName);

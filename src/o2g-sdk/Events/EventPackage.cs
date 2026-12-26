@@ -100,5 +100,17 @@ namespace o2g.Events
         /// </summary>
         /// <seealso cref="IPbxManagement"/>
         public static EventPackage PbxManagement { get { return new EventPackage("pbxManagement"); } }
+
+        /// <summary>
+        /// The event package value to subscribe to call center realtime events.
+        /// </summary>
+        /// <seealso cref="ICallCenterRealtime"/>
+        public static EventPackage Rti { get { return new EventPackage("rti"); } }
+
+        /// <summary>
+        /// The event package value to subscribe to call center statistics events.
+        /// </summary>
+        /// <seealso cref="ICallCenterStatistics"/>
+        public static EventPackage AcdStatistics { get { return new EventPackage("acdstats"); } }
     }
 }

@@ -40,6 +40,7 @@ namespace o2g
     /// <para>
     /// Typical usage sequence:
     /// <list type="number">
+    ///   <item>Subscribe to the realtime events with <see cref="Subscription.IBuilder.AddCallCenterRealtimeEvents"/>.</item>
     ///   <item>Build an <see cref="RtiFilter"/> specifying which objects and attributes to monitor.</item>
     ///   <item>Create an <see cref="RtiContext"/> with the filter and the desired notification frequency.</item>
     ///   <item>Set the context with <see cref="SetContextAsync"/>.</item>

@@ -32,7 +32,8 @@ namespace o2g.Types.CallCenterRealtimeNS
         /// <summary>
         /// Gets a value indicating whether this RTI context is currently active.
         /// </summary>
-        public bool IsActive { get; private set; }
+        [JsonPropertyName("active")]
+        public bool IsActive { get; }
 
         /// <summary>
         /// Gets the observation period in number of minutes.
@@ -97,6 +98,16 @@ namespace o2g.Types.CallCenterRealtimeNS
             ObservationPeriod = observationPeriod;
             NotificationFrequency = notificationFrequency;
             Filter = filter;
+        }
+
+        // Context received from the server: its values are not checked
+        [JsonConstructor]
+        internal RtiContext(bool isActive, int observationPeriod, int notificationFrequency, RtiFilter filter)
+        {
+            IsActive = isActive;
+            ObservationPeriod = observationPeriod;
+            NotificationFrequency = notificationFrequency;
+            Filter = filter ?? new RtiFilter();
         }
     }
 }

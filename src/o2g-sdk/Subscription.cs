@@ -19,6 +19,7 @@
 using o2g.Events;
 using o2g.Events.CallCenterAgent;
 using o2g.Events.CallCenterPilot;
+using o2g.Events.CallCenterRealtimeNS;
 using o2g.Events.CommunicationLog;
 using o2g.Events.EventSummary;
 using o2g.Events.Maintenance;
@@ -407,6 +408,48 @@ namespace o2g
             /// </para>
             /// </remarks>
             IBuilder AddCallCenterPilotEvents(string[] ids = null);
+
+            /// <summary>
+            /// Add the call center realtime events to this subscription.
+            /// </summary>
+            /// <returns>
+            /// The <see cref="IBuilder"/> object to chain the build.
+            /// </returns>
+            /// <remarks>
+            /// <para>
+            /// The following events associated to the <see cref="ICallCenterRealtime"/> service are added to the subscription:
+            /// <list type="bullet">
+            /// <item><description><see cref="OnAgentRtiChangedEvent"/></description></item>
+            /// <item><description><see cref="OnPilotRtiChangedEvent"/></description></item>
+            /// <item><description><see cref="OnQueueRtiChangedEvent"/></description></item>
+            /// <item><description><see cref="OnPGAgentRtiChangedEvent"/></description></item>
+            /// <item><description><see cref="OnPGOtherRtiChangedEvent"/></description></item>
+            /// </list>
+            /// </para>
+            /// <para>
+            /// The session must have been opened by an administrator. Subscribing to the call center realtime events
+            /// requires having a <b>CONTACTCENTER_SVCS</b> license.
+            /// </para>
+            /// </remarks>
+            IBuilder AddCallCenterRealtimeEvents();
+
+            /// <summary>
+            /// Add the call center statistics events to this subscription.
+            /// </summary>
+            /// <returns>
+            /// The <see cref="IBuilder"/> object to chain the build.
+            /// </returns>
+            /// <remarks>
+            /// <para>
+            /// This subscription is required to get statistics as a file, with <see cref="ICallCenterStatistics.GetDayFileDataAsync"/>
+            /// or <see cref="ICallCenterStatistics.GetDaysFileDataAsync"/>.
+            /// </para>
+            /// <para>
+            /// The session must have been opened by an administrator. Subscribing to the call center statistics events
+            /// requires having a <b>CONTACTCENTER_SVCS</b> license.
+            /// </para>
+            /// </remarks>
+            IBuilder AddCallCenterStatisticsEvents();
 
             /// <summary>
             /// Add the pbx management events to this subscription.

@@ -28,11 +28,20 @@ namespace o2g.Types.CallCenterRealtimeNS
     /// </summary>
     public class RtiFilter
     {
-        private AgentRtiFilter _agentFilter;
-        private PilotRtiFilter _pilotFilter;
-        private QueueRtiFilter _queueFilter;
-        private AgentProcessingGroupRtiFilter _agentProcessingGroupFilter;
-        private OtherProcessingGroupRtiFilter _otherProcessingGroupFilter;
+        [JsonInclude, JsonPropertyName("agentFilter")]
+        internal AgentRtiFilter AgentFilter { get; set; }
+
+        [JsonInclude, JsonPropertyName("pilotFilter")]
+        internal PilotRtiFilter PilotFilter { get; set; }
+
+        [JsonInclude, JsonPropertyName("queueFilter")]
+        internal QueueRtiFilter QueueFilter { get; set; }
+
+        [JsonInclude, JsonPropertyName("pgAgentFilter")]
+        internal AgentProcessingGroupRtiFilter AgentProcessingGroupFilter { get; set; }
+
+        [JsonInclude, JsonPropertyName("pgOtherFilter")]
+        internal OtherProcessingGroupRtiFilter OtherProcessingGroupFilter { get; set; }
 
         // --- Public setters with XML documentation ---
 
@@ -106,19 +115,19 @@ namespace o2g.Types.CallCenterRealtimeNS
         public void SetOtherProcessingGroupNumbers(params string[] numbers) =>
             GetOtherProcessingGroupFilter().AddNumbers(numbers);
 
-        private AgentRtiFilter GetAgentFilter() => _agentFilter ??= new AgentRtiFilter();
-        private PilotRtiFilter GetPilotFilter() => _pilotFilter ??= new PilotRtiFilter();
-        private QueueRtiFilter GetQueueFilter() => _queueFilter ??= new QueueRtiFilter();
+        private AgentRtiFilter GetAgentFilter() => AgentFilter ??= new AgentRtiFilter();
+        private PilotRtiFilter GetPilotFilter() => PilotFilter ??= new PilotRtiFilter();
+        private QueueRtiFilter GetQueueFilter() => QueueFilter ??= new QueueRtiFilter();
         private AgentProcessingGroupRtiFilter GetAgentProcessingGroupFilter() =>
-            _agentProcessingGroupFilter ??= new AgentProcessingGroupRtiFilter();
+            AgentProcessingGroupFilter ??= new AgentProcessingGroupRtiFilter();
         private OtherProcessingGroupRtiFilter GetOtherProcessingGroupFilter() =>
-            _otherProcessingGroupFilter ??= new OtherProcessingGroupRtiFilter();
+            OtherProcessingGroupFilter ??= new OtherProcessingGroupRtiFilter();
 
-        private class AgentRtiFilter : AbstractRtiFilter<AgentAttributes> { }
-        private class PilotRtiFilter : AbstractRtiFilter<PilotAttributes> { }
-        private class QueueRtiFilter : AbstractRtiFilter<QueueAttributes> { }
-        private class AgentProcessingGroupRtiFilter : AbstractRtiFilter<AgentProcessingGroupAttributes> { }
-        private class OtherProcessingGroupRtiFilter : AbstractRtiFilter<OtherProcessingGroupAttributes> { }
+        internal class AgentRtiFilter : AbstractRtiFilter<AgentAttributes> { }
+        internal class PilotRtiFilter : AbstractRtiFilter<PilotAttributes> { }
+        internal class QueueRtiFilter : AbstractRtiFilter<QueueAttributes> { }
+        internal class AgentProcessingGroupRtiFilter : AbstractRtiFilter<AgentProcessingGroupAttributes> { }
+        internal class OtherProcessingGroupRtiFilter : AbstractRtiFilter<OtherProcessingGroupAttributes> { }
     }
 
 }

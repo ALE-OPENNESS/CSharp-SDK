@@ -35,13 +35,13 @@ namespace o2g.Internal.Rest
         async Task<O2GAuthenticateResult> IAuthentication.Authenticate(Credential credential)
         {
             string challenge = credential.BuildAuthenticationChallenge();
-            httpClient.DefaultRequestHeaders.Authorization =
+            // The credential is set on this request only, never on the shared client
+            using HttpRequestMessage request = new(HttpMethod.Get, uri);
+            request.Headers.Authorization =
                 new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", challenge);
 
-            HttpResponseMessage response = await httpClient.GetAsync(uri);
+            HttpResponseMessage response = await httpClient.SendAsync(request);
 
-            // Remove the authorization header
-            httpClient.DefaultRequestHeaders.Authorization = null;
 
             if (response.IsSuccessStatusCode)
             {
@@ -50,7 +50,7 @@ namespace o2g.Internal.Rest
             }
             else
             {
-                throw new O2GAuthenticationException();
+                throw new O2GAuthenticationException { HttpStatus = (int)response.StatusCode };
             }
         }
     }

@@ -197,9 +197,13 @@ namespace o2g
         /// </para>
         /// <para>
         /// Only one asynchronous report generation request can be active at a time. Any attempt
-        /// to start another request while one is already in progress will cause the returned task
-        /// to fault with an <c>InvalidOperationException</c>. Use <see cref="CancelRequestAsync"/>
-        /// to abort an in-progress request.
+        /// to start another request while one is already in progress returns <see langword="null"/>.
+        /// Use <see cref="CancelRequestAsync"/> to abort an in-progress request.
+        /// </para>
+        /// <para>
+        /// The subscription of the session must contain the statistics events, see
+        /// <see cref="Subscription.IBuilder.AddCallCenterStatisticsEvents"/>. Otherwise an <see cref="O2GException"/>
+        /// is thrown, because the end of the generation can't be known.
         /// </para>
         /// </remarks>
         /// <param name="context">The statistics context defining the scope and filters.</param>
@@ -237,9 +241,13 @@ namespace o2g
         /// </para>
         /// <para>
         /// Only one asynchronous report generation request can be active at a time. Any attempt
-        /// to start another request while one is already in progress will cause the returned task
-        /// to fault with an <c>InvalidOperationException</c>. Use <see cref="CancelRequestAsync"/>
-        /// to abort an in-progress request.
+        /// to start another request while one is already in progress returns <see langword="null"/>.
+        /// Use <see cref="CancelRequestAsync"/> to abort an in-progress request.
+        /// </para>
+        /// <para>
+        /// The subscription of the session must contain the statistics events, see
+        /// <see cref="Subscription.IBuilder.AddCallCenterStatisticsEvents"/>. Otherwise an <see cref="O2GException"/>
+        /// is thrown, because the end of the generation can't be known.
         /// </para>
         /// </remarks>
         /// <param name="context">The statistics context defining the scope and filters.</param>

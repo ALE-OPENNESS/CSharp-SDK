@@ -233,13 +233,21 @@ namespace o2g.Internal.Rest
         private readonly EventHandlers _eventHandlers;
 #pragma warning restore CS0649
 
+        private static readonly NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
+
+        // Other names of the O2G server, from which a report can be downloaded
+        internal IReadOnlySet<string> TrustedHosts { get; set; }
+
         private int _subscribed = 0;
-        private int _running = 0;
-        private volatile StatAsyncRequest _pendingRequest;
+        private StatAsyncRequest _pendingRequest;
+
+        // False when the current subscription does not contain the statistics events: the end of a report
+        // would never be known
+        internal bool ProgressEventsAvailable { get; set; } = true;
 
         private sealed class StatAsyncRequest
         {
-            public TaskCompletionSource<string> Tcs { get; } = new();
+            public TaskCompletionSource<string> Tcs { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
             public string Directory { get; }
             public StatsFormat Format { get; }
             public Action<ProgressStep, int> ProgressCallback { get; }
@@ -264,7 +272,7 @@ namespace o2g.Internal.Rest
         private void HandleAcdStatsProgress(object sender, O2GEventArgs<OnAcdStatsProgressEvent> e)
         {
             var ev = e.Event;
-            var req = _pendingRequest;
+            var req = Volatile.Read(ref _pendingRequest);
             if (req == null) return;
 
             switch (ev.Step)
@@ -283,47 +291,90 @@ namespace o2g.Internal.Rest
 
                 case AcdProgressStep.FORMATED:
                     req.ProgressCallback?.Invoke(ProgressStep.Formatted, 100);
-                    string url = req.Format == StatsFormat.EXCEL ? ev.XlsFullResPath : ev.FullResPath;
+                    // The full path is only given when the result exceeds the maximum number of rows
+                    string url = ev.FullResPath ?? ev.ResPath;
+                    if (req.Format == StatsFormat.EXCEL)
+                    {
+                        url = ev.XlsFullResPath ?? url;
+                    }
                     _ = DownloadAndComplete(req, url);
                     break;
 
                 case AcdProgressStep.ERROR:
                 case AcdProgressStep.CANCELLED:
-                    _pendingRequest = null;
-                    Interlocked.Exchange(ref _running, 0);
-                    req.Tcs.TrySetResult(null);
+                    Complete(req, null);
                     break;
+            }
+        }
+
+        // The request is released first, so that the application can immediately start another one
+        private void Complete(StatAsyncRequest req, string filePath)
+        {
+            Interlocked.CompareExchange(ref _pendingRequest, null, req);
+            req.Tcs.TrySetResult(filePath);
+        }
+
+        // Called when the session is closed or lost: the end of the report will never be notified
+        internal void AbortPendingRequest()
+        {
+            var req = Volatile.Read(ref _pendingRequest);
+            if (req != null)
+            {
+                logger.Warn("Statistics report abandoned: the session is closed");
+                Complete(req, null);
             }
         }
 
         private async Task DownloadAndComplete(StatAsyncRequest req, string url)
         {
+            string filePath = null;
             try
             {
-                if (url == null)
-                {
-                    req.Tcs.TrySetResult(null);
-                    return;
-                }
-                HttpResponseMessage response = await httpClient.GetAsync(new Uri(url));
-                if (!response.IsSuccessStatusCode)
-                {
-                    req.Tcs.TrySetResult(null);
-                    return;
-                }
-                byte[] zipBytes = await response.Content.ReadAsByteArrayAsync();
-                string filePath = await ExtractZipToDirectory(zipBytes, req.Directory);
-                req.Tcs.TrySetResult(filePath);
+                filePath = await DownloadReport(req, url);
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                req.Tcs.TrySetResult(null);
+                logger.Error(e, "Unable to download the statistics report");
             }
             finally
             {
-                _pendingRequest = null;
-                Interlocked.Exchange(ref _running, 0);
+                Complete(req, filePath);
             }
+        }
+
+        private async Task<string> DownloadReport(StatAsyncRequest req, string url)
+        {
+            if (string.IsNullOrEmpty(url))
+            {
+                logger.Error("Statistics report not found: the server has not provided its path");
+                return null;
+            }
+
+            // The server gives either a complete URL or a path on this server
+            Uri reportUri = url.StartsWith('/') && !url.StartsWith("//")
+                ? new Uri(uri.GetLeftPart(UriPartial.Authority) + url)
+                : UriExtensions.CreateHttps(url);
+            if (!IsTrusted(reportUri))
+            {
+                logger.Error("Statistics report refused: {host} is not the O2G server", reportUri.Host);
+                return null;
+            }
+
+            HttpResponseMessage response = await httpClient.GetAsync(reportUri);
+            if (!response.IsSuccessStatusCode)
+            {
+                logger.Error("Unable to download the statistics report: HTTP error {status}", (int)response.StatusCode);
+                return null;
+            }
+            byte[] zipBytes = await response.Content.ReadAsByteArrayAsync();
+            return await ExtractZipToDirectory(zipBytes, req.Directory);
+        }
+
+        // The event that gives the URL may come from the webhook of the application: only the O2G server is accepted
+        private bool IsTrusted(Uri reportUri)
+        {
+            return string.Equals(reportUri.Host, uri.Host, StringComparison.OrdinalIgnoreCase) ||
+                ((TrustedHosts != null) && TrustedHosts.Contains(reportUri.Host));
         }
 
         private static async Task<string> ExtractZipToDirectory(byte[] zipBytes, string directory)
@@ -334,6 +385,13 @@ namespace o2g.Internal.Rest
             using var archive = new ZipArchive(new MemoryStream(zipBytes), ZipArchiveMode.Read);
             ZipArchiveEntry entry = archive.Entries.Count > 0 ? archive.Entries[0] : null;
             if (entry == null) return null;
+
+            string extension = Path.GetExtension(entry.Name).ToLowerInvariant();
+            if (extension is not (".csv" or ".xls" or ".xlsx"))
+            {
+                logger.Error("Statistics report refused: unexpected file type {extension}", extension);
+                return null;
+            }
 
             string filePath = WithTimestamp(targetDir, entry.Name);
 
@@ -565,14 +623,14 @@ namespace o2g.Internal.Rest
 
         public async Task<bool> DeleteRequesterAsync(StatsRequester requester)
         {
-            Uri uriDelete = uri.Append("scope", Uri.EscapeDataString(AssertUtil.NotNull(requester, "requester").Id));
+            Uri uriDelete = uri.Append("scope", AssertUtil.NotNull(requester, "requester").Id);
             HttpResponseMessage response = await httpClient.DeleteAsync(uriDelete);
             return await IsSucceeded(response);
         }
 
         public async Task<StatsRequester> GetRequesterAsync(string id)
         {
-            Uri uriGet = uri.Append("scope", Uri.EscapeDataString(AssertUtil.NotNullOrEmpty(id, "id")));
+            Uri uriGet = uri.Append("scope", AssertUtil.NotNullOrEmpty(id, "id"));
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
             SupervisorInfoJson json = await GetResult<SupervisorInfoJson>(response);
             if (json == null) return null;
@@ -585,7 +643,7 @@ namespace o2g.Internal.Rest
 
         public async Task<StatsContext> CreateContextAsync(StatsRequester requester, string label, string description, StatsFilter filter)
         {
-            Uri uriPost = uri.Append("scope", Uri.EscapeDataString(AssertUtil.NotNull(requester, "requester").Id), "ctx");
+            Uri uriPost = uri.Append("scope", AssertUtil.NotNull(requester, "requester").Id, "ctx");
 
             var req = new CreateContextRequestJson
             {
@@ -611,7 +669,7 @@ namespace o2g.Internal.Rest
 
         public async Task<List<StatsContext>> GetContextsAsync(StatsRequester requester)
         {
-            Uri uriGet = uri.Append("scope", Uri.EscapeDataString(AssertUtil.NotNull(requester, "requester").Id), "ctx");
+            Uri uriGet = uri.Append("scope", AssertUtil.NotNull(requester, "requester").Id, "ctx");
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
             ContextsJson json = await GetResult<ContextsJson>(response);
             if (json?.Contexts == null) return null;
@@ -620,7 +678,7 @@ namespace o2g.Internal.Rest
 
         public async Task<bool> DeleteContextsAsync(StatsRequester requester)
         {
-            Uri uriDelete = uri.Append("scope", Uri.EscapeDataString(AssertUtil.NotNull(requester, "requester").Id), "ctx");
+            Uri uriDelete = uri.Append("scope", AssertUtil.NotNull(requester, "requester").Id, "ctx");
             HttpResponseMessage response = await httpClient.DeleteAsync(uriDelete);
             return await IsSucceeded(response);
         }
@@ -629,7 +687,7 @@ namespace o2g.Internal.Rest
         {
             Uri uriGet = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(requester, "requester").Id),
+                AssertUtil.NotNull(requester, "requester").Id,
                 "ctx",
                 AssertUtil.NotNullOrEmpty(contextId, "contextId"));
 
@@ -643,7 +701,7 @@ namespace o2g.Internal.Rest
         {
             Uri uriDelete = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id);
 
@@ -659,10 +717,10 @@ namespace o2g.Internal.Rest
         {
             Uri uriGet = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
-                "oneday/data");
+                "oneday", "data");
 
             uriGet = uriGet.AppendQuery("date", FormatDate(date ?? DateTime.Today));
 
@@ -684,10 +742,10 @@ namespace o2g.Internal.Rest
 
             Uri uriGet = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
-                "days/data");
+                "days", "data");
 
             uriGet = uriGet.AppendQuery("begindate", FormatDateTime(range.from));
             uriGet = uriGet.AppendQuery("enddate", FormatDateTime(range.to));
@@ -703,22 +761,45 @@ namespace o2g.Internal.Rest
         private static string FormatToQueryValue(StatsFormat format) =>
             format == StatsFormat.CSV ? "csv" : "xls";
 
+        // Asks for a report and waits for the event that notifies that it is ready
+        private async Task<string> GetReportAsync(Uri uriGet, StatAsyncRequest req)
+        {
+            if (!ProgressEventsAvailable)
+            {
+                throw new O2GException("The statistics events are required to get a report file: use AddCallCenterStatisticsEvents in the subscription.");
+            }
+
+            if (Interlocked.CompareExchange(ref _pendingRequest, req, null) != null)
+                return null;
+
+            EnsureSubscribed();
+            try
+            {
+                HttpResponseMessage response = await httpClient.GetAsync(uriGet);
+                if (!response.IsSuccessStatusCode)
+                {
+                    Complete(req, null);
+                }
+            }
+            catch
+            {
+                Complete(req, null);
+                throw;
+            }
+
+            return await req.Tcs.Task;
+        }
+
         public async Task<string> GetDayFileDataAsync(StatsContext context, bool shortHeader, DateTime date,
             TimeInterval? timeInterval, StatsFormat format, string directory = null,
             Action<ProgressStep, int> progressCallback = null)
         {
-            if (Interlocked.CompareExchange(ref _running, 1, 0) != 0)
-                return null;
-
-            EnsureSubscribed();
-            _pendingRequest = new StatAsyncRequest(directory, format, progressCallback);
-
             Uri uriGet = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
-                "oneday/data");
+                "oneday", "data");
 
             uriGet = uriGet.AppendQuery("date", FormatDate(date));
 
@@ -732,15 +813,7 @@ namespace o2g.Internal.Rest
 
             uriGet = uriGet.AppendQuery("async", "true");
 
-            HttpResponseMessage response = await httpClient.GetAsync(uriGet);
-            if (!response.IsSuccessStatusCode)
-            {
-                _pendingRequest = null;
-                Interlocked.Exchange(ref _running, 0);
-                return null;
-            }
-
-            return await _pendingRequest.Tcs.Task;
+            return await GetReportAsync(uriGet, new StatAsyncRequest(directory, format, progressCallback));
         }
 
         public async Task<string> GetDaysFileDataAsync(StatsContext context, bool shortHeader, DateRange range,
@@ -749,18 +822,12 @@ namespace o2g.Internal.Rest
         {
             AssertUtil.NotNull(range, "range");
 
-            if (Interlocked.CompareExchange(ref _running, 1, 0) != 0)
-                return null;
-
-            EnsureSubscribed();
-            _pendingRequest = new StatAsyncRequest(directory, format, progressCallback);
-
             Uri uriGet = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
-                "days/data");
+                "days", "data");
 
             uriGet = uriGet.AppendQuery("begindate", FormatDateTime(range.from));
             uriGet = uriGet.AppendQuery("enddate", FormatDateTime(range.to));
@@ -771,23 +838,15 @@ namespace o2g.Internal.Rest
 
             uriGet = uriGet.AppendQuery("async", "true");
 
-            HttpResponseMessage response = await httpClient.GetAsync(uriGet);
-            if (!response.IsSuccessStatusCode)
-            {
-                _pendingRequest = null;
-                Interlocked.Exchange(ref _running, 0);
-                return null;
-            }
-
-            return await _pendingRequest.Tcs.Task;
+            return await GetReportAsync(uriGet, new StatAsyncRequest(directory, format, progressCallback));
         }
 
         public async Task<bool> CancelRequestAsync(StatsContext context)
         {
             Uri uriDelete = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
-                "data/request");
+                AssertUtil.NotNull(context, "context").RequesterId,
+                "data", "request");
 
             HttpResponseMessage response = await httpClient.DeleteAsync(uriDelete);
             return await IsSucceeded(response);
@@ -808,7 +867,7 @@ namespace o2g.Internal.Rest
         {
             Uri uriPost = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
                 "schedule");
@@ -851,7 +910,7 @@ namespace o2g.Internal.Rest
         {
             Uri uriPost = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
                 "schedule");
@@ -888,7 +947,7 @@ namespace o2g.Internal.Rest
         {
             Uri uriGet = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
                 "schedule");
@@ -903,11 +962,11 @@ namespace o2g.Internal.Rest
         {
             Uri uriGet = uri.Append(
                 "scope",
-                Uri.EscapeDataString(AssertUtil.NotNull(context, "context").RequesterId),
+                AssertUtil.NotNull(context, "context").RequesterId,
                 "ctx",
                 context.Id,
                 "schedule",
-                Uri.EscapeDataString(AssertUtil.NotNullOrEmpty(scheduleReportId, "scheduleReportId")));
+                AssertUtil.NotNullOrEmpty(scheduleReportId, "scheduleReportId"));
 
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
             ScheduleJson json = await GetResult<ScheduleJson>(response);
@@ -920,11 +979,11 @@ namespace o2g.Internal.Rest
             StatsContext context = AssertUtil.NotNull(report, "report").Context;
             Uri uriDelete = uri.Append(
                 "scope",
-                Uri.EscapeDataString(context.RequesterId),
+                context.RequesterId,
                 "ctx",
                 context.Id,
                 "schedule",
-                Uri.EscapeDataString(report.Id));
+                report.Id);
 
             HttpResponseMessage response = await httpClient.DeleteAsync(uriDelete);
             return await IsSucceeded(response);
@@ -935,11 +994,11 @@ namespace o2g.Internal.Rest
             StatsContext context = AssertUtil.NotNull(report, "report").Context;
             Uri uriPost = uri.Append(
                 "scope",
-                Uri.EscapeDataString(context.RequesterId),
+                context.RequesterId,
                 "ctx",
                 context.Id,
                 "schedule",
-                Uri.EscapeDataString(report.Id),
+                report.Id,
                 "enable");
 
             uriPost = uriPost.AppendQuery("enable", enabled ? "true" : "false");
@@ -953,11 +1012,11 @@ namespace o2g.Internal.Rest
             StatsContext context = AssertUtil.NotNull(report, "report").Context;
             Uri uriPut = uri.Append(
                 "scope",
-                Uri.EscapeDataString(context.RequesterId),
+                context.RequesterId,
                 "ctx",
                 context.Id,
                 "schedule",
-                Uri.EscapeDataString(report.Id));
+                report.Id);
 
             AssertUtil.NotNullList(report.Recipients, "report.Recipients");
 

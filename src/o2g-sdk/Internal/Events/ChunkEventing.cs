@@ -137,12 +137,13 @@ namespace o2g.Internal.Events
                     return null;
                 }
 
-                O2GEventDescriptor eventDescriptor = EventBuilder.Get(sEvent);
-                if (eventDescriptor == null)
+                if (string.IsNullOrWhiteSpace(sEvent))
                 {
-                    logger.Error("Unable to create Event from {event}", sEvent);
+                    continue;
                 }
-                else
+
+                O2GEventDescriptor eventDescriptor = EventBuilder.TryGet(sEvent, _policy);
+                if (eventDescriptor != null)
                 {
                     O2GEvent o2gEvent = eventDescriptor.Event;
                     if (o2gEvent is OnChannelInformationEvent channelInfoEvent)
@@ -201,12 +202,13 @@ namespace o2g.Internal.Events
                         }
                         // null means clean EOF — reconnect immediately (no policy call)
                     }
-                    catch (OperationCanceledException)
+                    catch (OperationCanceledException) when (Token.IsCancellationRequested)
                     {
                         throw;
                     }
-                    catch (HttpRequestException e)
+                    catch (Exception e)
                     {
+                        // Includes the timeouts, which are not HttpRequestException
                         logger.Error("Unable to request {uri}: {error}", uri, e.Message);
                         var b = _policy.OnChunkChannelFailure(e);
                         if (b.IsAbort)

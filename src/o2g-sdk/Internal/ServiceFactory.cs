@@ -93,6 +93,9 @@ namespace o2g.Internal
         private readonly Dictionary<O2GService, IService> services = new();
         private readonly Dictionary<O2GService, Uri> servicesUri = new();
 
+        // Hosts of the O2G server: the configured addresses and the ones announced by the server
+        private readonly HashSet<string> trustedHosts = new(StringComparer.OrdinalIgnoreCase);
+
         public string ApiVersion { get; private set; }
 
         public AccessMode AccessMode { get; private set; }
@@ -169,11 +172,11 @@ namespace o2g.Internal
             // And initialize the authentication URL received
             if (AccessMode == AccessMode.Private)
             {
-                servicesUri.Add(O2GService.Authentication, new UriBuilder(version.InternalUrl).Uri);
+                servicesUri.Add(O2GService.Authentication, UriExtensions.CreateHttps(version.InternalUrl));
             }
             else
             {
-                servicesUri.Add(O2GService.Authentication, new UriBuilder(version.PublicUrl).Uri);
+                servicesUri.Add(O2GService.Authentication, UriExtensions.CreateHttps(version.PublicUrl));
             }
 
             return descriptor.ServerInfo;
@@ -187,7 +190,9 @@ namespace o2g.Internal
                 servicesUri.Remove(O2GService.O2G);
                 services.Remove(O2GService.O2G);
             }
-            servicesUri.Add(O2GService.O2G, new UriBuilder("https://" + address + "/api/rest").Uri);
+            Uri o2gUri = new UriBuilder("https://" + address + "/api/rest").Uri;
+            servicesUri.Add(O2GService.O2G, o2gUri);
+            trustedHosts.Add(o2gUri.Host);
         }
 
 
@@ -316,7 +321,9 @@ namespace o2g.Internal
 
         internal CallCenterStatisticsRest GetCallCenterStatisticsService()
         {
-            return GetOrCreate<CallCenterStatisticsRest>(O2GService.CallCenterStatistics);
+            CallCenterStatisticsRest service = GetOrCreate<CallCenterStatisticsRest>(O2GService.CallCenterStatistics);
+            service.TrustedHosts = trustedHosts;
+            return service;
         }
 
         private T GetOrCreate<T>(O2GService serviceName) where T : IService
@@ -356,11 +363,11 @@ namespace o2g.Internal
         {
             if (AccessMode == AccessMode.Private)
             {
-                servicesUri.Add(O2GService.Sessions, new UriBuilder(privateUrl).Uri);
+                servicesUri.Add(O2GService.Sessions, UriExtensions.CreateHttps(privateUrl));
             }
             else
             {
-                servicesUri.Add(O2GService.Sessions, new UriBuilder(publicUrl).Uri);
+                servicesUri.Add(O2GService.Sessions, UriExtensions.CreateHttps(publicUrl));
             }
         }
 
@@ -376,6 +383,14 @@ namespace o2g.Internal
             else
             {
                 baseUrl = sessionInfo.PublicBaseUrl;
+            }
+
+            foreach (string announcedUrl in new[] { sessionInfo.PrivateBaseUrl, sessionInfo.PublicBaseUrl })
+            {
+                if (!string.IsNullOrEmpty(announcedUrl))
+                {
+                    trustedHosts.Add(UriExtensions.CreateHttps(announcedUrl).Host);
+                }
             }
 
             foreach (Service service in sessionInfo.Services)
@@ -396,7 +411,7 @@ namespace o2g.Internal
                             logger.Debug("Register service: Telephony");
                         }
 
-                        servicesUri.Add(serviceName, new UriBuilder(baseUrl + "/telephony").Uri);
+                        servicesUri.Add(serviceName, UriExtensions.CreateHttps(baseUrl + "/telephony"));
                     }
                     else
                     {
@@ -405,7 +420,7 @@ namespace o2g.Internal
                             logger.Debug("Register service: {0}", service.ServiceName);
                         }
 
-                        servicesUri.Add(serviceName, new UriBuilder(baseUrl + service.RelativeUrl).Uri);
+                        servicesUri.Add(serviceName, UriExtensions.CreateHttps(baseUrl + service.RelativeUrl));
                     }
                 }
             }

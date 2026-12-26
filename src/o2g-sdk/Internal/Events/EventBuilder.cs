@@ -19,6 +19,7 @@
 using o2g.Events;
 using o2g.Events.CallCenterAgent;
 using o2g.Events.CallCenterPilot;
+using o2g.Events.CallCenterRealtimeNS;
 using o2g.Events.Rsi;
 using o2g.Events.Common;
 using o2g.Events.CommunicationLog;
@@ -111,6 +112,8 @@ namespace o2g.Internal.Events
 
     internal class EventBuilder
     {
+        private static readonly NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
+
         static readonly EventRegistrar EventRegistrar;
 
         static EventBuilder()
@@ -181,6 +184,12 @@ namespace o2g.Internal.Events
             EventRegistrar.RegisterEvent(typeof(OnLicenseExpirationEvent));
 
             EventRegistrar.RegisterEvent(typeof(OnAcdStatsProgressEvent));
+
+            EventRegistrar.RegisterEvent(typeof(OnAgentRtiChangedEvent));
+            EventRegistrar.RegisterEvent(typeof(OnPilotRtiChangedEvent));
+            EventRegistrar.RegisterEvent(typeof(OnQueueRtiChangedEvent));
+            EventRegistrar.RegisterEvent(typeof(OnPGAgentRtiChangedEvent));
+            EventRegistrar.RegisterEvent(typeof(OnPGOtherRtiChangedEvent));
         }
 
         protected static JsonSerializerOptions serializeOptions = new()
@@ -192,10 +201,41 @@ namespace o2g.Internal.Events
             }
         };
 
+        /// <summary>
+        /// Builds an event. An event that can't be read is reported to the policy and <see langword="null"/>
+        /// is returned: it must not stop the reception of the following ones.
+        /// </summary>
+        public static O2GEventDescriptor TryGet(string evJson, SessionMonitoringPolicy policy)
+        {
+            Exception error;
+            try
+            {
+                O2GEventDescriptor eventDescriptor = Get(evJson);
+                if (eventDescriptor != null)
+                {
+                    return eventDescriptor;
+                }
+                error = new O2GException("Unable to create an event from the received data.");
+            }
+            catch (Exception e)
+            {
+                error = e;
+            }
+
+            logger.Error("Event ignored: {error}", error.Message);
+            try { policy.OnEventException(error); }
+            catch (Exception e) { logger.Error(e, "OnEventException has failed"); }
+            return null;
+        }
+
         public static O2GEventDescriptor Get (string evJson)
         {
             string eventName = string.Format("{0}Event", JsonSerializer.Deserialize<O2GEvent>(evJson, serializeOptions).EventName);
             string qualifiedEventName = EventRegistrar.GetQualifiedName(eventName);
+            if (qualifiedEventName == null)
+            {
+                throw new O2GException("Unknown event: " + eventName);
+            }
 
 
             // We have the name of the event, check if there is a translator for this event

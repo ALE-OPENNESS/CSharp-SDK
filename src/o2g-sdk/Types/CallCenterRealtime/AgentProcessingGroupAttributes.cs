@@ -123,6 +123,11 @@ namespace o2g.Types.CallCenterRealtimeNS
         IncomingTraffic,
 
         /// <summary>
+        /// The processing group type.
+        /// </summary>
+        Type,
+
+        /// <summary>
         /// All attributes.
         /// </summary>
         ALL

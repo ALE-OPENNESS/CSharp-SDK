@@ -26,6 +26,7 @@ namespace o2g.Events.CallCenterRealtimeNS
     /// <summary>
     /// <c>AgentType</c> represents the possible type of agent in a realtime event.
     /// </summary>
+    [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: AgentPhoneState.Unknown)]
     public enum AgentPhoneState
     {
         /// <summary>
@@ -111,6 +112,7 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// <summary>
         /// In dialing
         /// </summary>
+        [EnumMember(Value = "Dialing")]
         Dialling,
 
         /// <summary>
@@ -162,6 +164,26 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// Fake call but does not block the GT (IVR)
         /// </summary>
         Unavailable,
+
+        /// <summary>
+        /// The agent is processing an email.
+        /// </summary>
+        Email,
+
+        /// <summary>
+        /// The agent is reserved by a campaign.
+        /// </summary>
+        Campaign,
+
+        /// <summary>
+        /// The agent is processing a chat.
+        /// </summary>
+        Chat,
+
+        /// <summary>
+        /// The agent is reserved for a callback.
+        /// </summary>
+        Callback,
 
         /// <summary>
         /// Unknown

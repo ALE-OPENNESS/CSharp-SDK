@@ -131,7 +131,16 @@ namespace o2g.Internal.Rest
 
             if (contentDisposition != null)
             {
-                ContentDisposition cd = new ContentDisposition(contentDisposition);
+                ContentDisposition cd;
+                try
+                {
+                    cd = new ContentDisposition(contentDisposition);
+                }
+                catch (FormatException)
+                {
+                    return null;
+                }
+
                 if (cd.DispositionType == "attachment")
                 {
                     return cd.FileName;
@@ -141,31 +150,43 @@ namespace o2g.Internal.Rest
             return null;
         }
 
+        internal static async Task<string> SaveInDirectory(HttpResponseMessage response, string directory, string extension)
+        {
+            // Use the name given in the response if any, or generate one
+            string fileName = FileUtil.GetSafeFileName(GetFilename(response)) ?? FileUtil.GetRandomFileName(10, extension);
+
+            FileStream fileStream = FileUtil.CreateNewFile(directory, fileName);
+            try
+            {
+                using (fileStream)
+                {
+                    await response.Content.CopyToAsync(fileStream);
+                }
+            }
+            catch (Exception)
+            {
+                // Don't keep an incomplete file
+                File.Delete(fileStream.Name);
+                throw;
+            }
+            return fileStream.Name;
+        }
+
         internal async Task<string> DownloadFile(HttpResponseMessage response, string filePath, string extension = null)
         {
             if (response.IsSuccessStatusCode)
             {
-                string downloadedFile = filePath;                
-                if (downloadedFile == null)
+                if (filePath == null)
                 {
                     // Create a file on download directory.
-                    // try to get file given in response if any
-                    string fileName = GetFilename(response);
-                    if (fileName != null)
-                    {
-                        downloadedFile = Path.Combine(FileUtil.GetSystemPath(SystemFolder.Downloads), fileName);
-                    }
-                    else
-                    {
-                        // Generate a file name
-                        downloadedFile = Path.Combine(FileUtil.GetSystemPath(SystemFolder.Downloads), FileUtil.GetRandomFileName(10, extension));
-                    }
+                    return await SaveInDirectory(response, FileUtil.GetSystemPath(SystemFolder.Downloads), extension);
                 }
 
-                FileStream fileStream = new(downloadedFile, FileMode.Create);
-                await response.Content.CopyToAsync(fileStream);
-
-                return downloadedFile;
+                using (FileStream fileStream = new(filePath, FileMode.Create))
+                {
+                    await response.Content.CopyToAsync(fileStream);
+                }
+                return filePath;
             }
             else
             { 

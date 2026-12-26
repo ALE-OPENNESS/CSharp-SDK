@@ -25,6 +25,7 @@ namespace o2g.Events.CallCenterRealtimeNS
     /// <summary>
     /// <c>OtherProcessingGroupType</c> represents the possible type of processing group in a realtime event.
     /// </summary>
+    [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: OtherProcessingGroupType.Unknown)]
     public enum OtherProcessingGroupType
     {
         /// <summary>

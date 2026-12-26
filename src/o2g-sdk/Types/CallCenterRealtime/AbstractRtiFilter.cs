@@ -17,7 +17,9 @@
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json.Serialization;
 
 namespace o2g.Types.CallCenterRealtimeNS
@@ -31,6 +33,21 @@ namespace o2g.Types.CallCenterRealtimeNS
     {
         private readonly HashSet<string> numbers = new HashSet<string>();
         private readonly HashSet<T> attributes = new HashSet<T>();
+
+        // JSON representation, an empty list is not sent
+        [JsonInclude, JsonPropertyName("numbers")]
+        internal string[] JsonNumbers
+        {
+            get => numbers.Count > 0 ? numbers.ToArray() : null;
+            init => numbers.UnionWith(value ?? Array.Empty<string>());
+        }
+
+        [JsonInclude, JsonPropertyName("attributes")]
+        internal T[] JsonAttributes
+        {
+            get => attributes.Count > 0 ? attributes.ToArray() : null;
+            init => attributes.UnionWith(value ?? Array.Empty<T>());
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbstractRtiFilter{T}"/> class.

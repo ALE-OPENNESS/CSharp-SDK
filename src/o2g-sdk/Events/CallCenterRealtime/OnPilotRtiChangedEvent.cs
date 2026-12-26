@@ -19,6 +19,7 @@
 
 
 using o2g.Types.CommonNS;
+using System.Text.Json.Serialization;
 
 namespace o2g.Events.CallCenterRealtimeNS
 {
@@ -98,6 +99,7 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// <summary>
         /// Gets the number of calls being processed in a remote processing group for the pilot.
         /// </summary>
+        [JsonPropertyName("nbOfCallsInRemotePG")]
         public int NbOfCallsInRemoteProcessingGroup { get; init; }
 
         /// <summary>

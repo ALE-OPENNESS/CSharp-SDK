@@ -26,6 +26,11 @@ namespace o2g
     /// <see cref="O2G.Application.LoginAsync(string, string)"/>
     public class O2GAuthenticationException : O2GException
     {
+        internal int HttpStatus { get; init; }
+
+        // Other statuses, such as 503, say nothing about the credentials
+        internal bool IsCredentialsRejected => HttpStatus is 401 or 403;
+
         /// <summary>
         /// Create a new instance of the <see cref="O2GAuthenticationException"/> class.
         /// </summary>

@@ -33,6 +33,11 @@ namespace o2g
     /// The application is then responsible for forwarding incoming HTTP POST request
     /// bodies to this processor.
     /// </para>
+    /// <para>
+    /// The SDK can't check who has sent an event. The application must protect its endpoint:
+    /// use HTTPS, put an unpredictable value in the URL and check it on each request, limit the size
+    /// of the requests, and accept only the address of the O2G server where possible.
+    /// </para>
     /// </remarks>
     /// <seealso cref="IEventProcessor"/>
     /// <seealso cref="Subscription.IBuilder.SetWebHook"/>

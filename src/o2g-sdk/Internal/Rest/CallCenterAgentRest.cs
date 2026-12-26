@@ -238,7 +238,7 @@ namespace o2g.Internal.Rest
 
         public async Task<bool> RequestSnaphotAsync(string loginName = null)
         {
-            Uri uriPost = uri.Append("state/snapshot");
+            Uri uriPost = uri.Append("state", "snapshot");
             if (loginName != null)
             {
                 uriPost = uriPost.AppendQuery("loginName", loginName);
@@ -420,7 +420,7 @@ namespace o2g.Internal.Rest
 
         public async Task<bool> ActivateSkillsAsync(List<int> skillNumbers, string loginName = null)
         {
-            Uri uriPost = uri.Append("config/skills/activate");
+            Uri uriPost = uri.Append("config", "skills", "activate");
             if (loginName != null)
             {
                 uriPost = uriPost.AppendQuery("loginName", loginName);
@@ -440,7 +440,7 @@ namespace o2g.Internal.Rest
 
         public async Task<bool> DeactivateSkillsAsync(List<int> skillNumbers, string loginName = null)
         {
-            Uri uriPost = uri.Append("config/skills/deactivate");
+            Uri uriPost = uri.Append("config", "skills", "deactivate");
             if (loginName != null)
             {
                 uriPost = uriPost.AppendQuery("loginName", loginName);

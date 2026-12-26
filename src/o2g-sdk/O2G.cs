@@ -140,6 +140,14 @@ namespace o2g
                 remove => _eventHandlers.ChannelInformation -= value;
             }
 
+            // Minimum delay between two attempts to recover the session, when the server answers
+            private const int MinRecoveryDelayMs = 1_000;
+
+            private sealed class ConnectionAbortedException : O2GException
+            {
+                public ConnectionAbortedException() : base("Unable to connect: aborted by monitoring policy") { }
+            }
+
             private HostManager _hostManager = null;
 
             private SessionImpl _session = null;
@@ -214,8 +222,7 @@ namespace o2g
                 _activeHost = null;
 
                 ServiceEndPoint serviceEndPoint = await Connect(_shutdownCts.Token);
-                _session = (SessionImpl)await serviceEndPoint.OpenSession(
-                    new() { Login = loginName, Password = password }, ApplicationName, _monitoringPolicy);
+                _session = await OpenSession(serviceEndPoint);
 
                 _recoveryLoopTask = RecoveryLoopAsync(_shutdownCts.Token);
             }
@@ -264,26 +271,100 @@ namespace o2g
                     try { await _session.CloseLocalAsync(); }
                     catch (Exception e) { logger.Error(e, "Error closing local session state during recovery"); }
 
-                    // Reconnect — Connect() handles its own retries via policy callbacks
-                    try
-                    {
-                        ServiceEndPoint serviceEndPoint = await Connect(ct);
-                        _session = (SessionImpl)await serviceEndPoint.OpenSession(
-                            new() { Login = _loginName, Password = _password }, ApplicationName, _monitoringPolicy);
-
-                        if (_subscription != null)
-                            await _session.ListenEvents(_subscription);
-
-                        _monitoringPolicy.OnSessionRecovered();
-                    }
-                    catch (OperationCanceledException)
+                    if (!await RecoverSessionAsync(ct))
                     {
                         return;
                     }
+                }
+            }
+
+            // Reopens the session. Returns false when the recovery is over: shutdown requested,
+            // credentials rejected or recovery aborted by the policy.
+            private async Task<bool> RecoverSessionAsync(CancellationToken ct)
+            {
+                while (true)
+                {
+                    SessionImpl newSession = null;
+                    try
+                    {
+                        // Connect() handles its own retries via policy callbacks
+                        ServiceEndPoint serviceEndPoint = await Connect(ct);
+                        newSession = await OpenSession(serviceEndPoint);
+                        _session = newSession;
+
+                        if (_subscription != null)
+                            await newSession.ListenEvents(_subscription);
+                    }
+                    catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                    {
+                        return false;
+                    }
+                    catch (ConnectionAbortedException)
+                    {
+                        _monitoringPolicy.OnSessionLost("recovery aborted by monitoring policy");
+                        return false;
+                    }
+                    catch (O2GAuthenticationException e) when (e.IsCredentialsRejected)
+                    {
+                        // Trying again with the same credentials is useless and may lock the account
+                        logger.Error("Session recovery stopped: credentials rejected by server");
+                        _monitoringPolicy.OnSessionLost("credentials rejected by server");
+                        return false;
+                    }
                     catch (Exception e)
                     {
-                        logger.Error(e, "Session recovery failed — will wait for next loss signal");
+                        logger.Error(e, "Session recovery failed");
+                        if (newSession != null)
+                        {
+                            await DiscardSession(newSession);
+                        }
+
+                        var behavior = _monitoringPolicy.OnConnectFailure(e);
+                        if (behavior.IsAbort)
+                        {
+                            _monitoringPolicy.OnSessionLost("recovery aborted by monitoring policy");
+                            return false;
+                        }
+
+                        try { await Task.Delay(Math.Max(behavior.DelayMs, MinRecoveryDelayMs), ct); }
+                        catch (OperationCanceledException) { return false; }
+                        continue;
                     }
+
+                    _monitoringPolicy.OnSessionRecovered();
+                    return true;
+                }
+            }
+
+            private async Task<SessionImpl> OpenSession(ServiceEndPoint serviceEndPoint)
+            {
+                SessionImpl session = (SessionImpl)await serviceEndPoint.OpenSession(
+                    new() { Login = _loginName, Password = _password }, ApplicationName, _monitoringPolicy);
+
+                // Keep the password up to date, it is used to recover the session
+                session.PasswordChanged = (loginName, newPassword) =>
+                {
+                    if (string.Equals(loginName, _loginName, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(loginName, session.LoginName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        _password = newPassword;
+                    }
+                };
+                return session;
+            }
+
+            // Closes a session that has been opened, but can't be used
+            private static async Task DiscardSession(SessionImpl session)
+            {
+                try
+                {
+                    await session.Close();
+                }
+                catch (Exception e)
+                {
+                    logger.Debug(e, "Unable to close the session on the server");
+                    try { await session.CloseLocalAsync(); }
+                    catch (Exception e2) { logger.Error(e2, "Error closing local session state during recovery"); }
                 }
             }
 
@@ -331,7 +412,7 @@ namespace o2g
                     if (behavior.IsAbort)
                     {
                         logger.Error("Connection aborted by monitoring policy");
-                        throw new O2GException("Unable to connect: aborted by monitoring policy");
+                        throw new ConnectionAbortedException();
                     }
 
                     ct.ThrowIfCancellationRequested();

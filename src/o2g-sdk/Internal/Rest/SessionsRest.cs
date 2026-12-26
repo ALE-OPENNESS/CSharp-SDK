@@ -33,7 +33,7 @@ namespace o2g.Internal.Rest
 
         async Task<SessionInfo> ISessions.Open(string applicationName)
         {
-            var content = new StringContent(String.Format("{{\"applicationName\":\"{0}\"}}", applicationName), Encoding.UTF8, "application/json");
+            var content = new StringContent(JsonSerializer.Serialize(new { applicationName }), Encoding.UTF8, "application/json");
             HttpResponseMessage response = await httpClient.PostAsync(uri, content);
             return await GetResult<SessionInfo>(response);
         }

@@ -72,6 +72,18 @@ namespace o2g.Internal.Events
         }
         */
 
+        public IBuilder AddCallCenterRealtimeEvents()
+        {
+            _filter.Add(new[] { "*" }, EventPackage.Rti);
+            return this;
+        }
+
+        public IBuilder AddCallCenterStatisticsEvents()
+        {
+            _filter.Add(new[] { "*" }, EventPackage.AcdStatistics);
+            return this;
+        }
+
         public IBuilder AddCommunicationLogEvents(string[] ids)
         {
             if (ids == null)

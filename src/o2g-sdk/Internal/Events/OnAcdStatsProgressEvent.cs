@@ -18,6 +18,7 @@
 */
 
 using o2g.Events;
+using System.Text.Json.Serialization;
 
 namespace o2g.Internal.Events
 {
@@ -35,7 +36,11 @@ namespace o2g.Internal.Events
         public AcdProgressStep Step { get; init; }
         public int NbTotObjects { get; init; }
         public int NbProcessedObjects { get; init; }
+        public string ResPath { get; init; }
         public string FullResPath { get; init; }
+
+        // The server does not use the usual camel case for this name
+        [JsonPropertyName("xlsfullResPath")]
         public string XlsFullResPath { get; init; }
     }
 }

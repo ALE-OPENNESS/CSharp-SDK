@@ -135,7 +135,9 @@ namespace o2g
         /// </summary>
         /// <param name="reason">A short string describing the cause of the loss.</param>
         /// <remarks>
-        /// The SDK starts automatic recovery immediately after this call.
+        /// The SDK starts automatic recovery immediately after this call, except when the server
+        /// rejects the credentials or when the policy aborts the recovery: this method is then called
+        /// a last time with the corresponding reason, and the application must log in again.
         /// </remarks>
         public virtual void OnSessionLost(string reason) { }
 
@@ -178,9 +180,10 @@ namespace o2g
         public virtual void OnKeepAliveFatalError() { }
 
         /// <summary>
-        /// Called when an exception is thrown inside an application event handler.
+        /// Called when an exception is thrown inside an application event handler, or when a received
+        /// event is ignored because it is unknown or can't be read.
         /// </summary>
-        /// <param name="e">The exception thrown by the application handler.</param>
+        /// <param name="e">The exception thrown by the application handler, or the reason why the event is ignored.</param>
         public virtual void OnEventException(Exception e) { }
     }
 }

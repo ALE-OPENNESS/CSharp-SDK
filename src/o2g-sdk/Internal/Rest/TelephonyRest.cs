@@ -296,7 +296,7 @@ namespace o2g.Internal.Rest
             var json = JsonSerializer.Serialize(req, serializeOptions);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            HttpResponseMessage response = await httpClient.PostAsync(uri.Append("basicCall/answer"), content);
+            HttpResponseMessage response = await httpClient.PostAsync(uri.Append("basicCall", "answer"), content);
             return await IsSucceeded(response);
         }
 
@@ -836,7 +836,7 @@ namespace o2g.Internal.Rest
 
         public async Task<bool> RequestSnapshotAsync(string loginName)
         {
-            Uri uriPost = uri.Append("state/snapshot");
+            Uri uriPost = uri.Append("state", "snapshot");
             if (loginName != null)
             {
                 uriPost = uriPost.AppendQuery("loginName", loginName);

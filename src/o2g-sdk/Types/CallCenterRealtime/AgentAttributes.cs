@@ -123,6 +123,11 @@ namespace o2g.Types.CallCenterRealtimeNS
         QueueName,
 
         /// <summary>
+        /// The agent type.
+        /// </summary>
+        Type,
+
+        /// <summary>
         /// All attributes.
         /// </summary>
         ALL

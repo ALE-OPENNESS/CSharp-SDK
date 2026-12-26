@@ -85,6 +85,8 @@ namespace o2g.Utility
         /// <remarks>
         /// <para>
         /// For debuging purpose, it can be interesting to log the REST messages exchanged.
+        /// Passwords, PIN codes and session cookies are masked, but the traces still contain personal
+        /// data such as names, phone numbers and calls: do not activate them on a production environment.
         /// </para>
         /// <para>
         /// Activating REST traces must be done before the creation of the <see cref="HttpClient"/>, so before the call to the <see cref="O2G.Application.LoginAsync(string, string)"/> method.
@@ -117,43 +119,22 @@ namespace o2g.Utility
 
         internal static HttpClient Build()
         {
-            if (!TraceREST && !DisableSSValidation)
-            {
-                return new();
-            }
-            else
-            {
-                var httpClientHandler = new HttpClientHandler();
-
-                if (DisableSSValidation)
-                {
-                    httpClientHandler.ServerCertificateCustomValidationCallback += HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
-                }
-
-                if (TraceREST)
-                {
-                    return new(new LoggingHandler(httpClientHandler), true);
-                }
-                else
-                {
-                    return new(httpClientHandler, true);
-                }
-            }
+            return new(new HttpsOnlyHandler(TraceREST ? new LoggingHandler(BuildClientHandler()) : BuildClientHandler()), true);
         }
 
         internal static HttpClient BuildChunk()
         {
-            if (!DisableSSValidation)
+            return new(new HttpsOnlyHandler(BuildClientHandler()), true);
+        }
+
+        private static HttpClientHandler BuildClientHandler()
+        {
+            var httpClientHandler = new HttpClientHandler();
+            if (DisableSSValidation)
             {
-                return new();
-            }
-            else 
-            {
-                var httpClientHandler = new HttpClientHandler();
                 httpClientHandler.ServerCertificateCustomValidationCallback += HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
-                
-                return new(httpClientHandler, true);
             }
+            return httpClientHandler;
         }
     }
 }

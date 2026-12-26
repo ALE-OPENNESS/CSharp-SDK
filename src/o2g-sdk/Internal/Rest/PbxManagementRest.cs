@@ -116,9 +116,9 @@ namespace o2g.Internal.Rest
         {
             Uri uriGet = uri.Append(
                 AssertUtil.AssertPositive(nodeId, "nodeId").ToString(),
-                "instances",
-                AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"),
-                AssertUtil.NotNullOrEmpty(objectId, "objectId"));
+                "instances")
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"))
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectId, "objectId"));
 
             if ((attributes != null) && (attributes.Length > 0))
             {
@@ -164,8 +164,8 @@ namespace o2g.Internal.Rest
         {
             Uri uriGet = uri.Append(
                 AssertUtil.AssertPositive(nodeId, "nodeId").ToString(),
-                "instances",
-                AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"));
+                "instances")
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"));
 
             if (filter != null)
             {
@@ -233,9 +233,9 @@ namespace o2g.Internal.Rest
         {
             Uri uriPut = uri.Append(
                 AssertUtil.AssertPositive(nodeId, "nodeId").ToString(),
-                "instances",
-                AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"),
-                AssertUtil.NotNullOrEmpty(objectId, "objectId"));
+                "instances")
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"))
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectId, "objectId"));
 
             O2GPbxAttributeList pbxAttributes = new(attributes);
 
@@ -250,8 +250,8 @@ namespace o2g.Internal.Rest
         {
             Uri uriPost = uri.Append(
                 AssertUtil.AssertPositive(nodeId, "nodeId").ToString(),
-                "instances",
-                AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"));
+                "instances")
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"));
 
             O2GPbxAttributeList pbxAttributes = new(attributes);
 
@@ -266,9 +266,9 @@ namespace o2g.Internal.Rest
         {
             Uri uriDelete = uri.Append(
                 AssertUtil.AssertPositive(nodeId, "nodeId").ToString(),
-                "instances",
-                AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"),
-                AssertUtil.NotNullOrEmpty(objectId, "objectId"));
+                "instances")
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectInstanceDefinition, "objectInstanceDefinition"))
+                .AppendHierarchical(AssertUtil.NotNullOrEmpty(objectId, "objectId"));
 
             if (forceDelete)
             {

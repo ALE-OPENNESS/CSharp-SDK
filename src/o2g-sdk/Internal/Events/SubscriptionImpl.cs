@@ -17,6 +17,9 @@
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+using o2g.Events;
+using System.Linq;
+
 namespace o2g.Internal.Events
 {
     internal class SubscriptionImpl : Subscription
@@ -55,5 +58,10 @@ namespace o2g.Internal.Events
         public override string WebHookUrl => _webHook?.Url;
 
         internal IWebHook WebHook => _webHook;
+
+        internal bool HasPackage(EventPackage eventPackage)
+        {
+            return filter?.Selectors?.Any(selector => selector.Names?.Contains(eventPackage.Value) == true) == true;
+        }
     }
 }

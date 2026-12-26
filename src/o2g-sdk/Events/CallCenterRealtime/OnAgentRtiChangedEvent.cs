@@ -17,6 +17,10 @@
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+using o2g.Internal.Utility;
+using System;
+using System.Text.Json.Serialization;
+
 namespace o2g.Events.CallCenterRealtimeNS
 {
     /// <summary>
@@ -55,7 +59,9 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// <summary>
         /// Gets the logon date.
         /// </summary>
-        public int LogonDate { get; init; }
+        [JsonPropertyName("logonDate")]
+        [JsonConverter(typeof(RtiDateConverter))]
+        public DateTime? LogonDate { get; init; }
 
         /// <summary>
         /// Gets the agent service state.
@@ -65,7 +71,9 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// <summary>
         /// Gets the state date.
         /// </summary>
-        public int StateDate { get; init; }
+        [JsonPropertyName("serviceStateDate")]
+        [JsonConverter(typeof(RtiDateConverter))]
+        public DateTime? StateDate { get; init; }
 
         /// <summary>
         /// Gets the agent phone state.
@@ -75,7 +83,9 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// <summary>
         /// Gets the phone state date.
         /// </summary>
-        public int PhoneStateDate { get; init; }
+        [JsonPropertyName("phoneStateDate")]
+        [JsonConverter(typeof(RtiDateConverter))]
+        public DateTime? PhoneStateDate { get; init; }
 
         /// <summary>
         /// Gets the name of the pilot that distributed the call.
@@ -110,31 +120,37 @@ namespace o2g.Events.CallCenterRealtimeNS
         /// <summary>
         /// Gets the number of ACD calls handled by the agent.
         /// </summary>
+        [JsonPropertyName("nbOfServedACDCalls")]
         public int NbOfServedAcdCalls { get; init; }
 
         /// <summary>
         /// Gets the number of outgoing ACD calls placed by the agent.
         /// </summary>
+        [JsonPropertyName("nbOfOutgoingACDCalls")]
         public int NbOfOutgoingAcdCalls { get; init; }
 
         /// <summary>
         /// Gets the number of ACD calls refused by the agent.
         /// </summary>
+        [JsonPropertyName("nbOfRefusedACDCalls")]
         public int NbOfRefusedAcdCalls { get; init; }
 
         /// <summary>
         /// Gets the number of ACD calls picked up by the agent.
         /// </summary>
+        [JsonPropertyName("nbOfInterceptedACDCalls")]
         public int NbOfInterceptedAcdCalls { get; init; }
 
         /// <summary>
         /// Gets the number of ACD calls transferred by the agent.
         /// </summary>
+        [JsonPropertyName("nbOfTransferedACDCalls")]
         public int NbOfTransferredAcdCalls { get; init; }
 
         /// <summary>
         /// Gets the processing group in which the agent is logged in.
         /// </summary>
+        [JsonPropertyName("currentPG")]
         public string CurrentProcessingGroup { get; init; }
 
         /// <summary>

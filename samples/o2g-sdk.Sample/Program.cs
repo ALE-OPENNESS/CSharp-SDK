@@ -53,6 +53,11 @@ namespace o2g_sdk.Sample
                     // Listener was stopped — exit gracefully
                     break;
                 }
+                catch (Exception e)
+                {
+                    // A bad request must not stop the reception of the following ones
+                    Console.WriteLine($"[WebHook] Request ignored: {e.Message}");
+                }
             }
         }
 

@@ -65,6 +65,17 @@ namespace o2g.Tests.Services
             Context = TestContext()
         };
 
+        [Fact]
+        public void ProgressEvent_ReadsBothReportPaths()
+        {
+            var ev = (OnAcdStatsProgressEvent)EventBuilder.Get(
+                "{\"eventName\":\"OnAcdStatsProgress\",\"step\":\"FORMATED\"," +
+                "\"fullResPath\":\"https://fake-o2g/a.zip\",\"xlsfullResPath\":\"https://fake-o2g/b.zip\"}").Event;
+
+            ev.FullResPath.Should().Be("https://fake-o2g/a.zip");
+            ev.XlsFullResPath.Should().Be("https://fake-o2g/b.zip");
+        }
+
         private void FireProgressEvent(AcdProgressStep step, string fullResPath = null, string xlsFullResPath = null, int nbTot = 0, int nbProcessed = 0)
         {
             EventHandlers.Throw(new O2GEventDescriptor(

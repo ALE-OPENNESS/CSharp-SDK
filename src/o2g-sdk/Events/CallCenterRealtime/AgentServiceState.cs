@@ -25,6 +25,7 @@ namespace o2g.Events.CallCenterRealtimeNS
     /// <summary>
     /// <c>AgentType</c> represents the possible represents the possible states for an agent.
     /// </summary>
+    [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: AgentServiceState.Unknown)]
     public enum AgentServiceState
     {
 

@@ -17,7 +17,9 @@
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+using o2g.Events;
 using o2g.Internal.Events;
+using o2g.Internal.Rest;
 using o2g.Internal.Services;
 using o2g.Internal.Types;
 using o2g.Internal.Utility;
@@ -97,12 +99,13 @@ namespace o2g.Internal
                         return;
                     }
                 }
-                catch (OperationCanceledException)
+                catch (OperationCanceledException) when (Token.IsCancellationRequested)
                 {
                     throw;
                 }
-                catch (HttpRequestException e)
+                catch (Exception e)
                 {
+                    // Includes the timeouts, which are not HttpRequestException
                     logger.Error(e, "Keep-alive network error");
                     var b = _policy.OnKeepAliveFailure(e);
                     if (b.IsAbort)
@@ -152,7 +155,19 @@ namespace o2g.Internal
         public IAccount Account => _account;
 
         public ITelephony TelephonyService => serviceFactory.GetTelephonyService();
-        public IUsers UsersService => serviceFactory.GetUsersService();
+        public IUsers UsersService
+        {
+            get
+            {
+                var usersService = serviceFactory.GetUsersService();
+                usersService.PasswordChanged = PasswordChanged;
+                return usersService;
+            }
+        }
+
+        // Called with the login name and the new password, when a password has been changed
+        internal Action<string, string> PasswordChanged { get; set; }
+
         public IRouting RoutingService => serviceFactory.GetRoutingService();
         public IMessaging MessagingService => serviceFactory.GetMessagingService();
         public IMaintenance MaintenanceService => serviceFactory.GetMaintenanceService();
@@ -170,7 +185,18 @@ namespace o2g.Internal
         public IAnalytics AnalyticsService => serviceFactory.GetAnalyticsService();
         public IUserManagement UserManagementService => serviceFactory.GetUserManagementService();
         public IRecording RecordingService => serviceFactory.GetRecordingService();
-        public ICallCenterStatistics CallCenterStatisticsService => serviceFactory.GetCallCenterStatisticsService();
+        public ICallCenterStatistics CallCenterStatisticsService
+        {
+            get
+            {
+                _statisticsService = serviceFactory.GetCallCenterStatisticsService();
+                _statisticsService.ProgressEventsAvailable = _statisticsEventsAvailable;
+                return _statisticsService;
+            }
+        }
+
+        private CallCenterStatisticsRest _statisticsService;
+        private bool _statisticsEventsAvailable;
 
         internal SessionImpl(ServiceFactory serviceFactory, SessionInfo info, string loginName, bool passwordIsGoingToExpire, SessionMonitoringPolicy policy)
         {
@@ -254,6 +280,8 @@ namespace o2g.Internal
         // Used during session recovery when the server is unreachable.
         internal async Task CloseLocalAsync()
         {
+            _statisticsService?.AbortPendingRequest();
+
             if (chunkEventing != null)
             {
                 await chunkEventing.Stop();
@@ -287,6 +315,12 @@ namespace o2g.Internal
 
                 logger.Trace("Subscription has been accepted.");
 
+                _statisticsEventsAvailable = subscription.HasPackage(EventPackage.AcdStatistics);
+                if (_statisticsService != null)
+                {
+                    _statisticsService.ProgressEventsAvailable = _statisticsEventsAvailable;
+                }
+
                 if (subscription.WebHook != null)
                 {
                     // Webhook eventing: queue events from the HTTP handler, dispatch from a background thread
@@ -295,7 +329,7 @@ namespace o2g.Internal
                     _webHookDispatcher = DependancyResolver.Resolve(new ChunkEventDispatcher(eventQueue, null, _policy));
                     _webHookDispatcher.Start();
 
-                    subscription.WebHook.ConnectProcessor(new WebHookEventProcessor(eventQueue));
+                    subscription.WebHook.ConnectProcessor(new WebHookEventProcessor(eventQueue, _policy));
                     _webHook = subscription.WebHook;
 
                     logger.Info("Webhook eventing is configured.");
@@ -306,11 +340,11 @@ namespace o2g.Internal
                     Uri chunkUri;
                     if (serviceFactory.AccessMode == AccessMode.Private)
                     {
-                        chunkUri = new UriBuilder(subscriptionResult.PrivatePollingUrl).Uri;
+                        chunkUri = UriExtensions.CreateHttps(subscriptionResult.PrivatePollingUrl);
                     }
                     else
                     {
-                        chunkUri = new UriBuilder(subscriptionResult.PublicPollingUrl).Uri;
+                        chunkUri = UriExtensions.CreateHttps(subscriptionResult.PublicPollingUrl);
                     }
 
                     chunkEventing = new(chunkUri, null, _policy, SignalSessionLost);
@@ -335,6 +369,8 @@ namespace o2g.Internal
 
         public async Task Close()
         {
+            _statisticsService?.AbortPendingRequest();
+
             // First stop eventing if eventing exist
             if (subscriptionId != null)
             {

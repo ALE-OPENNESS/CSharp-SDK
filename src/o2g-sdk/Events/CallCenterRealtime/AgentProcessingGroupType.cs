@@ -25,6 +25,7 @@ namespace o2g.Events.CallCenterRealtimeNS
     /// <summary>
     /// <c>AgentProcessingGroupType</c> represents the possible type of agent processing group in a realtime event.
     /// </summary>
+    [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: AgentProcessingGroupType.Unknown)]
     public enum AgentProcessingGroupType
     {
         /// <summary>

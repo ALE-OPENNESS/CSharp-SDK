@@ -70,6 +70,9 @@ namespace o2g.Internal.Rest
             remove => _eventHandlers.UserDeleted -= value;
         }
 
+        // Called with the login name and the new password, when a password has been changed
+        internal Action<string, string> PasswordChanged { get; set; }
+
         public UsersRest(Uri uri) : base(uri)
         {
 
@@ -87,7 +90,12 @@ namespace o2g.Internal.Rest
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
             HttpResponseMessage response = await httpClient.PutAsync(uri.Append(loginName, "password"), content);
-            return await IsSucceeded(response);
+            bool changed = await IsSucceeded(response);
+            if (changed)
+            {
+                PasswordChanged?.Invoke(loginName, newPassword);
+            }
+            return changed;
         }
 
         public async Task<User> GetByCompanyPhoneAsync(string companyPhone)
@@ -110,7 +118,7 @@ namespace o2g.Internal.Rest
 
         public async Task<SupportedLanguages> GetSupportedLanguagesAsync(string loginName)
         {
-            Uri uriGet = uri.Append(loginName, "preferences/supportedLanguages");
+            Uri uriGet = uri.Append(loginName, "preferences", "supportedLanguages");
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
 
             return await GetResult<SupportedLanguages>(response);

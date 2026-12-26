@@ -73,6 +73,11 @@ namespace o2g.Types.CallCenterRealtimeNS
         LongestWaitingTimeInList,
 
         /// <summary>
+        /// The queue type.
+        /// </summary>
+        Type,
+
+        /// <summary>
         /// All attributes.
         /// </summary>
         ALL

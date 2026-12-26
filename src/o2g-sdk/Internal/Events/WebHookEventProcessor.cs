@@ -23,23 +23,20 @@ namespace o2g.Internal.Events
 {
     internal class WebHookEventProcessor : IEventProcessor
     {
-        private static readonly NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
 
         private readonly BlockingCollection<O2GEventDescriptor> _eventQueue;
+        private readonly SessionMonitoringPolicy _policy;
 
-        public WebHookEventProcessor(BlockingCollection<O2GEventDescriptor> eventQueue)
+        public WebHookEventProcessor(BlockingCollection<O2GEventDescriptor> eventQueue, SessionMonitoringPolicy policy)
         {
+            _policy = policy;
             _eventQueue = eventQueue;
         }
 
         public void Process(string rawEvent)
         {
-            O2GEventDescriptor eventDescriptor = EventBuilder.Get(rawEvent);
-            if (eventDescriptor == null)
-            {
-                logger.Error("Unable to create Event from {event}", rawEvent);
-            }
-            else
+            O2GEventDescriptor eventDescriptor = EventBuilder.TryGet(rawEvent, _policy);
+            if (eventDescriptor != null)
             {
                 _eventQueue.Add(eventDescriptor);
             }

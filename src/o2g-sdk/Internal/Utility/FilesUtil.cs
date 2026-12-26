@@ -19,7 +19,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -27,7 +29,6 @@ namespace o2g.Internal.Utility
 {
     internal static class FileUtil
     {
-        private static readonly Random _random = new();
 
         private static readonly string[] _knownFolderGuids = new string[]
         {
@@ -117,10 +118,58 @@ namespace o2g.Internal.Utility
         /// <param name="length">The file length (without the extension)</param>
         /// <param name="extension">An optional extension.</param>
         /// <returns>The random file name</returns>
+        /// <summary>
+        /// Keeps only the last part of a file name received from the server.
+        /// </summary>
+        /// <returns>The file name, or <see langword="null"/> if it can't be used.</returns>
+        public static string GetSafeFileName(string fileName)
+        {
+            if (fileName == null)
+            {
+                return null;
+            }
+
+            // '\\' and ':' are separators on Windows only, but must be refused everywhere
+            string name = fileName.Substring(fileName.LastIndexOfAny(new[] { '/', '\\', ':' }) + 1);
+            name = string.Concat(name.Where(c => !char.IsControl(c) && !"<>\"|?*".Contains(c))).Trim().TrimEnd('.', ' ');
+            if (name.Length == 0)
+            {
+                return null;
+            }
+
+            // Names of devices on Windows, whatever the extension
+            string device = name.Split('.')[0].TrimEnd().ToUpperInvariant();
+            bool reserved = device is "CON" or "PRN" or "AUX" or "NUL" ||
+                ((device.Length == 4) && (device.StartsWith("COM") || device.StartsWith("LPT")) && char.IsDigit(device[3]));
+            return reserved ? "_" + name : name;
+        }
+
+        /// <summary>
+        /// Creates a file in the directory. An existing file is never overwritten: a number is added to the name.
+        /// </summary>
+        public static FileStream CreateNewFile(string directory, string fileName)
+        {
+            string baseName = Path.GetFileNameWithoutExtension(fileName);
+            string extension = Path.GetExtension(fileName);
+
+            for (int i = 0; ; i++)
+            {
+                string path = Path.Combine(directory, i == 0 ? fileName : $"{baseName} ({i}){extension}");
+                try
+                {
+                    return new FileStream(path, FileMode.CreateNew);
+                }
+                catch (IOException) when (File.Exists(path) && (i < 1000))
+                {
+                    // Try the next name
+                }
+            }
+        }
+
         public static string GetRandomFileName(int length, string extension = null)
         {
             const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz";
-            string rand = new string(Enumerable.Repeat(chars, length).Select(s => s[_random.Next(s.Length)]).ToArray());
+            string rand = new string(Enumerable.Repeat(chars, length).Select(s => s[RandomNumberGenerator.GetInt32(s.Length)]).ToArray());
 
             if (extension == null)
             {
@@ -128,7 +177,7 @@ namespace o2g.Internal.Utility
             }
             else
             {
-                return rand + ".extension";
+                return rand + "." + extension;
             }
         }
     }
