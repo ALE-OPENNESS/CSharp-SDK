@@ -20,7 +20,7 @@
 namespace o2g.Types.ManagementNS
 {
     /// <summary>
-    /// <c>PbxObjectDefinition</c> represent an OmniPCX Enterprise object definition.
+    /// <c>PbxObjectDefinition</c> represents an OmniPCX Enterprise object definition.
     /// </summary>
     public class PbxObjectDefinition
     {

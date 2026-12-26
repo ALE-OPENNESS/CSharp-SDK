@@ -23,7 +23,7 @@ using System.Text.Json.Serialization;
 namespace o2g.Types.TelephonyNS.CallNS
 {
     /// <summary>
-    /// <c>RecordState</c> represent the recording state.
+    /// <c>RecordState</c> represents the recording state.
     /// </summary>
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RecordState.Unknown)]
     public enum RecordState

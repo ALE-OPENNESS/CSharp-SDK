@@ -28,7 +28,7 @@ namespace o2g.Types.MessagingNS
     public class VoiceMessage
     {
         /// <summary>
-        /// This propery gives the unique identifier of this message.
+        /// This property gives the unique identifier of this message.
         /// </summary>
         /// <value>
         /// A string value that identify the message.
@@ -55,12 +55,12 @@ namespace o2g.Types.MessagingNS
         /// This property gives the date and time the message has been deposited.
         /// </summary>
         /// <value>
-        /// A <see cref="Date"/> object represnting the time the message has been deposited.
+        /// A <see cref="Date"/> object representing the time the message has been deposited.
         /// </value>
         public DateTime Date { get; init; }
 
         /// <summary>
-        /// This property indicates whether the message has been read.
+        /// This property indicates whether the message is unread.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the message is unread; <see langword="false"/> otherwise.

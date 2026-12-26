@@ -44,7 +44,7 @@ namespace o2g.Types.PhoneSetProgrammingNS
         /// Return the associated phone number.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> that represents the associate phone numnber or <see langword="null"/> if there is no associate.
+        /// A <see langword="string"/> that represents the associate phone number or <see langword="null"/> if there is no associate.
         /// </value>
         public string Associate { get; init; }
     }

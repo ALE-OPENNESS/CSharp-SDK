@@ -49,10 +49,10 @@ namespace o2g.Types.CommunicationLogNS
         public string CallRef { get; init; }
 
         /// <summary>
-        /// Return whether this com record represents a non aknowledged missed call.
+        /// Return whether this com record has been acknowledged.
         /// </summary>
         /// <value>
-        /// <see langword="true"/> if the com record is related to an unanswered call not acknowledged; <see langword="false"/> otherwise.
+        /// <see langword="false"/> if the com record is related to an unanswered incoming call that has not been acknowledged; <see langword="true"/> otherwise.
         /// </value>
         public bool Acknowledged { get; init; }
 
@@ -65,10 +65,10 @@ namespace o2g.Types.CommunicationLogNS
         public List<ComRecordParticipant> Participants { get; init; }
 
         /// <summary>
-        /// Return the date the call has began.
+        /// Return the date the call began.
         /// </summary>
         /// <value>
-        /// A <see cref="DateTime"/> value that represents the date the call has began.
+        /// A <see cref="DateTime"/> value that represents the date the call began.
         /// </value>
         [JsonPropertyName("beginDate")]
         public DateTime Begin { get; init; }

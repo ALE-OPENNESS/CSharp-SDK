@@ -33,10 +33,10 @@ namespace o2g.Types.TelephonyNS.DeviceNS
         public string DeviceId { get; init; }
 
         /// <summary>
-        /// This property return the device operational state.
+        /// This property returns the device operational state.
         /// </summary>
         /// <value>
-        /// A <see cref="OperationalState"/> value that give sthe device operational state.
+        /// An <see cref="OperationalState"/> value that gives the device operational state.
         /// </value>
         public OperationalState State { get; init; }
     }

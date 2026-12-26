@@ -79,13 +79,13 @@ namespace o2g.Types.ManagementNS
         /// </returns>
         /// <remarks>
         /// It's possible to chain the <c>Add</c> to create a complete sequence.
-        /// <exemple>
+        /// <example>
         /// <code>
         ///     attrList.Add(PbxAttribute.Create("Name", PbxAttributeMap.Create()
         ///                                                 .Add(PbxAttribute.Create("Elem1", true))
         ///                                                 .Add(PbxAttribute.Create("Elem2", 23))));
         /// </code>
-        /// </exemple>
+        /// </example>
         /// </remarks>
         public PbxAttributeMap Add(PbxAttribute value)
         {
@@ -100,7 +100,7 @@ namespace o2g.Types.ManagementNS
         /// The new created <see cref="PbxAttributeMap"/> object.
         /// </returns>
         /// <remarks>
-        /// Use this method to create a new sequence of attribute. For exemple:
+        /// Use this method to create a new sequence of attribute. For example:
         /// <pre>
         ///    Sequence {
         ///       Param1 := Integer,
@@ -130,7 +130,7 @@ namespace o2g.Types.ManagementNS
         /// The new created <see cref="PbxAttributeMap"/> object.
         /// </returns>
         /// <remarks>
-        /// Use this method to create a new sequence of attribute. For exemple:
+        /// Use this method to create a new sequence of attribute. For example:
         /// <pre>
         ///    Sequence {
         ///       Param1 := Integer,

@@ -49,7 +49,7 @@ namespace o2g.Events
         public static EventPackage EventSummary { get { return new EventPackage("eventSummary"); } }
 
         /// <summary>
-        /// The event package value to subscribe to communictaion log events.
+        /// The event package value to subscribe to communication log events.
         /// </summary>
         /// <seealso cref="ICommunicationLog"/>
         public static EventPackage CommunicationLog { get { return new EventPackage("unifiedComLog"); } }

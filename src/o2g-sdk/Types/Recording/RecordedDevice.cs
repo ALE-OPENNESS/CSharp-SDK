@@ -17,44 +17,49 @@
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 using System.Collections.Generic;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RecordingNS
 {
-    /// <summary>
-    /// Represent a RecordedDevice.
-    /// </summary>
+    // <summary>
+    // Represents a recorded device.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class RecordedDevice
     {
-        /// <summary>
-        /// This property is the phone number of the Device.
-        /// </summary>
-        /// <value>
-        /// The <see langword="string"/> value that identifies this device.
-        /// </value>
+        // <summary>
+        // This property is the phone number of the Device.
+        // </summary>
+        // <value>
+        // The <see langword="string"/> value that identifies this device.
+        // </value>
         public string Number { get; init; }
 
-        /// <summary>
-        /// Gets a value indicating whether this device can perform a record-on-demand request.
-        /// </summary>
-        /// <value>
-        /// <see langword="true"/> if the device can be recorded on demand; <see langword="false"/> otherwise.
-        /// </value>
+        // <summary>
+        // Gets a value indicating whether this device can perform a record-on-demand request.
+        // </summary>
+        // <value>
+        // <see langword="true"/> if the device can be recorded on demand; <see langword="false"/> otherwise.
+        // </value>
         public bool Recordable { get; init; }
 
-        /// <summary>
-        /// Start mode capability of the device. <see langword="null"/> if device is not recordable on demand.
-        /// </summary>
-        /// <value>
-        /// A <see cref="RecordingStartType"/> that represents the start recording capabilities.
-        /// </value>
+        // <summary>
+        // Start mode capability of the device. <see langword="null"/> if device is not recordable on demand.
+        // </summary>
+        // <value>
+        // A <see cref="RecordingStartType"/> that represents the start recording capabilities.
+        // </value>
         public RecordingStartType StartCapabilities { get; init; }
 
-        /// <summary>
-        /// Gets the list of recorder which manage the device.
-        /// </summary>
-        /// <value>
-        /// A list of <see langword="string"/> that represent recorders.
-        /// </value>
+        // <summary>
+        // Gets the list of recorder which manage the device.
+        // </summary>
+        // <value>
+        // A list of <see langword="string"/> that represents recorders.
+        // </value>
         public List<string> Recorders { get; init; }
     }
 }

@@ -65,7 +65,7 @@ namespace o2g.Types.CommonNS
         Blocked,
 
         /// <summary>
-        /// Unknown agent state.
+        /// Unknown service state.
         /// </summary>
         [JsonPropertyName("unknown")]
         Unknown

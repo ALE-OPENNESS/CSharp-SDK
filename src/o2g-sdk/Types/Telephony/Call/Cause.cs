@@ -119,7 +119,7 @@ namespace o2g.Types.TelephonyNS.CallNS
         Transferred,
 
         /// <summary>
-        /// The call has been put in wait..
+        /// The call has been put in wait.
         /// </summary>
         [EnumMember(Value = "CAMP_ON")]
         CampOn,

@@ -22,7 +22,7 @@ namespace o2g.Types
     /// <summary>
     /// This class represents an Account that open an O2G session.
     /// </summary>
-    /// <para>With version 2.7.4 security has been reinforced. User authentication can be delegated to and external LDAP server. The Account class allow to retrieve the O2G user authenticated when LDAP credential is used.
+    /// <para>With version 2.7.4 security has been reinforced. User authentication can be delegated to an external LDAP server. The Account class allows to retrieve the O2G user authenticated when LDAP credential is used.
     /// </para>
     /// <remarks>
     /// Added in version 2.7.4
@@ -35,12 +35,12 @@ namespace o2g.Types
         string LoginName { get; }
 
         /// <summary>
-        /// This property is the OG2 user login corresponding to the LoginName. It has the form oxeXXXXX, where XXXXX is the OXE subscriber directory number.
+        /// This property is the O2G user login corresponding to the LoginName. It has the form oxeXXXXX, where XXXXX is the OXE subscriber directory number.
         /// </summary>
         string O2GUserLoginName { get; }
 
         /// <summary>
-        /// This property indicates whether the password used to authenticate this account is foing to expired.
+        /// This property indicates whether the password used to authenticate this account 
         /// is about to expire and must be changed.
         /// </summary>
         bool IsGoingToExpired { get; }

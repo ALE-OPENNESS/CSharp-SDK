@@ -106,8 +106,8 @@ namespace o2g.Types.CommunicationLogNS
     /// if no optimization is asked, all the participants are identified with their full identity.
     /// </description></item>
     /// <item><description>
-    /// If the <c>optimized</c> parameter is set to <see langword="true"/>, only the first occurence of a participant (owner or other) is identified with its 
-    /// full identity. The following occurences are identified only with the phonenumber.
+    /// If the <c>optimized</c> parameter is set to <see langword="true"/>, only the first occurrence of a participant (owner or other) is identified with its 
+    /// full identity. The following occurrences are identified only with the phonenumber.
     /// </description></item>
     /// </list>
     /// </para>
@@ -130,7 +130,7 @@ namespace o2g.Types.CommunicationLogNS
         /// </summary>
         /// <value>
         /// A <see langword="bool"/> value that indicates if the participant has answered the call, or a <see langword="null"/> value 
-        /// if it has been impossible to identify wheter the participant has answered.
+        /// if it has been impossible to identify whether the participant has answered.
         /// </value>
         public bool? Answered { get; init; }
 

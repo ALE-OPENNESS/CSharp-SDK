@@ -42,7 +42,7 @@ namespace o2g.Types.ManagementNS
     /// An OctetString or a ByteString are equivalent to a <see langword="string"/>.
     /// 
     /// <h3>Sequence</h3>
-    /// A Sequence is a structured data whose attribute member have a specific name and type: For exemple
+    /// A Sequence is a structured data whose attribute member have a specific name and type: For example
     /// <pre>
     ///    Skill := Sequence {
     ///       Skill_Nb := Integer,
@@ -73,7 +73,7 @@ namespace o2g.Types.ManagementNS
     /// <remarks>
     /// <para>
     /// <c>PbxAttribute</c> provide conversion method to usual C# types. The conversion is 
-    /// controlled "at the best", but it can not check all the possible error case. An Enumerated value and an OctetString value can
+    /// controlled "at the best", but it cannot check all the possible error case. An Enumerated value and an OctetString value can
     /// both be converted to a <see langword="string"/>.
     /// </para>
     /// <para>
@@ -279,7 +279,7 @@ namespace o2g.Types.ManagementNS
         /// Return the value of this attribute as a sequence of attributes.
         /// </summary>
         /// <returns>
-        /// The <see cref="PbxAttributeMap"/> object that reprepresents this attribute sequence value.
+        /// The <see cref="PbxAttributeMap"/> object that represents this attribute sequence value.
         /// </returns>
         public PbxAttributeMap AsAttributeMap()
         {

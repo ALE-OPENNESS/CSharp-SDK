@@ -45,7 +45,7 @@ namespace o2g.Types.ManagementNS
 
 
     /// <summary>
-    /// <c>AttributeModel</c> represents an attribute in an OmniPCX Enterprise object model.
+    /// <c>ModelAttribute</c> represents an attribute in an OmniPCX Enterprise object model.
     /// </summary>
     public class ModelAttribute
     {
@@ -72,7 +72,7 @@ namespace o2g.Types.ManagementNS
         /// Return the attribute type.
         /// </summary>
         /// <value>
-        /// A <see cref="AttributeType"/> value that represents this attribute type.
+        /// An <see cref="AttributeType"/> value that represents this attribute type.
         /// </value>
         public AttributeType Type { get; init; }
 
@@ -93,10 +93,10 @@ namespace o2g.Types.ManagementNS
         public List<string> AllowedValues { get; init; }
 
         /// <summary>
-        /// Return the maximum length of the attribute value when the attribute is an byte string.
+        /// Return the length constraint of the attribute value when the attribute is an octet string.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that is the maximum length of a byte string attribute.
+        /// An <see cref="ManagementNS.OctetStringLength"/> object that gives the minimal and the maximum length.
         /// </value>
         public OctetStringLength OctetStringLength { get; init; }
 
@@ -120,7 +120,7 @@ namespace o2g.Types.ManagementNS
         /// Return in which context this attribute is used.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> that indicate when this attribute can be used.
+        /// A <see langword="string"/> that indicates when this attribute can be used.
         /// </value>
         public string UsedWhen { get; init; }
     }

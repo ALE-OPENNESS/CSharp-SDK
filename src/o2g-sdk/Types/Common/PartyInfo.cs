@@ -49,7 +49,7 @@ namespace o2g.Types.CommonNS
                 [EnumMember(Value = "DEVICE")]
                 Device,
                 /// <summary>
-                /// The participant is a service of the system. For exemple the voice mail.
+                /// The participant is a service of the system. For example, the voice mail.
                 /// </summary>
                 [EnumMember(Value = "SERVICE")]
                 Service,
@@ -116,7 +116,7 @@ namespace o2g.Types.CommonNS
         }
 
         /// <summary>
-        /// Represent the information used to uniquely identify a participant.
+        /// Represents the information used to uniquely identify a participant.
         /// </summary>
         public class Identifier
         {
@@ -142,7 +142,7 @@ namespace o2g.Types.CommonNS
         /// This property is the identifier of this party.
         /// </summary>
         /// <value>
-        /// A <see cref="Identifier"/> that gives the unique identity of this participant.
+        /// An <see cref="Identifier"/> that gives the unique identity of this participant.
         /// </value>
         public Identifier Id { get; set; }
 
@@ -175,7 +175,7 @@ namespace o2g.Types.CommonNS
         /// The party type.
         /// </summary>
         /// <value>
-        /// A <see cref="ParticipantType"/> enum value thats is this party participant type.
+        /// A <see cref="ParticipantType"/> enum value that is this party participant type.
         /// </value>
         public ParticipantType Type { get; set; }
     }

@@ -81,8 +81,19 @@ namespace o2g
             public static Behavior RetryAfter(int milliseconds) => new(Math.Max(0, milliseconds));
 
             /// <summary>
-            /// Abort the current operation and trigger session recovery.
+            /// Stop retrying the current operation.
             /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Returned by <see cref="OnChunkChannelFailure"/> or <see cref="OnKeepAliveFailure"/>, it signals the
+            /// session loss and starts the session recovery.
+            /// </para>
+            /// <para>
+            /// Returned by <see cref="OnConnectFailure"/>, it stops the connection attempts: during the login,
+            /// <c>LoginAsync</c> throws an <see cref="O2GException"/>; during a recovery, the recovery ends and
+            /// <see cref="OnSessionLost"/> is called a last time.
+            /// </para>
+            /// </remarks>
             public static Behavior Abort() => new(-1);
 
             internal bool IsAbort => _delayMs < 0;

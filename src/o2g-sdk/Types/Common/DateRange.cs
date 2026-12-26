@@ -22,7 +22,7 @@ using System;
 namespace o2g.Types.AnalyticsNS
 {
     /// <summary>
-    /// <c>TimeRange</c> represents an interval between two dates. It is used to filter analytics requests
+    /// <c>DateRange</c> represents an interval between two dates. It is used to filter analytics requests
     /// </summary>
     /// <see cref="IAnalytics.GetChargingsAsync(int, DateRange, int?, bool)"/>
     public class DateRange
@@ -44,7 +44,7 @@ namespace o2g.Types.AnalyticsNS
         public DateTime to { get; init; }
 
         /// <summary>
-        /// Construct a new <c>TimeRange</c>, with the specified "from" date and "to" date.
+        /// Construct a new <c>DateRange</c>, with the specified "from" date and "to" date.
         /// </summary>
         /// <param name="from">The "from" date.</param>
         /// <param name="to">The "to" date.</param>
@@ -55,7 +55,7 @@ namespace o2g.Types.AnalyticsNS
         }
 
         /// <summary>
-        /// Construct a new <c>TimeRange</c> with the specified "from" date and a specified number of days.
+        /// Construct a new <c>DateRange</c> with the specified "from" date and a specified number of days.
         /// </summary>
         /// <param name="from">The "from" date.</param>
         /// <param name="days">The number of days in this range.</param>

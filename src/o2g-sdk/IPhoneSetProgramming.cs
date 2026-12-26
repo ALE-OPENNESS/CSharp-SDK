@@ -28,7 +28,7 @@ namespace o2g
     /// <summary>
     /// <c>IPhoneSetProgramming</c> allows managing the programmable keys, soft keys, and device settings
     /// of the phone sets assigned to a user.
-    /// Using this service requires having a <b>API_PHONESETPROG</b> license.
+    /// Using this service requires having a <b>PHONESETPROG</b> license.
     /// </summary>
     /// <remarks>
     /// If the session has been opened for a user, the <c>loginName</c> parameter is ignored, but it is mandatory if the session has been opened by an administrator.

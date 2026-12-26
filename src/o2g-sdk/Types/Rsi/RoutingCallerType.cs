@@ -19,31 +19,36 @@
 
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RsiNS
 {
-    /// <summary>
-    /// <c>RoutingCallerType</c> represents the call origin of a route request.
-    /// </summary>
-    /// <seealso cref="RouteRequest"/>
+    // <summary>
+    // <c>RoutingCallerType</c> represents the call origin of a route request.
+    // </summary>
+    // <seealso cref="RouteRequest"/>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RoutingCallerType.Unknown)]
     public enum RoutingCallerType
     {
-        /// <summary>
-        /// The call is internal.
-        /// </summary>
+        // <summary>
+        // The call is internal.
+        // </summary>
         [EnumMember(Value = "INTERNAL")]
         Internal,
 
-        /// <summary>
-        /// The call is external.
-        /// </summary>
+        // <summary>
+        // The call is external.
+        // </summary>
         [EnumMember(Value = "EXTERNAL")]
         External,
 
-        /// <summary>
-        /// The call origin is unknown.
-        /// </summary>
+        // <summary>
+        // The call origin is unknown.
+        // </summary>
         [EnumMember(Value = "UNKNOWN")]
         Unknown
     }

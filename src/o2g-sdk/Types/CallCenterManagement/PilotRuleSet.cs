@@ -102,6 +102,11 @@ namespace o2g.Types.CallCenterManagementNS
         public IReadOnlyCollection<PilotRule> Rules
             => new ReadOnlyCollection<PilotRule>(_rules.Values.ToList());
 
+        /// <summary>
+        /// This conversion is not implemented. Use <see cref="Rules"/> to get the list of rules.
+        /// </summary>
+        /// <param name="v">The rule set.</param>
+        /// <exception cref="NotImplementedException">Always thrown.</exception>
         public static implicit operator List<object>(PilotRuleSet v)
         {
             throw new NotImplementedException();

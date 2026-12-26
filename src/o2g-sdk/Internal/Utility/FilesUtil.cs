@@ -113,14 +113,9 @@ namespace o2g.Internal.Utility
 
 
         /// <summary>
-        /// Create a random file of the specified length and with the specified optional extension
-        /// </summary>
-        /// <param name="length">The file length (without the extension)</param>
-        /// <param name="extension">An optional extension.</param>
-        /// <returns>The random file name</returns>
-        /// <summary>
         /// Keeps only the last part of a file name received from the server.
         /// </summary>
+        /// <param name="fileName">The file name received from the server.</param>
         /// <returns>The file name, or <see langword="null"/> if it can't be used.</returns>
         public static string GetSafeFileName(string fileName)
         {

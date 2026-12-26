@@ -22,7 +22,7 @@ using o2g.Types.CallCenterAgentNS;
 namespace o2g.Events.CallCenterAgent
 {
     /// <summary>
-    /// This event is raised when an agent change the activation of one or several skills.
+    /// This event is raised when an agent changes the activation of one or several skills.
     /// </summary>
     public class OnAgentSkillChangedEvent : O2GEvent
     {
@@ -38,7 +38,7 @@ namespace o2g.Events.CallCenterAgent
         /// Return the agent skills.
         /// </summary>
         /// <value>
-        /// A <see cref="AgentSkillSet"/> object that represents the agent skills.
+        /// An <see cref="AgentSkillSet"/> object that represents the agent skills.
         /// </value>
         public AgentSkillSet Skills { get; init; }
     }

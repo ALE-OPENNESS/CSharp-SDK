@@ -35,13 +35,13 @@ namespace o2g.Types.TelephonyNS.UserNS
         Free,
 
         /// <summary>
-        /// The user is busy. There is almost one call in progress.
+        /// The user is busy. There is at least one call in progress.
         /// </summary>
         [EnumMember(Value = "BUSY")]
         Busy,
 
         /// <summary>
-        /// The user's state can not be retrieve.
+        /// The user's state cannot be retrieved.
         /// </summary>
         [EnumMember(Value = "UNKNOWN")]
         Unknown

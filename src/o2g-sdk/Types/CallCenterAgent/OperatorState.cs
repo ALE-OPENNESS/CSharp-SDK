@@ -61,7 +61,7 @@ namespace o2g.Types.CallCenterAgentNS
         }
 
         /// <summary>
-        /// <c>AgentDynamicState</c> represents the CCD operator dynamic state.
+        /// <c>OperatorDynamicState</c> represents the CCD operator dynamic state.
         /// </summary>
         [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: OperatorDynamicState.Unknown)]
         public enum OperatorDynamicState
@@ -109,19 +109,19 @@ namespace o2g.Types.CallCenterAgentNS
             Withdraw,
 
             /// <summary>
-            /// The operator is in withdraw from the call distribution because he is treating an IM.
+            /// The operator is in withdraw from the call distribution because they are treating an IM.
             /// </summary>
             [EnumMember(Value = "WRAPUP_IM")]
             WrapupIm,
 
             /// <summary>
-            /// The operator is in withdraw from the call distribution because he is treating an email.
+            /// The operator is in withdraw from the call distribution because they are treating an email.
             /// </summary>
             [EnumMember(Value = "WRAPUP_EMAIL")]
             WrapupEmail,
 
             /// <summary>
-            /// The operator is in withdraw from the call distribution because he is treating an email, 
+            /// The operator is in withdraw from the call distribution because they are treating an email, 
             /// nevertheless, a CCD call can be distributed on this operator.
             /// </summary>
             [EnumMember(Value = "WRAPUP_EMAIL_INTERRUPTIBLE")]

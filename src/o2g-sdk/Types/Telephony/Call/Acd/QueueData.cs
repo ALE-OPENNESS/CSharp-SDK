@@ -20,7 +20,7 @@
 namespace o2g.Types.TelephonyNS.CallNS.AcdNS
 {
     /// <summary>
-    /// <c>QueueData</c> represent a CCD waiting queue.
+    /// <c>QueueData</c> represents a CCD waiting queue.
     /// </summary>
     public class QueueData
     {

@@ -19,43 +19,48 @@
 
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RsiNS
 {
-    /// <summary>
-    /// <c>RoutingReason</c> represents the possible reason associated to a route request.
-    /// </summary>
-    /// <seealso cref="RouteRequest"/>
+    // <summary>
+    // <c>RoutingReason</c> represents the possible reason associated to a route request.
+    // </summary>
+    // <seealso cref="RouteRequest"/>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RoutingReason.Unknown)]
     public enum RoutingReason
     {
-        /// <summary>
-        /// First route request.
-        /// </summary>
+        // <summary>
+        // First route request.
+        // </summary>
         [EnumMember(Value = "INITIAL")]
         Initial,
 
-        /// <summary>
-        /// The call is rerouted because of no answer from initial route.
-        /// </summary>
+        // <summary>
+        // The call is rerouted because of no answer from initial route.
+        // </summary>
         [EnumMember(Value = "NOANSWER")]
         NoAnswer,
 
-        /// <summary>
-        /// The call is rerouted because of busy initial route.
-        /// </summary>
+        // <summary>
+        // The call is rerouted because of busy initial route.
+        // </summary>
         [EnumMember(Value = "BUSY")]
         Busy,
 
-        /// <summary>
-        /// The call is rerouted because of not obtainable initial route.
-        /// </summary>
+        // <summary>
+        // The call is rerouted because of not obtainable initial route.
+        // </summary>
         [EnumMember(Value = "NOT_OBTAINABLE")]
         NotObainable,
 
-        /// <summary>
-        /// Unknown reason.
-        /// </summary>
+        // <summary>
+        // Unknown reason.
+        // </summary>
         [EnumMember(Value = "UNKNOWN")]
         Unknown
     }

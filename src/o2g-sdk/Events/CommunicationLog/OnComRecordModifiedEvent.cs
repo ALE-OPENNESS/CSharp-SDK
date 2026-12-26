@@ -22,7 +22,7 @@ using o2g.Types.CommunicationLogNS;
 namespace o2g.Events.CommunicationLog
 {
     /// <summary>
-    /// This event is raised each time new <see cref="ComRecord"/> entry is modified.
+    /// This event is raised each time a <see cref="ComRecord"/> entry is modified.
     /// </summary>
     public class OnComRecordModifiedEvent : O2GEvent
     {
@@ -35,7 +35,7 @@ namespace o2g.Events.CommunicationLog
         public string LoginName { get; init; }
 
         /// <summary>
-        /// Return the new created record.
+        /// Return the modified record.
         /// </summary>
         /// <value>
         /// A <see cref="ComRecord"/> that represents the modified record.

@@ -41,7 +41,7 @@ namespace o2g.Types.TelephonyNS.DeviceNS
         OutOfService,
 
         /// <summary>
-        /// The dynamic state of the device can not be retrieved.
+        /// The dynamic state of the device cannot be retrieved.
         /// </summary>
         [EnumMember(Value = "UNKNOWN")]
         Unknown

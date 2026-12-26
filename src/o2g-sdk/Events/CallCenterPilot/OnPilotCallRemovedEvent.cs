@@ -44,23 +44,23 @@ namespace o2g.Events.CallCenterPilot
         public string CallRef { get; init; }
 
         /// <summary>
-        /// Return the cause of this call creation.
+        /// Return the cause of this call removal.
         /// </summary>
         /// <value>
-        /// A <see cref="Cause"/> that give the reason of this call creation.
+        /// A <see cref="Cause"/> that gives the reason of this call removal.
         /// </value>
         public Cause Cause { get; init; }
 
         /// <summary>
-        /// Return the device that release the CCD call.
+        /// Return the device that releases the CCD call.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> that is the device that release the CCD call.
+        /// A <see langword="string"/> that is the device that releases the CCD call.
         /// </value>
         public string ReleasingDevice { get; init; }
 
         /// <summary>
-        /// Return the new destination.it can be an agent if the call is distributed 
+        /// Return the new destination. It can be an agent if the call is distributed 
         /// or a queue overflow destination if the call overflows.
         /// </summary>
         /// <value>

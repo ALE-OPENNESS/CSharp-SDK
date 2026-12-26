@@ -22,7 +22,7 @@ using System.Collections.Generic;
 namespace o2g.Events.CommunicationLog
 {
     /// <summary>
-    /// This event is raised when one or more unanswered comlog records have been deleted.
+    /// This event is raised when one or more comlog records have been deleted.
     /// </summary>
     /// <seealso cref="ICommunicationLog.DeleteComRecordsAsync(List{long}, string)"/>
     public class OnComRecordsDeletedEvent : O2GEvent

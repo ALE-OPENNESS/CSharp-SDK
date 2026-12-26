@@ -18,48 +18,53 @@
 */
 
 using o2g.Events.Rsi;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RsiNS
 {
-    /// <summary>
-    /// <c>RsiPoint</c> represents a RSI point. When a call is receive by a RSI routing point, a <see cref="OnRouteRequestEvent"/> is send to the 
-    /// application.
-    /// </summary>
+    // <summary>
+    // <c>RsiPoint</c> represents a RSI point. When a call is receive by a RSI routing point, a <see cref="OnRouteRequestEvent"/> is send to the 
+    // application.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class RsiPoint
     {
-        /// <summary>
-        /// The RSI point extension number.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that represents the RSI point extension number.
-        /// </value>
+        // <summary>
+        // The RSI point extension number.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that represents the RSI point extension number.
+        // </value>
         public string Number { get; init; }
 
-        /// <summary>
-        /// The RSI point extension name.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that represents the RSI point extension name.
-        /// </value>
+        // <summary>
+        // The RSI point extension name.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that represents the RSI point extension name.
+        // </value>
         public string Name { get; init; }
 
-        /// <summary>
-        /// The OmniPcxEnterprise node on which this RSI point is configured.
-        /// </summary>
-        /// <value>
-        /// A <see langword="int"/> that represents the OmniPcxEnterprise node.
-        /// </value>
+        // <summary>
+        // The OmniPCX Enterprise node on which this RSI point is configured.
+        // </summary>
+        // <value>
+        // An <see langword="int"/> that represents the OmniPCX Enterprise node.
+        // </value>
         public int Node { get; init; }
 
-        /// <summary>
-        /// Return whether this RSI point is registered.
-        /// </summary>
-        /// <value>
-        /// <see langword="true"/> if the RSI point is registered; <see langword="false"/> otherwise.
-        /// </value>
-        /// <remarks>
-        /// When the RSI point is registered, it can receive call and send route requests.
-        /// </remarks>
+        // <summary>
+        // Return whether this RSI point is registered.
+        // </summary>
+        // <value>
+        // <see langword="true"/> if the RSI point is registered; <see langword="false"/> otherwise.
+        // </value>
+        // <remarks>
+        // When the RSI point is registered, it can receive call and send route requests.
+        // </remarks>
         public bool Registered { get; init; }
     }
 }

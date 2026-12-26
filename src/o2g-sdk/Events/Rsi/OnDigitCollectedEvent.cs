@@ -18,36 +18,41 @@
 */
 
 using o2g.Types.RsiNS;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Events.Rsi
 {
-    /// <summary>
-    /// This event is raised when a data collection has ended.
-    /// </summary>
+    // <summary>
+    // This event is raised when a data collection has ended.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class OnDigitCollectedEvent : O2GEvent
     {
-        /// <summary>
-        /// Return the RSI point.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that represents the RSI point extension number.
-        /// </value>
+        // <summary>
+        // Return the RSI point.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that represents the RSI point extension number.
+        // </value>
         public string RsiPoint { get; init; }
 
-        /// <summary>
-        /// Return the call reference.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that is the unique call identifier.
-        /// </value>
+        // <summary>
+        // Return the call reference.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that is the unique call identifier.
+        // </value>
         public string CallRef { get; init; }
 
-        /// <summary>
-        /// Return the collected DTMF tones.
-        /// </summary>
-        /// <value>
-        /// A <see cref="DataCollected"/> that represents the DTMF tones that have been collected.
-        /// </value>
+        // <summary>
+        // Return the collected DTMF tones.
+        // </summary>
+        // <value>
+        // A <see cref="DataCollected"/> that represents the DTMF tones that have been collected.
+        // </value>
         public DataCollected DataCollected { get; init; }
     }
 }

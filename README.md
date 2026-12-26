@@ -7,6 +7,9 @@ A C# SDK for the ALE International O2G (OmniPCX OpenTouch Gateway) platform, pro
 - .NET 8 or later
 - An OmniPCX Enterprise node connected to an O2G server
 - An O2G API license appropriate for the services you intend to use
+- A DNS entry for the O2G server. The server returns URLs that contain its own
+  host name (FQDN), so the computer that runs the application must be able to
+  resolve this name, even if `SetHost` is given an IP address
 
 ## Getting Started
 
@@ -175,6 +178,20 @@ await app.LoginAsync("loginName", "password");
 | Keep-alive rejected by server | Trigger recovery |
 | Server switched to secondary | Permanent — never switches back |
 
+### After a recovery
+
+The SDK opens a new session and creates new service objects. Your event handlers
+remain registered, but a service kept in a variable is still bound to the lost
+session. Always read the service from the application:
+
+```csharp
+// Correct: always uses the current session
+await app.TelephonyService.MakeCallAsync("1234", "5678");
+
+// Incorrect: this object can't be used after a recovery
+ITelephony telephony = app.TelephonyService;
+```
+
 ## Event Subscription
 
 ### Chunk eventing (default)
@@ -224,7 +241,10 @@ await app.SubscribeAsync(subscription);
 
 The SDK provides no built-in HTTP server — the application is responsible
 for exposing the endpoint. See the [samples](samples/) directory for a
-complete working example using `HttpListener`.
+complete working example using `HttpListener`. The sample listens on
+`http://localhost:8080` to stay simple: this address only works for a test on
+the same computer as the O2G server. In production, expose an HTTPS address that
+the O2G server can reach.
 
 ## Services
 
@@ -251,6 +271,31 @@ complete working example using `HttpListener`.
 In CAPEX mode, the license server displays these licenses with the `ROXE_API_`
 prefix, for example `ROXE_API_MESSAGING`. `TELEPHONY_ADVANCED` is displayed as
 `ROXE_API_TEL_ADVANCED`.
+
+`BasicMakeCallAsync`, `BasicAnswerCallAsync` and `BasicDropMeAsync` of
+`TelephonyService` do not require any license.
+
+In OPEX mode, the licenses are different:
+
+| Services | OPEX license |
+|---|---|
+| Telephony, routing, communication log, directory, event summary, messaging, phone set programming, CCD agent | One `api-tel-f` per user |
+| CCD pilot, real-time, statistics and management | 40 `api-tel-f` |
+| PBX management | `api-management-f` |
+| Analytics | None |
+
+### Administrator sessions
+
+These features require a login with administrator rights:
+
+- `CallCenterPilotService` and `CallCenterRealtimeService`
+- The subscription to the call center statistics events
+- `AnalyticsService`, `PbxManagementService` and `UserManagementService`
+- `MaintenanceService.GetSystemStatusAsync`
+
+Read `app.IsAdmin` after the login to know the type of the session. An
+administrator can also open a session on behalf of a user, by passing a
+`SupervisedAccount` to `LoginAsync`.
 
 ## Error Handling
 
@@ -385,7 +430,8 @@ Console.WriteLine($"Total records: {result?.Count}");
 ### Manage a CCD agent
 
 ```csharp
-await app.CallCenterAgentService.LogonAsync("oxe12000", "30000");
+// 12000 is the pro-ACD device, 30000 is the agent processing group
+await app.CallCenterAgentService.LogonAsync("12000", "30000");
 await app.CallCenterAgentService.SetReadyAsync();
 ```
 
@@ -429,6 +475,9 @@ Add an `NLog.config` file to your project to control verbosity:
 ```
 
 ## API Reference
+
+The documentation of the classes and methods is included in the NuGet package.
+Visual Studio and Visual Studio Code display it while you type.
 
 - [O2G REST API Reference](https://api.dspp.al-enterprise.com/o2g/)
 

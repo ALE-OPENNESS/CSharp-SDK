@@ -25,7 +25,7 @@ using System.Threading.Tasks;
 namespace o2g.Utility
 {
     /// <summary>
-    /// A generic string map objets
+    /// A generic string map object
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public class StringMap<T> : AbstractStringMap<T>

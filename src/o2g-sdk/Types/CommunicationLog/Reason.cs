@@ -23,13 +23,13 @@ using System.Text.Json.Serialization;
 namespace o2g.Types.CommunicationLogNS
 {
     /// <summary>
-    /// <c>Reason</c> defines the why reason the communication has been released, established or rerouted.
+    /// <c>Reason</c> defines the reason why the communication has been released, established or rerouted.
     /// </summary>
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: Reason.Unknown)]
     public enum Reason
     {
         /// <summary>
-        /// The call was abandonned because there was no Available trunk.
+        /// The call was abandoned because there was no Available trunk.
         /// </summary>
         [EnumMember(Value = "ALL_TRUNK_BUSY")]
         AllTrunkBusy,

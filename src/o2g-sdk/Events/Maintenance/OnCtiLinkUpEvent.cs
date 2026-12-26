@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 namespace o2g.Events.Maintenance
 {
     /// <summary>
-    /// <c>OnCtiLinkDownEvent</c> is raised when CTI link has been re-established.
+    /// <c>OnCtiLinkUpEvent</c> is raised when a CTI link has been re-established.
     /// </summary>
     public class OnCtiLinkUpEvent : O2GEvent
     {

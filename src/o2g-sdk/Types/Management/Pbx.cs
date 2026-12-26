@@ -40,7 +40,7 @@ namespace o2g.Types.ManagementNS
         /// Return the OmniPCX Enterprise node Fqdn.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> value that reprsents the OXE node Fqdn.
+        /// A <see langword="string"/> value that represents the OXE node Fqdn.
         /// </value>
         public string Fqdn { get; init; }
     }

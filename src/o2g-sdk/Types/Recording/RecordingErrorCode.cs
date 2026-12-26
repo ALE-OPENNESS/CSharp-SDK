@@ -19,42 +19,47 @@
 
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RecordingNS
 {
-    /// <summary>
-    /// <c>RecordingErrorCode</c> Lists the different error causes that can be returned.
-    /// </summary>
+    // <summary>
+    // <c>RecordingErrorCode</c> Lists the different error causes that can be returned.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RecordingErrorCode.UnexpectedError)]
     public enum RecordingErrorCode
     {
-        /// <summary>
-        /// Unable to connect to the recorder.
-        /// </summary>
+        // <summary>
+        // Unable to connect to the recorder.
+        // </summary>
         [EnumMember(Value = "CONNECTION_ERROR")]
         ConnectionError,
 
-        /// <summary>
-        /// Configuration issue (verify OXR parameters either in O2G or in OXR).
-        /// </summary>
+        // <summary>
+        // Configuration issue (verify OXR parameters either in O2G or in OXR).
+        // </summary>
         [EnumMember(Value = "CONFIGURATION_ERROR")]
         ConfigurationError,
 
-        /// <summary>
-        /// Incorrect response to a recorder request.
-        /// </summary>
+        // <summary>
+        // Incorrect response to a recorder request.
+        // </summary>
         [EnumMember(Value = "OXR_ERROR")]
         RecorderError,
 
-        /// <summary>
-        /// Incorrect parameter in request.
-        /// </summary>
+        // <summary>
+        // Incorrect parameter in request.
+        // </summary>
         [EnumMember(Value = "REQUEST_ERROR")]
         RequestError,
 
-        /// <summary>
-        /// Unexpected error.
-        /// </summary>
+        // <summary>
+        // Unexpected error.
+        // </summary>
         [EnumMember(Value = "UNEXPECTED_ERROR")]
         UnexpectedError
     }

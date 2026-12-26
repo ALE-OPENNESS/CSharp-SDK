@@ -113,7 +113,7 @@ namespace o2g.Types.TelephonyNS.CallNS
         public string DeviceId { get; init; }
 
         /// <summary>
-        /// This property return the device state.
+        /// This property returns the device state.
         /// </summary>
         /// <value>
         /// A <see cref="MediaState"/> that is the state of the device associated to this leg.
@@ -121,7 +121,7 @@ namespace o2g.Types.TelephonyNS.CallNS
         public MediaState State { get; init; }
 
         /// <summary>
-        /// This property return whether the leg is in <c>RingingOutgoing</c> state and if the remote party is ringing.
+        /// This property returns whether the leg is in <c>RingingOutgoing</c> state and if the remote party is ringing.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the leg is ringing; <see langword="false"/> otherwise.

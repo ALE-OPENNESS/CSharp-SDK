@@ -60,7 +60,7 @@ namespace o2g
         /// </summary>
         /// <param name="loginName">The operator login name.</param>
         /// <returns>
-        /// A <see cref="OperatorConfiguration"/> object that represents the operator configuration,
+        /// An <see cref="OperatorConfiguration"/> object that represents the operator configuration,
         /// or <see langword="null"/> in case of error.
         /// </returns>
         /// <remarks>
@@ -74,7 +74,7 @@ namespace o2g
         /// </summary>
         /// <param name="loginName">The operator login name.</param>
         /// <returns>
-        /// A <see cref="OperatorState"/> object that represents the operator state,
+        /// An <see cref="OperatorState"/> object that represents the operator state,
         /// or <see langword="null"/> in case of error.
         /// </returns>
         /// <remarks>
@@ -263,7 +263,7 @@ namespace o2g
         /// <remarks>
         /// <para>
         /// Calling this method allows changing the intrusion mode or cancelling an intrusion. To cancel an
-        /// intrusion, pass the current mode in the <c>newIntrusionMode</c> parameter.
+        /// intrusion, pass <see cref="IntrusionMode.Stop"/> in the <c>newIntrusionMode</c> parameter.
         /// </para>
         /// <para>
         /// If the session has been opened for a user, the <c>loginName</c> parameter is ignored,

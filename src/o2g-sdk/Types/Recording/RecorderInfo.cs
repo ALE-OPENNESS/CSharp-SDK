@@ -18,34 +18,60 @@
 */
 using o2g.Types.RecordingNS;
 using System.Collections.Generic;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace Types.Recording
 {
-    /// <summary>
-    /// Represent a recorder server.
-    /// </summary>
+    // <summary>
+    // Represents a recorder server.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class RecorderInfo
     {
-        /// <summary>
-        /// This property is the name of the recorder.
-        /// </summary>
-        /// <value>
-        /// The unique <see langword="string"/> value that identifies the recorder.
-        /// </value>
+        // <summary>
+        // This property is the name of the recorder.
+        // </summary>
+        // <value>
+        // The unique <see langword="string"/> value that identifies the recorder.
+        // </value>
         public string Name { get; init; }
 
+        // <summary>
+        // The host name of the recorder.
+        // </summary>
         public string Host { get; init; }
 
+        // <summary>
+        // The IP address of the recorder.
+        // </summary>
         public string IpAddress { get; init; }
 
+        // <summary>
+        // Whether the connection to the recorder is secured.
+        // </summary>
         public bool Secured {  get; init; }
 
+        // <summary>
+        // The identifier of the site the recorder belongs to.
+        // </summary>
         public string SiteId { get; init; }
 
+        // <summary>
+        // The devices managed by the recorder.
+        // </summary>
         public List<RecordedDevice> Devices { get; init; }
 
+        // <summary>
+        // Whether the recorder is connected.
+        // </summary>
         public bool Connected { get; init; }
 
+        // <summary>
+        // The status of the recorder.
+        // </summary>
         public string status { get; init; }
 
     }

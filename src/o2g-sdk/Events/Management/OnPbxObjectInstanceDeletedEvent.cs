@@ -25,15 +25,15 @@ namespace o2g.Events.Management
     /// <c>OnPbxObjectInstanceDeletedEvent</c> is sent when a PBX object instance is deleted.
     /// </summary>
     /// <remarks>
-    /// <b>The current O2G send this event only on Subscriber deletion.</b>
+    /// <b>The current O2G server sends this event only on Subscriber deletion.</b>
     /// </remarks>
     public class OnPbxObjectInstanceDeletedEvent : O2GEvent
     {
         /// <summary>
-        /// The OmniPCX Enterprise node id that send this event.
+        /// The OmniPCX Enterprise node id that sends this event.
         /// </summary>
         /// <value>
-        /// An <see langword="int"/> value that is the OmniPC Enterprise node number.
+        /// An <see langword="int"/> value that is the OmniPCX Enterprise node number.
         /// </value>
         public int NodeId { get; init; }
 

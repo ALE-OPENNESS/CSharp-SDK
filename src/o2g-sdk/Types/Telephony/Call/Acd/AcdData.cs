@@ -28,7 +28,7 @@ namespace o2g.Types.TelephonyNS.CallNS.AcdNS
         /// Return the information associated to this acd call.
         /// </summary>
         /// <value>
-        /// A <see cref="Info"/> object that gives the information on the acd call.
+        /// An <see cref="Info"/> object that gives the information on the acd call.
         /// </value>
         public Info CallInfo { get; init; }
 
@@ -49,7 +49,7 @@ namespace o2g.Types.TelephonyNS.CallNS.AcdNS
         public string PilotNumber { get; init; }
 
         /// <summary>
-        /// Return the RSI point that has distribuet this call.
+        /// Return the RSI point that has distributed this call.
         /// </summary>
         /// <value>
         /// A <see langword="string"/> that is the RSI point directory number.

@@ -18,30 +18,35 @@
 */
 using System.Collections.Generic;
 using Types.Recording;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RecordingNS
 {
-    /// <summary>
-    /// Represent the global status of recording service.
-    /// </summary>
+    // <summary>
+    // Represents the global status of recording service.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class RecordingStatus
     {
-        /// <summary>
-        /// The list of configured recorders.
-        /// </summary>
-        /// <value>
-        /// A list of <see cref="RecorderInfo"/> object that represents configured recorders, or <see langword="null"/> in case
-        /// of error or if there is no recorder configured.
-        /// </value>
+        // <summary>
+        // The list of configured recorders.
+        // </summary>
+        // <value>
+        // A list of <see cref="RecorderInfo"/> object that represents configured recorders, or <see langword="null"/> in case
+        // of error or if there is no recorder configured.
+        // </value>
         public List<RecorderInfo> Recorders { get; init; }
 
-        /// <summary>
-        /// The list of recorded devices.
-        /// </summary>
-        /// <value>
-        /// A list of <see cref="RecordedDevice"/> object that represents recorded devices, or <see langword="null"/> in case
-        /// of error or if there is no device recorded.
-        /// </value>
+        // <summary>
+        // The list of recorded devices.
+        // </summary>
+        // <value>
+        // A list of <see cref="RecordedDevice"/> object that represents recorded devices, or <see langword="null"/> in case
+        // of error or if there is no device recorded.
+        // </value>
         public List<RecordedDevice> Devices { get; init; }
     }
 }

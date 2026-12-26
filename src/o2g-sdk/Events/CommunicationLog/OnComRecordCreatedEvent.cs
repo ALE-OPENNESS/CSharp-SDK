@@ -22,7 +22,7 @@ using o2g.Types.CommunicationLogNS;
 namespace o2g.Events.CommunicationLog
 {
     /// <summary>
-    /// This event is raised each time new <see cref="ComRecord"/> entry is created.
+    /// This event is raised each time a new <see cref="ComRecord"/> entry is created.
     /// </summary>
     public class OnComRecordCreatedEvent : O2GEvent
     {

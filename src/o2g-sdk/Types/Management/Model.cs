@@ -60,7 +60,7 @@ namespace o2g.Types.ManagementNS
         public string Name { get; init; }
 
         /// <summary>
-        /// Return wheter this object is hidden.
+        /// Return whether this object is hidden.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the object is hidden; <see langword="false"/> otherwise.
@@ -68,7 +68,7 @@ namespace o2g.Types.ManagementNS
         public bool Hidden { get; init; }
 
         /// <summary>
-        /// Return wheter this object can be created.
+        /// Return whether this object can be created.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the object can be created; <see langword="false"/> otherwise.
@@ -76,7 +76,7 @@ namespace o2g.Types.ManagementNS
         public bool Create { get; init; }
 
         /// <summary>
-        /// Return wheter this object can be deleted.
+        /// Return whether this object can be deleted.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the object can be deleted; <see langword="false"/> otherwise.
@@ -84,7 +84,7 @@ namespace o2g.Types.ManagementNS
         public bool Delete { get; init; }
 
         /// <summary>
-        /// Return wheter this object can be updated.
+        /// Return whether this object can be updated.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the object can be updated; <see langword="false"/> otherwise.
@@ -92,7 +92,7 @@ namespace o2g.Types.ManagementNS
         public bool Set { get; init; }
 
         /// <summary>
-        /// Return wheter this object can be read.
+        /// Return whether this object can be read.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the object can be read; <see langword="false"/> otherwise.

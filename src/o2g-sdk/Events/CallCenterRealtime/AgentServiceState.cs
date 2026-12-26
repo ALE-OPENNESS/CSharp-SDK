@@ -23,7 +23,7 @@ using System.Text.Json.Serialization;
 namespace o2g.Events.CallCenterRealtimeNS
 {
     /// <summary>
-    /// <c>AgentType</c> represents the possible represents the possible states for an agent.
+    /// <c>AgentServiceState</c> represents the possible service states of an agent in a realtime event.
     /// </summary>
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: AgentServiceState.Unknown)]
     public enum AgentServiceState

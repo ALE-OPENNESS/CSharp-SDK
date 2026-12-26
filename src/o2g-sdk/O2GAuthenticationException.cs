@@ -21,9 +21,9 @@ using System;
 namespace o2g
 {
     /// <summary>
-    /// <c>O2GAuthenticationException</c> is throwns when the user on administrator authentication failed. 
+    /// <c>O2GAuthenticationException</c> is thrown when the authentication of the user or of the administrator has failed.
     /// </summary>
-    /// <see cref="O2G.Application.LoginAsync(string, string)"/>
+    /// <seealso cref="O2G.Application.LoginAsync(string, string)"/>
     public class O2GAuthenticationException : O2GException
     {
         internal int HttpStatus { get; init; }
@@ -47,7 +47,7 @@ namespace o2g
         }
 
         /// <summary>
-        /// Create a new instance of the <see cref="O2GException"/> class with a specified error message and a 
+        /// Create a new instance of the <see cref="O2GAuthenticationException"/> class with a specified error message and a 
         /// reference to the inner exception that is the cause of this exception.
         /// </summary>
         /// <param name="message">The error message that explains the reason for the exception.</param>

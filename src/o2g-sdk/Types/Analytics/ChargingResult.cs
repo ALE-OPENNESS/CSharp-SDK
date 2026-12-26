@@ -47,7 +47,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the number of analysed charging files in the OmniPCX Enterprise.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the number of analysed charging files.
+        /// An <see langword="int"/> value that represents the number of analysed charging files.
         /// </value>
         public int ChargingFileCount { get; init; }
 
@@ -55,7 +55,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the total number of analysed tickets.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the total number of analysed tickets.
+        /// An <see langword="int"/> value that represents the total number of analysed tickets.
         /// </value>
         public int TotalTicketCount { get; init; }
 
@@ -63,7 +63,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the total number of valuable tickets.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the total number of valuable tickets; tickets with a non zero cost.
+        /// An <see langword="int"/> value that represents the total number of valuable tickets; tickets with a non zero cost.
         /// </value>
         public int ValuableTicketCount { get; init; }
     }

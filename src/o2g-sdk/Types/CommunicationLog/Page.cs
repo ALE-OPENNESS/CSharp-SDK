@@ -66,7 +66,7 @@ namespace o2g.Types.CommunicationLogNS
         public int Offset { get; set; }
 
         /// <summary>
-        /// The number of record in this page.
+        /// The number of records in this page.
         /// </summary>
         /// <value>
         /// A positive <see langword="int"/> that is the maximum com records in this page.

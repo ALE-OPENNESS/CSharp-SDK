@@ -21,7 +21,7 @@ using o2g.Types.UsersNS;
 namespace o2g.Events.Users
 {
     /// <summary>
-    /// <c>OnUserCreatedEvent</c> is raised on creation of an user (only for administrator).
+    /// <c>OnUserCreatedEvent</c> is raised on creation of a user (only for administrator).
     /// </summary>
     /// <remarks>
     /// There is no control on the 'ids' provided in the 'Selector' filter of the subscription filter (subscription done for all users).

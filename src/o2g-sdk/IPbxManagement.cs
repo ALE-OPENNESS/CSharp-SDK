@@ -187,7 +187,7 @@ namespace o2g
         /// </returns>
         /// <example>
         /// <code>
-        ///     Filter filter = Filter.Create("StationType", AttributeFilter.Equals, "ANALOG");
+        ///     Filter filter = Filter.Create("Station_Type", AttributeFilter.Equals, "ANALOG");
         ///     List&lt;string> objectInstances = await pbxManagementService.GetObjectInstancesAsync(5, "Subscriber", filter);
         /// </code>
         /// </example>

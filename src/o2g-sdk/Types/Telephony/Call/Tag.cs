@@ -26,7 +26,7 @@ namespace o2g.Types.TelephonyNS.CallNS
     public class Tag
     {
         /// <summary>
-        /// This property give the tag name.
+        /// This property gives the tag name.
         /// </summary>
         /// <value>
         /// A <see langword="string"/> value that gives the name of this tag.
@@ -34,7 +34,7 @@ namespace o2g.Types.TelephonyNS.CallNS
         public string Name { get; init; }
 
         /// <summary>
-        /// This property give the tag value.
+        /// This property gives the tag value.
         /// </summary>
         /// <value>
         /// A <see langword="string"/> value that gives the value of this tag.
@@ -42,10 +42,10 @@ namespace o2g.Types.TelephonyNS.CallNS
         public string Value { get; init; }
 
         /// <summary>
-        /// This property give the tag visibility.
+        /// This property gives the tag visibility.
         /// </summary>
         /// <value>
-        /// A list of <see langword="string"/>. Each string represents a login name of a user whoo has the visibility on this tag.
+        /// A list of <see langword="string"/>. Each string represents a login name of a user who has the visibility on this tag.
         /// </value>
         public List<string> Visibilities { get; init; }
     }

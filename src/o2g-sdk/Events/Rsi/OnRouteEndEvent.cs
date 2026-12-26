@@ -18,44 +18,49 @@
 */
 
 using o2g.Types.RsiNS;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Events.Rsi
 {
-    /// <summary>
-    /// This event is sent from a Routing point to close a route session (routing crid is no longer valid).
-    /// </summary>
+    // <summary>
+    // This event is sent from a Routing point to close a route session (routing crid is no longer valid).
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class OnRouteEndEvent : O2GEvent
     {
-        /// <summary>
-        /// Return the RSI point number which is the origin of the request.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that represents the RSI point extension number which is the origin of the request.
-        /// </value>
+        // <summary>
+        // Return the RSI point number which is the origin of the request.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that represents the RSI point extension number which is the origin of the request.
+        // </value>
         public string RsiPoint { get; init; }
 
-        /// <summary>
-        /// Return the routing session identifier.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value thats represents the unique identifier of this route request.
-        /// </value>
+        // <summary>
+        // Return the routing session identifier.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the unique identifier of this route request.
+        // </value>
         public string RouteCrid { get; init; }
 
-        /// <summary>
-        /// Return the call reference of the call who which teh route request is made.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represents the call reference.
-        /// </value>
+        // <summary>
+        // Return the call reference of the call for which the route request is made.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the call reference.
+        // </value>
         public string RoutedCallRef { get; init; }
 
-        /// <summary>
-        /// Return the reason associated to the request.
-        /// </summary>
-        /// <value>
-        /// A <see cref="RoutingReason"/> value that represents the reason associated the route request.
-        /// </value>
+        // <summary>
+        // Return the reason associated to the request.
+        // </summary>
+        // <value>
+        // A <see cref="RoutingReason"/> value that represents the reason associated the route request.
+        // </value>
         public RoutingReason Reason { get; init; }
     }
 }

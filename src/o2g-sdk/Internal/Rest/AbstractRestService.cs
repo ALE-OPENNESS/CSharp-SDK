@@ -60,7 +60,7 @@ namespace o2g.Internal.Rest
         private RestErrorInfo _lastError = null;
 
         /// <summary>
-        /// Return a value indicating the lastest occured error.
+        /// Return a value indicating the latest error.
         /// </summary>
         /// 
         public RestErrorInfo LastError { get => _lastError; }

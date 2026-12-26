@@ -21,7 +21,7 @@ using o2g.Types.TelephonyNS;
 namespace o2g.Events.Telephony
 {
     /// <summary>
-    /// <c>OnTelephonyStateEvent</c> is raised when the application request a snapshot.
+    /// <c>OnTelephonyStateEvent</c> is raised when the application requests a snapshot.
     /// </summary>
     public class OnTelephonyStateEvent : O2GEvent
     {
@@ -34,10 +34,10 @@ namespace o2g.Events.Telephony
         public string LoginName { get; init; }
 
         /// <summary>
-        /// Return teh telephonic state of the user.
+        /// Return the telephonic state of the user.
         /// </summary>
         /// <value>
-        /// A <see cref="TelephonicState"/> object that give the user state.
+        /// A <see cref="TelephonicState"/> object that gives the user state.
         /// </value>
         public TelephonicState State { get; init; }
     }

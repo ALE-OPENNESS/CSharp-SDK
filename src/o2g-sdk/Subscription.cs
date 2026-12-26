@@ -34,7 +34,7 @@ using System.Linq;
 namespace o2g
 {
     /// <summary>
-    /// This delegate represent the default delegate that can be used to receive event.
+    /// This delegate represents the default delegate that can be used to receive events.
     /// </summary>
     /// <param name="o2gEvent"></param>
     internal delegate void OnEvent(O2GEvent o2gEvent);
@@ -65,12 +65,25 @@ namespace o2g
         /// </summary>
         public class EventFilter
         {
+            /// <summary>
+            /// <c>Selector</c> associates a list of event packages with the identifiers their events are filtered on.
+            /// </summary>
             public class Selector
             {
+                /// <summary>
+                /// The identifiers to filter on, for example user login names; <see langword="null"/> if the events are not filtered.
+                /// </summary>
                 public List<string> Ids { get; init; }
+
+                /// <summary>
+                /// The names of the event packages.
+                /// </summary>
                 public List<string> Names { get; init; }
             }
 
+            /// <summary>
+            /// The selectors of this filter.
+            /// </summary>
             public List<Selector> Selectors { get; set; }
 
 
@@ -197,7 +210,7 @@ namespace o2g
         /// Return the default lifetime of the event channel.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the events channel lifetime in minute.
+        /// An <see langword="int"/> value that represents the events channel lifetime in minute.
         /// </value>
         /// <remarks>
         /// <para>
@@ -234,7 +247,7 @@ namespace o2g
         /// Return a subscription builder.
         /// </summary>
         /// <value>
-        /// A <see cref="IBuilder"/> object used to build a subscription.
+        /// An <see cref="IBuilder"/> object used to build a subscription.
         /// </value>
         /// <remarks>
         /// The <c>IBuilder</c> object implements a builder pattern to easily build a subscription.

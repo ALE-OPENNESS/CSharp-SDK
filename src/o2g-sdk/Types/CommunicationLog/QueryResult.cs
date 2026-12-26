@@ -49,7 +49,7 @@ namespace o2g.Types.CommunicationLogNS
         public int Offset { get; init; }
 
         /// <summary>
-        /// Return the number of record returned.
+        /// Return the number of records returned.
         /// </summary>
         /// <value>
         /// The <see langword="int"/> value that is the number of records returned.
@@ -57,7 +57,7 @@ namespace o2g.Types.CommunicationLogNS
         public int Limit { get; init; }
 
         /// <summary>
-        /// Return the total number of record the query has retrieved.
+        /// Return the total number of records the query has retrieved.
         /// </summary>
         /// <value>
         /// The <see langword="int"/> value that is the total number of records.

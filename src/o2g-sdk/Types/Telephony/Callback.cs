@@ -21,7 +21,7 @@ using o2g.Types.CommonNS;
 namespace o2g.Types.TelephonyNS
 {
     /// <summary>
-    /// <c>Callback</c> class represenst a callback request. A callback request is invoked by a caller to ask the user to call him back as sson as possible.
+    /// <c>Callback</c> class represents a callback request. A callback request is invoked by a caller to ask the user to call him back as soon as possible.
     /// </summary>
     public class Callback
     {

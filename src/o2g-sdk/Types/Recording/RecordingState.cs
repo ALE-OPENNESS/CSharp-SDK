@@ -19,42 +19,47 @@
 
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RecordingNS
 {
-    /// <summary>
-    /// <c>RecordingState</c> represents the recording state associated to a call on a recordable device.
-    /// </summary>
+    // <summary>
+    // <c>RecordingState</c> represents the recording state associated to a call on a recordable device.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RecordingState.Unknown)]
     public enum RecordingState
     {
-        /// <summary>
-        /// Recording is in progress.
-        /// </summary>
+        // <summary>
+        // Recording is in progress.
+        // </summary>
         [EnumMember(Value = "RECORDING_IN_PROGRESS")]
         RecordingInProgress,
 
-        /// <summary>
-        /// Recording has been pause.
-        /// </summary>
+        // <summary>
+        // Recording has been paused.
+        // </summary>
         [EnumMember(Value = "RECORDING_IN_PAUSE")]
         RecordingInPause,
 
-        /// <summary>
-        /// The Recording of the device is controlled by the system: no user action is possible.
-        /// </summary>
+        // <summary>
+        // The Recording of the device is controlled by the system: no user action is possible.
+        // </summary>
         [EnumMember(Value = "RECORDING_BY_SYSTEM")]
         RecordingBySystem,
 
-        /// <summary>
-        /// No recording in progress.
-        /// </summary>
+        // <summary>
+        // No recording in progress.
+        // </summary>
         [EnumMember(Value = "NO_RECORDING_IN_PROGRESS")]
         NoRecording,
 
-        /// <summary>
-        /// The RecordingStartType can not be retrieved.
-        /// </summary>
+        // <summary>
+        // The recording state cannot be retrieved.
+        // </summary>
         [EnumMember(Value = "UNKNOWN")]
         Unknown
     }

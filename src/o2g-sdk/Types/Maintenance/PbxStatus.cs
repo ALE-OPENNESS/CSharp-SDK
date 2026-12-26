@@ -29,7 +29,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return the name of the OmniPCX Enterprise node.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> value thats is the name of the OmniPCX Enterprise node.
+        /// A <see langword="string"/> value that is the name of the OmniPCX Enterprise node.
         /// </value>
         public string Name { get; init; }
 
@@ -37,7 +37,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return the OmniPCX Enterprise node id.
         /// </summary>
         /// <value>
-        /// An <see langword="int"/> value thats is the OmniPCX Enterprise node number.
+        /// An <see langword="int"/> value that is the OmniPCX Enterprise node number.
         /// </value>
         public int NodeId { get; init; }
 
@@ -63,7 +63,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return the version of the OmniPCX Enterprise node.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> value thats is the version of the OmniPCX Enterprise node.
+        /// A <see langword="string"/> value that is the version of the OmniPCX Enterprise node.
         /// </value>
         public string Version { get; init; }
 
@@ -71,7 +71,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return whether the O2G server is connected to this OmniPCX Enterprise node.
         /// </summary>
         /// <value>
-        /// <see langword="true"/> if the O2G server is connected to this OmniPCX Enterprise node; <see langword="true"/> otherwise.
+        /// <see langword="true"/> if the O2G server is connected to this OmniPCX Enterprise node; <see langword="false"/> otherwise.
         /// </value>
         public bool Connected { get; init; }
 
@@ -79,12 +79,12 @@ namespace o2g.Types.MaintenanceNS
         /// Return whether the O2G server has loaded all this OmniPCX Enterprise node's users.
         /// </summary>
         /// <value>
-        /// <see langword="true"/> if the O2G server has loaded all this OmniPCX Enterprise node's users; <see langword="true"/> otherwise.
+        /// <see langword="true"/> if the O2G server has loaded all this OmniPCX Enterprise node's users; <see langword="false"/> otherwise.
         /// </value>
         public bool Loaded { get; init; }
 
         /// <summary>
-        /// Return the state of the CSTA link between the O2Gserver and this OmniPCX Enterprise node.
+        /// Return the state of the CSTA link between the O2G server and this OmniPCX Enterprise node.
         /// </summary>
         /// <value>
         /// A <see cref="CtiLinkState"/> value that represents the CSTA link status.
@@ -95,7 +95,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return whether the OmniPCX Enterprise node is secured.
         /// </summary>
         /// <value>
-        /// <see langword="true"/> if the OmniPCX Enterprise node is secured; <see langword="true"/> otherwise.
+        /// <see langword="true"/> if the OmniPCX Enterprise node is secured; <see langword="false"/> otherwise.
         /// </value>
         /// <remarks>
         /// If the OmniPCX Enterprise node is secured, the connection with the O2G server is done using SSH.
@@ -106,7 +106,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return the number of monitored users on this OmniPCX Enterprise node.
         /// </summary>
         /// <value>
-        /// An <see langword="int"/> value thats is the number of monitored users on this OmniPCX Enterprise node.
+        /// An <see langword="int"/> value that is the number of monitored users on this OmniPCX Enterprise node.
         /// </value>
         public int MonitoredUserNumber { get; init; }
 

@@ -38,7 +38,7 @@ namespace o2g.Events.CallCenterAgent
         /// Return the agent state.
         /// </summary>
         /// <value>
-        /// A <see cref="OperatorState"/> object that represents the agent state.
+        /// An <see cref="OperatorState"/> object that represents the agent state.
         /// </value>
         public OperatorState State { get; init; }
     }

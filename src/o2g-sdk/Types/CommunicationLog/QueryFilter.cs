@@ -22,7 +22,7 @@ using System;
 namespace o2g.Types.CommunicationLogNS
 {
     /// <summary>
-    /// <c>Query</c> class represents a communication log query filter. 
+    /// <c>QueryFilter</c> class represents a communication log query filter. 
     /// It is used to filter records returned by a <see cref="ICommunicationLog.GetComRecordsAsync(QueryFilter, Page, bool, string)"/> query.
     /// </summary>
     public class QueryFilter

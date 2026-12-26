@@ -43,7 +43,7 @@ namespace o2g.Utility
         /// </value>
         /// <remarks>
         /// <para>
-        /// It can be useful to disable the O2G server certificate validation on a test environment, when the O2G server is for exemple a self-signed certificate.
+        /// It can be useful to disable the O2G server certificate validation on a test environment, when the O2G server is for example a self-signed certificate.
         /// <b>Do not disable the SSL certificate validation on a production environment!</b>
         /// </para>
         /// <para>
@@ -84,7 +84,7 @@ namespace o2g.Utility
         /// </value>
         /// <remarks>
         /// <para>
-        /// For debuging purpose, it can be interesting to log the REST messages exchanged.
+        /// For debugging purpose, it can be interesting to log the REST messages exchanged.
         /// Passwords, PIN codes and session cookies are masked, but the traces still contain personal
         /// data such as names, phone numbers and calls: do not activate them on a production environment.
         /// </para>

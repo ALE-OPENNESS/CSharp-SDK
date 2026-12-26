@@ -25,15 +25,15 @@ namespace o2g.Events.Management
     /// <c>OnPbxObjectInstanceModifiedEvent</c> is sent when a PBX object instance is modified.
     /// </summary>
     /// <remarks>
-    /// <b>The current O2G send this event only on Subscriber modification.</b>
+    /// <b>The current O2G server sends this event only on Subscriber modification.</b>
     /// </remarks>
     public class OnPbxObjectInstanceModifiedEvent : O2GEvent
     {
         /// <summary>
-        /// The OmniPCX Enterprise node id that send this event.
+        /// The OmniPCX Enterprise node id that sends this event.
         /// </summary>
         /// <value>
-        /// An <see langword="int"/> value that is the OmniPC Enterprise node number.
+        /// An <see langword="int"/> value that is the OmniPCX Enterprise node number.
         /// </value>
         public int NodeId { get; init; }
 

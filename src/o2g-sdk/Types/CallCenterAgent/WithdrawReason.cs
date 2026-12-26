@@ -27,7 +27,7 @@ namespace o2g.Types.CallCenterAgentNS
 {
     /// <summary>
     /// <c>WithdrawReason</c> represents a reason why an agent is in withdraw state.
-    /// This reason is udes by CCD for statistic purpose.
+    /// This reason is used by CCD for statistic purpose.
     /// </summary>
     /// <seealso cref="ICallCenterAgent.GetWithdrawReasonsAsync(string, string)"/>
     public class WithdrawReason
@@ -36,7 +36,7 @@ namespace o2g.Types.CallCenterAgentNS
         /// Return the index of this withdraw reason.
         /// </summary>
         /// <value>
-        /// An <see langword="string"/> value that represents the index of this reason in the agent processing  it is defined in.
+        /// A <see langword="string"/> value that represents the index of this reason in the agent processing group it is defined in.
         /// </value>
         public int Index { get; init; }
 

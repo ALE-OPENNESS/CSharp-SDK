@@ -38,7 +38,7 @@ namespace o2g.Types.MessagingNS
             public bool ListMessages { get; init; }
 
             /// <summary>
-            /// Return wheather the voice messages can be downloaded.
+            /// Return whether the voice messages can be downloaded.
             /// </summary>
             /// <value>
             /// <see langword="true"/> if the voice messages can be downloaded; <see langword="false"/> otherwise.
@@ -70,10 +70,10 @@ namespace o2g.Types.MessagingNS
             public bool Pause { get; init; }
 
             /// <summary>
-            /// Return whether the media session can be terminate.
+            /// Return whether the media session can be terminated.
             /// </summary>
             /// <value>
-            /// <see langword="true"/> if the media session can be terminate; <see langword="false"/> otherwise.
+            /// <see langword="true"/> if the media session can be terminated; <see langword="false"/> otherwise.
             /// </value>
             public bool Hangup { get; init; }
 
@@ -86,7 +86,7 @@ namespace o2g.Types.MessagingNS
             public bool Record { get; init; }
 
             /// <summary>
-            /// Return wheter a voice message can be resumed to the position it has been paused.
+            /// Return whether a voice message can be resumed to the position it has been paused.
             /// </summary>
             /// <value>
             /// <see langword="true"/> if the voice message can be resumed; <see langword="false"/> otherwise.
@@ -102,7 +102,7 @@ namespace o2g.Types.MessagingNS
             public bool Cancel { get; init; }
 
             /// <summary>
-            /// Return wheter the voicemail server can forward voice messages.
+            /// Return whether the voicemail server can forward voice messages.
             /// </summary>
             /// <value>
             /// <see langword="true"/> if the voicemail server can forward voice messages; <see langword="false"/> otherwise.

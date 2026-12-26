@@ -61,15 +61,15 @@ namespace o2g.Types.AnalyticsNS
         /// Return a textual description of this incident.
         /// </summary>
         /// <value>
-        /// An <see langword="string"/> value that provides description of the incident.
+        /// A <see langword="string"/> value that provides description of the incident.
         /// </value>
         public string Description { get; init; }
 
         /// <summary>
-        /// Return the number of occurences of this incident.
+        /// Return the number of occurrences of this incident.
         /// </summary>
         /// <value>
-        /// An <see langword="int"/> value that is the number of occurences of this incident.
+        /// An <see langword="int"/> value that is the number of occurrences of this incident.
         /// </value>
         public int NbOccurs { get; init; }
 
@@ -82,7 +82,7 @@ namespace o2g.Types.AnalyticsNS
         public int Node { get; init; }
 
         /// <summary>
-        /// Return whether this incident has been raised on teh main OmniPCX Enterprise call server.
+        /// Return whether this incident has been raised on the main OmniPCX Enterprise call server.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the incident has been raised on the main call server; <see langword="false"/> otherwise.
@@ -93,7 +93,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the rack related to this incident.
         /// </summary>
         /// <value>
-        /// An <see langword="string"/> value that provides information on the rack.
+        /// A <see langword="string"/> value that provides information on the rack.
         /// </value>
         public string Rack { get; init; }
 
@@ -101,7 +101,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the board related to this incident.
         /// </summary>
         /// <value>
-        /// An <see langword="string"/> value that provides information on the board.
+        /// A <see langword="string"/> value that provides information on the board.
         /// </value>
         public string Board { get; init; }
 
@@ -109,7 +109,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the equipment related to this incident.
         /// </summary>
         /// <value>
-        /// An <see langword="string"/> value that provides information on the equipment.
+        /// A <see langword="string"/> value that provides information on the equipment.
         /// </value>
         public string Equipment { get; init; }
 
@@ -117,7 +117,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the termination related to this incident.
         /// </summary>
         /// <value>
-        /// An <see langword="string"/> value that provides information on the termination.
+        /// A <see langword="string"/> value that provides information on the termination.
         /// </value>
         public string Termination { get; init; }
     }

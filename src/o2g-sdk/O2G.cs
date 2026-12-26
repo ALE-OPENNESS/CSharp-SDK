@@ -31,10 +31,10 @@ using System.Threading.Tasks;
 namespace o2g
 {
     /// <summary>
-    /// <c>O2G</c> is the basic class an application must use create an O2G application. 
+    /// <c>O2G</c> is the entry point of the SDK. It gives the version of the API and of the SDK, and contains the <see cref="Application"/> class.
     /// </summary>
     /// <remarks>
-    /// <c>O2G</c> class is a singleton class used to bootstrap the SDK and create an <see cref="Application"/> application.
+    /// An application creates one <see cref="Application"/> object for each session it opens on an O2G server.
     /// </remarks>
     /// <example>
     /// <code>
@@ -44,8 +44,8 @@ namespace o2g
     ///     // Set the O2G host
     ///     myApp.SetHost(new()
     ///     {
-    ///         PrivateAddress = "o2g-vl30.aledsppublic.com",
-    ///         PublicAddress = "o2g-vl30.aledspprivate.com"
+    ///         PrivateAddress = "o2g-vl30.aledspprivate.com",
+    ///         PublicAddress = "o2g-vl30.aledsppublic.com"
     ///     });
     /// </code>
     /// </example>
@@ -58,7 +58,7 @@ namespace o2g
         }
 
         /// <summary>
-        /// Represent the API version. By default this value is <c>"1.0"</c>. 
+        /// Represents the API version. By default this value is <c>"1.0"</c>. 
         /// </summary>
         /// <value>
         /// A <see langword="string"/> value that represents the O2G API version.
@@ -126,7 +126,7 @@ namespace o2g
         ///             ...
         ///         };
         /// 
-        ///         // Suscribe to events using the built subscription
+        ///         // Subscribe to events using the built subscription
         ///         await myApplication.SubscribeAsync(subscription);
         ///         
         ///         ...
@@ -143,7 +143,7 @@ namespace o2g
             private static readonly NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
 
             /// <summary>
-            /// <c>EventSummaryUpdated</c> event is raised each time the user's counters have changed..
+            /// Occurs when the event channel has been established.
             /// </summary>
             public event EventHandler<O2GEventArgs<OnChannelInformationEvent>> ChannelInformation
             {
@@ -283,7 +283,7 @@ namespace o2g
             }
 
             /// <summary>
-            /// Terminate the application. Dispose all used ressources.
+            /// Terminate the application. Dispose all used resources.
             /// </summary>
             public async Task ShutdownAsync()
             {
@@ -472,7 +472,7 @@ namespace o2g
             /// Return the maintenance service.
             /// </summary>
             /// <value>
-            /// A <see cref="IMaintenance"/> object that provides maintenance services.
+            /// An <see cref="IMaintenance"/> object that provides maintenance services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IMaintenance MaintenanceService => _session.MaintenanceService;
@@ -481,7 +481,7 @@ namespace o2g
             /// Return the routing service.
             /// </summary>
             /// <value>
-            /// A <see cref="IRouting"/> object that provides routing services.
+            /// An <see cref="IRouting"/> object that provides routing services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IRouting RoutingService => _session.RoutingService;
@@ -490,7 +490,7 @@ namespace o2g
             /// Return the telephony service.
             /// </summary>
             /// <value>
-            /// A <see cref="ITelephony"/> object that provides telephony services.
+            /// An <see cref="ITelephony"/> object that provides telephony services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ITelephony TelephonyService => _session.TelephonyService;
@@ -499,7 +499,7 @@ namespace o2g
             /// Return the event summary service.
             /// </summary>
             /// <value>
-            /// A <see cref="IEventSummary"/> object that provides event summary services.
+            /// An <see cref="IEventSummary"/> object that provides event summary services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IEventSummary EventSummaryService => _session.EventSummaryService;
@@ -509,7 +509,7 @@ namespace o2g
             /// Return the cal center rsi service.
             /// </summary>
             /// <value>
-            /// A <see cref="ICallCenterRsi"/> object that provides call center ris services.
+            /// An <see cref="ICallCenterRsi"/> object that provides call center rsi services.
             /// </value>
             public ICallCenterRsi CallCenterRsiService => _session.CallCenterRsiService;
             */
@@ -518,7 +518,7 @@ namespace o2g
             /// Return the messaging service.
             /// </summary>
             /// <value>
-            /// A <see cref="IMessaging"/> object that provides messaging services.
+            /// An <see cref="IMessaging"/> object that provides messaging services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IMessaging MessagingService => _session.MessagingService;
@@ -527,7 +527,7 @@ namespace o2g
             /// Return the users service.
             /// </summary>
             /// <value>
-            /// A <see cref="IUsers"/> object that provides users services.
+            /// An <see cref="IUsers"/> object that provides users services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IUsers UsersService => _session.UsersService;
@@ -536,7 +536,7 @@ namespace o2g
             /// Return the directory service.
             /// </summary>
             /// <value>
-            /// A <see cref="IDirectory"/> object that provides directory services.
+            /// An <see cref="IDirectory"/> object that provides directory services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: missing license or right.</exception>
             public IDirectory DirectoryService => _session.DirectoryService;
@@ -545,7 +545,7 @@ namespace o2g
             /// Return the pbx management service.
             /// </summary>
             /// <value>
-            /// A <see cref="IPbxManagement"/> object that provides pbx management services.
+            /// An <see cref="IPbxManagement"/> object that provides pbx management services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IPbxManagement PbxManagementService => _session.PbxManagementService;
@@ -554,7 +554,7 @@ namespace o2g
             /// Return the analytics service.
             /// </summary>
             /// <value>
-            /// A <see cref="IAnalytics"/> object that provides analytics services.
+            /// An <see cref="IAnalytics"/> object that provides analytics services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IAnalytics AnalyticsService => _session.AnalyticsService;
@@ -563,7 +563,7 @@ namespace o2g
             /// Return the communication log service.
             /// </summary>
             /// <value>
-            /// A <see cref="ICommunicationLog"/> object that provides communication log services.
+            /// An <see cref="ICommunicationLog"/> object that provides communication log services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICommunicationLog CommunicationLogService => _session.CommunicationLogService;
@@ -572,7 +572,7 @@ namespace o2g
             /// Return the phone set programming service.
             /// </summary>
             /// <value>
-            /// A <see cref="IPhoneSetProgramming"/> object that provides phone set programming services.
+            /// An <see cref="IPhoneSetProgramming"/> object that provides phone set programming services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IPhoneSetProgramming PhoneSetProgrammingService => _session.PhoneSetProgrammingService;
@@ -581,7 +581,7 @@ namespace o2g
             /// Return the call center agent service.
             /// </summary>
             /// <value>
-            /// A <see cref="ICallCenterAgent"/> object that provides call center agent services.
+            /// An <see cref="ICallCenterAgent"/> object that provides call center agent services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterAgent CallCenterAgentService => _session.CallCenterAgentService;
@@ -590,7 +590,7 @@ namespace o2g
             /// Return the call center pilot service.
             /// </summary>
             /// <value>
-            /// A <see cref="ICallCenterPilot"/> object that provides call center pilot services.
+            /// An <see cref="ICallCenterPilot"/> object that provides call center pilot services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterPilot CallCenterPilotService => _session.CallCenterPilotService;
@@ -599,16 +599,16 @@ namespace o2g
             /// Return the call center management service.
             /// </summary>
             /// <value>
-            /// A <see cref="ICallCenterManagement"/> object that provides call center management services.
+            /// An <see cref="ICallCenterManagement"/> object that provides call center management services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterManagement CallCenterManagementService => _session.CallCenterManagementService;
 
             /// <summary>
-            /// Return the call center pilot service.
+            /// Return the call center realtime service.
             /// </summary>
             /// <value>
-            /// A <see cref="ICallCenterRealtime"/> object that provides call center real time services.
+            /// An <see cref="ICallCenterRealtime"/> object that provides call center real time services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterRealtime CallCenterRealtimeService => _session.CallCenterRealtimeService;
@@ -617,7 +617,7 @@ namespace o2g
             /// Return the user management service.
             /// </summary>
             /// <value>
-            /// A <see cref="IUserManagement"/> object that provides user management services.
+            /// An <see cref="IUserManagement"/> object that provides user management services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IUserManagement UserManagementService => _session.UserManagementService;
@@ -626,7 +626,7 @@ namespace o2g
             /// Return the call center statistics service.
             /// </summary>
             /// <value>
-            /// A <see cref="ICallCenterStatistics"/> object that provides call center statistics services.
+            /// An <see cref="ICallCenterStatistics"/> object that provides call center statistics services.
             /// </value>
             /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterStatistics CallCenterStatisticsService => _session.CallCenterStatisticsService;

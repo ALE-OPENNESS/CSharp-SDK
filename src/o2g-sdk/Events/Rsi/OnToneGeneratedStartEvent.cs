@@ -18,36 +18,41 @@
 */
 
 using o2g.Types.RsiNS;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Events.Rsi
 {
-    /// <summary>
-    /// This event is sent from a RSI point when a tone generation is started.
-    /// </summary>
+    // <summary>
+    // This event is sent from a RSI point when a tone generation is started.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class OnToneGeneratedStartEvent : O2GEvent
     {
-        /// <summary>
-        /// Return the RSI point.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that represents the RSI point extension number.
-        /// </value>
+        // <summary>
+        // Return the RSI point.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that represents the RSI point extension number.
+        // </value>
         public string RsiPoint { get; init; }
 
-        /// <summary>
-        /// Return the call reference.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that is the unique call identifier.
-        /// </value>
+        // <summary>
+        // Return the call reference.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that is the unique call identifier.
+        // </value>
         public string CallRef { get; init; }
 
-        /// <summary>
-        /// Return the generated tone.
-        /// </summary>
-        /// <value>
-        /// A <see cref="Tones"/> value that represents the tone to generate.
-        /// </value>
+        // <summary>
+        // Return the generated tone.
+        // </summary>
+        // <value>
+        // A <see cref="Tones"/> value that represents the tone to generate.
+        // </value>
         public Tones ToneType { get; init; }
     }
 }

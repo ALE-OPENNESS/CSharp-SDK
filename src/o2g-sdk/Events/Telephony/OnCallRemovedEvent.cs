@@ -45,10 +45,10 @@ namespace o2g.Events.Telephony
         public string CallRef { get; init; }
 
         /// <summary>
-        /// Return the cause of this call modification.
+        /// Return the cause of this call removal.
         /// </summary>
         /// <value>
-        /// A <see cref="Cause"/> that give the reason of this call creation.
+        /// A <see cref="Cause"/> that gives the reason of this call removal.
         /// </value>
         public Cause Cause { get; init; }
 

@@ -18,49 +18,54 @@
 */
 
 using o2g.Events.Rsi;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RsiNS
 {
-    /// <summary>
-    /// <c>RouteSession</c> represents a route request session between a RSI point and an application.
-    /// <para>
-    /// A route session is initiated by a RSI point by sending a <see cref="OnRouteRequestEvent"/>. The application selects a route and answer using <see cref="IRsi.RouteSelectAsync(string, string, string, string, string, bool?)"/>.
-    /// </para>
-    /// </summary>
-    /// <see cref="OnRouteRequestEvent"/>
-    /// <see cref="IRsi.RouteSelectAsync(string, string, string, string, string, bool?)"/>
+    // <summary>
+    // <c>RouteSession</c> represents a route request session between a RSI point and an application.
+    // <para>
+    // A route session is initiated by a RSI point by sending a <see cref="OnRouteRequestEvent"/>. The application selects a route and answer using <see cref="IRsi.RouteSelectAsync(string, string, string, string, string, bool?)"/>.
+    // </para>
+    // </summary>
+    // <see cref="OnRouteRequestEvent"/>
+    // <see cref="IRsi.RouteSelectAsync(string, string, string, string, string, bool?)"/>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class RouteSession
     {
-        /// <summary>
-        /// Return the routing session unique identifier.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that identify the route request session.
-        /// </value>
+        // <summary>
+        // Return the routing session unique identifier.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that identifies the route request session.
+        // </value>
         public string RouteCrid { get; init; }
 
-        /// <summary>
-        /// Returne the caller number.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value thats represents the number of the caller who made the call.
-        /// </value>
+        // <summary>
+        // Return the caller number.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the number of the caller who made the call.
+        // </value>
         public string Caller { get; init; }
 
-        /// <summary>
-        /// Return the called number.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value thats represents the called number.
-        /// </value>
+        // <summary>
+        // Return the called number.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the called number.
+        // </value>
         public string Called { get; init; }
 
-        /// <summary>
-        /// Return the call reference of the call who which teh route request is made.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represents the call reference.
-        /// </value>
+        // <summary>
+        // Return the call reference of the call for which the route request is made.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the call reference.
+        // </value>
         public string RoutedCallRef { get; init; }
     }
 }

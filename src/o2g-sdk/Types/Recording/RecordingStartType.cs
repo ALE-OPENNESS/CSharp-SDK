@@ -19,30 +19,35 @@
 
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RecordingNS
 {
-    /// <summary>
-    /// <c>RecordingStartType</c> represents how a record on demand can be activated: entire call or from now.
-    /// </summary>
+    // <summary>
+    // <c>RecordingStartType</c> represents how a record on demand can be activated: entire call or from now.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RecordingStartType.Unknown)]
     public enum RecordingStartType
     {
-        /// <summary>
-        /// Record from now.
-        /// </summary>
+        // <summary>
+        // Record from now.
+        // </summary>
         [EnumMember(Value = "RECORD_FROM_NOW")]
         RecordFromNow,
 
-        /// <summary>
-        /// Record from Beginning.
-        /// </summary>
+        // <summary>
+        // Record from Beginning.
+        // </summary>
         [EnumMember(Value = "RECORD_ENTIRE_CALL")]
         RecordEntireCall,
 
-        /// <summary>
-        /// The RecordingStartType can not be retrieve.
-        /// </summary>
+        // <summary>
+        // The RecordingStartType cannot be retrieved.
+        // </summary>
         [EnumMember(Value = "UNKNOWN")]
         Unknown
     }

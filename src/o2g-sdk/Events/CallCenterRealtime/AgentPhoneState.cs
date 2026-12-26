@@ -24,7 +24,7 @@ using System.Text.Json.Serialization;
 namespace o2g.Events.CallCenterRealtimeNS
 {
     /// <summary>
-    /// <c>AgentType</c> represents the possible type of agent in a realtime event.
+    /// <c>AgentPhoneState</c> represents the possible phone states of an agent in a realtime event.
     /// </summary>
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: AgentPhoneState.Unknown)]
     public enum AgentPhoneState
@@ -70,7 +70,7 @@ namespace o2g.Events.CallCenterRealtimeNS
         AcdConference,
 
         /// <summary>
-        /// Dialing his transaction code
+        /// Dialing their transaction code
         /// </summary>
         TransactionOnDial,
 
@@ -105,7 +105,7 @@ namespace o2g.Events.CallCenterRealtimeNS
         LoggedOut,
 
         /// <summary>
-        /// Agent put in hold by his correspondent or having put his correspondent on hold
+        /// Agent put on hold by the other party or having put the other party on hold
         /// </summary>
         Held,
 

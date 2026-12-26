@@ -42,7 +42,7 @@ namespace o2g.Types.DirectoryNS
         /// Return the operation associated to this criteria.
         /// </summary>
         /// <value>
-        /// An <see cref="Operation"/> value that represent the criteria operation.
+        /// An <see cref="Operation"/> value that represents the criteria operation.
         /// </value>
         public string Operation { get; set; }
 
@@ -103,11 +103,11 @@ namespace o2g.Types.DirectoryNS
         }
 
         /// <summary>
-        /// Create a <c>Criteria</c> object thats is the logical <c>And</c> combination of the given criterias.
+        /// Create a <c>Criteria</c> object that is the logical <c>And</c> combination of the given criteria.
         /// </summary>
-        /// <param name="criterias">A list of criterias to combine.</param>
+        /// <param name="criterias">A list of criteria to combine.</param>
         /// <returns>
-        /// A <see cref="Criteria"/> that represents the logical <c>And</c> combination of the given criterias.
+        /// A <see cref="Criteria"/> that represents the logical <c>And</c> combination of the given criteria.
         /// </returns>
         /// <example>
         /// <code>
@@ -127,11 +127,11 @@ namespace o2g.Types.DirectoryNS
             };
         }
         /// <summary>
-        /// Create a <c>Criteria</c> object thats is the logical <c>Or</c> combination of the given criterias.
+        /// Create a <c>Criteria</c> object that is the logical <c>Or</c> combination of the given criteria.
         /// </summary>
-        /// <param name="criterias">A list of criterias to combine.</param>
+        /// <param name="criterias">A list of criteria to combine.</param>
         /// <returns>
-        /// A <see cref="Criteria"/> that represents the logical <c>Or</c> combination of the given criterias.
+        /// A <see cref="Criteria"/> that represents the logical <c>Or</c> combination of the given criteria.
         /// </returns>
         /// <example>
         /// <code>

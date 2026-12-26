@@ -33,7 +33,7 @@ namespace o2g.Types.TelephonyNS.CallNS.AcdNS
         public bool TransferPossible { get; init; }
 
         /// <summary>
-        /// This property return the CCD pilot status.
+        /// This property returns the CCD pilot status.
         /// </summary>
         /// <value>
         /// A <see cref="PilotStatus"/> that represents the pilot state.

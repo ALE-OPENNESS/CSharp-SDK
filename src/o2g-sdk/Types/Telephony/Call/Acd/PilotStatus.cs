@@ -41,7 +41,7 @@ namespace o2g.Types.TelephonyNS.CallNS.AcdNS
         Blocked,
 
         /// <summary>
-        /// The pilot is on a blocked on a rule.
+        /// The pilot is blocked on a rule.
         /// </summary>
         [EnumMember(Value = "BLOCKED_ON_RULE")]
         BlockedOnRule,

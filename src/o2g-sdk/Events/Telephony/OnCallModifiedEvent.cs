@@ -49,7 +49,7 @@ namespace o2g.Events.Telephony
         /// Return the cause of this call modification.
         /// </summary>
         /// <value>
-        /// A <see cref="Cause"/> that give the reason of this call creation.
+        /// A <see cref="Cause"/> that gives the reason of this call modification.
         /// </value>
         public Cause Cause { get; init; }
 

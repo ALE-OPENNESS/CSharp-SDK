@@ -21,13 +21,13 @@ namespace o2g.Types
 {
     /// <summary>
     /// This class represents an O2G host.
-    /// <para>An O2G host can be reacheable from the local network, or from a wide area network. In this case, enterprise access can be secured by a reverse proxy border element.
+    /// <para>An O2G host can be reachable from the local network, or from a wide area network. In this case, enterprise access can be secured by a reverse proxy border element.
     /// </para>
     /// <para>
-    /// An O2G host as a private address which is the IP address or the URI used to reach the O2G server on a local network, and a public address which is the IP address or the URI used to reach the O2G server through a reverse proxy.
+    /// An O2G host has a private address which is the IP address or the URI used to reach the O2G server on a local network, and a public address which is the IP address or the URI used to reach the O2G server through a reverse proxy.
     /// </para>
     /// </summary>
-    /// <remarks>It's possible to have only one address configured, but an exception will be throws if both are <see langword="null"/>.
+    /// <remarks>It's possible to have only one address configured, but an exception will be thrown if both are <see langword="null"/>.
     /// </remarks>
     public class Host
     {
@@ -35,14 +35,14 @@ namespace o2g.Types
         /// This property is the private address of this host.
         /// </summary>
         /// <value>
-        /// The private IP address of URI, or <see langword="null"/> if the private address is not defined.
+        /// The private IP address or URI, or <see langword="null"/> if the private address is not defined.
         /// </value>
         public string PrivateAddress { get; set; }
         /// <summary>
         /// This property is the public address of this host.
         /// </summary>
         /// <value>
-        /// The public IP address of URI, or <see langword="null"/> if the public address is not defined.
+        /// The public IP address or URI, or <see langword="null"/> if the public address is not defined.
         /// </value>
         public string PublicAddress { get; set; }
     }

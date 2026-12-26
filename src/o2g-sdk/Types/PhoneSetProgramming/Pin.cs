@@ -90,7 +90,7 @@ namespace o2g.Types.PhoneSetProgrammingNS
         public PinControl Control { get; init; }
 
         /// <summary>
-        /// Return the PIN group associatde to this PIN code.
+        /// Return the PIN group associated to this PIN code.
         /// </summary>
         /// <value>
         /// An <see langword="int"/> value that represents the PIN group, or -1 if the PIN group is not associated to a group.

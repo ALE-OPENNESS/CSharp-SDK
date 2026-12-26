@@ -21,7 +21,7 @@ using o2g.Types.TelephonyNS;
 namespace o2g.Events.Telephony
 {
     /// <summary>
-    /// <c>OnDynamicStateChangedEvent</c> is raised when the user's dynamic state change. (hunting group logon state)
+    /// <c>OnDynamicStateChangedEvent</c> is raised when the user's dynamic state changes. (hunting group logon state)
     /// </summary>
     public class OnDynamicStateChangedEvent : O2GEvent
     {

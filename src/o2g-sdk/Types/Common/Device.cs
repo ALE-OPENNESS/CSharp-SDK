@@ -80,7 +80,7 @@ namespace o2g.Types.CommonNS
         public string Id { get; init; }
 
         /// <summary>
-        /// Ths property gives the device sub-type.
+        /// This property gives the device sub-type.
         /// </summary>
         /// <value>
         /// A <see langword="string"/> that represents the device sub-type.
@@ -108,7 +108,7 @@ namespace o2g.Types.CommonNS
             /// A property that indicates whether the device can make a call.
             /// </summary>
             /// <value>
-            /// <see langword="true"/> if teh device can make a call; <see langword="false"/> otherwise.
+            /// <see langword="true"/> if the device can make a call; <see langword="false"/> otherwise.
             /// </value>
             public bool MakeCall { get; init; }
 
@@ -116,7 +116,7 @@ namespace o2g.Types.CommonNS
             /// A property that indicates whether the device can make a business call.
             /// </summary>
             /// <value>
-            /// <see langword="true"/> if teh device can make a business call; <see langword="false"/> otherwise.
+            /// <see langword="true"/> if the device can make a business call; <see langword="false"/> otherwise.
             /// </value>
             public bool MakeBusinessCall { get; init; }
 
@@ -124,15 +124,15 @@ namespace o2g.Types.CommonNS
             /// A property that indicates whether the device can make a private call.
             /// </summary>
             /// <value>
-            /// <see langword="true"/> if teh device can make a private call; <see langword="false"/> otherwise.
+            /// <see langword="true"/> if the device can make a private call; <see langword="false"/> otherwise.
             /// </value>
             public bool MakePrivateCall { get; init; }
 
             /// <summary>
-            /// A property that indicates whether the device can park a call.
+            /// A property that indicates whether the device can retrieve a parked call.
             /// </summary>
             /// <value>
-            /// <see langword="true"/> if teh device can park a call; <see langword="false"/> otherwise.
+            /// <see langword="true"/> if the device can retrieve a parked call; <see langword="false"/> otherwise.
             /// </value>
             public bool UnParkCall { get; init; }
         }

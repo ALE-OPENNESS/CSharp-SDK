@@ -49,7 +49,7 @@ namespace o2g.Events.CallCenterRealtimeNS
         Remote,
 
         /// <summary>
-        /// Unknown agent state.
+        /// Unknown processing group type.
         /// </summary>
         [JsonPropertyName("unknown")]
         Unknown

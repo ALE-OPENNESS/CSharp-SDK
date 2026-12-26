@@ -18,28 +18,33 @@
 */
 
 using o2g.Types.RsiNS;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Events.Rsi
 {
-    /// <summary>
-    /// This event is sent from a Routing point to request a route.
-    /// </summary>
+    // <summary>
+    // This event is sent from a Routing point to request a route.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class OnRouteRequestEvent : O2GEvent
     {
-        /// <summary>
-        /// Return the RSI point number which is the origin of the request.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> that represents the RSI point extension number which is the origin of the request.
-        /// </value>
+        // <summary>
+        // Return the RSI point number which is the origin of the request.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> that represents the RSI point extension number which is the origin of the request.
+        // </value>
         public string RsiPoint { get; init; }
 
-        /// <summary>
-        /// Return the associated request.
-        /// </summary>
-        /// <value>
-        /// A <see cref="RouteRequest"/> object that represents the route request.
-        /// </value>
+        // <summary>
+        // Return the associated request.
+        // </summary>
+        // <value>
+        // A <see cref="RouteRequest"/> object that represents the route request.
+        // </value>
         public RouteRequest Request { get; init; }
     }
 }

@@ -42,16 +42,25 @@ namespace o2g
         /// <summary>
         /// Raised when an O2G user is created.
         /// </summary>
+        /// <remarks>
+        /// To receive this event, subscribe with <see cref="Subscription.IBuilder.AddUserManagementEvents(string[])"/>.
+        /// </remarks>
         public event EventHandler<O2GEventArgs<OnUserCreatedEvent>> UserCreated;
 
         /// <summary>
         /// Raised when an O2G user is deleted.
         /// </summary>
+        /// <remarks>
+        /// To receive this event, subscribe with <see cref="Subscription.IBuilder.AddUserManagementEvents(string[])"/>.
+        /// </remarks>
         public event EventHandler<O2GEventArgs<OnUserDeletedEvent>> UserDeleted;
 
         /// <summary>
         /// Raised when an O2G user's information has changed.
         /// </summary>
+        /// <remarks>
+        /// To receive this event, subscribe with <see cref="Subscription.IBuilder.AddUserManagementEvents(string[])"/>.
+        /// </remarks>
         public event EventHandler<O2GEventArgs<OnUserInfoChangedEvent>> UserInfoChanged;
 
         /// <summary>

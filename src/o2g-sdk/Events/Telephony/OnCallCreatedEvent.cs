@@ -48,7 +48,7 @@ namespace o2g.Events.Telephony
         /// Return the cause of this call creation.
         /// </summary>
         /// <value>
-        /// A <see cref="Cause"/> that give the reason of this call creation.
+        /// A <see cref="Cause"/> that gives the reason of this call creation.
         /// </value>
         public Cause Cause { get; init; }
 
@@ -64,7 +64,7 @@ namespace o2g.Events.Telephony
         /// Return the call initiator.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> that is the id of the participant who initiate the call, the matching can be done with the <see cref="Participant.ParticipantId"/> value of the participants.
+        /// A <see langword="string"/> that is the id of the participant who initiated the call, the matching can be done with the <see cref="Participant.ParticipantId"/> value of the participants.
         /// </value>
         public string Initiator { get; init; }
 

@@ -24,7 +24,7 @@ using System.Text.Json.Serialization;
 namespace o2g.Types.UsersNS
 {
     /// <summary>
-    /// <c>User</c> class represents a user in the system. A user is an OmniPCX Enterprise subscriber. He can have one or several devices, an a mail box.
+    /// <c>User</c> class represents a user in the system. A user is an OmniPCX Enterprise subscriber. A user can have one or several devices, and a mail box.
     /// </summary>
     public class User
     {

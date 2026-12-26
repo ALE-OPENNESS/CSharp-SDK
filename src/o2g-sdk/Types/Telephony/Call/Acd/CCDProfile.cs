@@ -116,7 +116,7 @@ namespace o2g.Types.TelephonyNS.CallNS.AcdNS
         /// Returns a read-only collection of all skill numbers in this profile.
         /// </summary>
         /// <value>
-        /// A <see cref="IReadOnlyCollection{T}"/> of skill identifiers.
+        /// An <see cref="IReadOnlyCollection{T}"/> of skill identifiers.
         /// </value>
         public IReadOnlyCollection<int> SkillNumbers
             => new ReadOnlyCollection<int>(_skills.Keys.ToList());
@@ -125,7 +125,7 @@ namespace o2g.Types.TelephonyNS.CallNS.AcdNS
         /// Returns a read-only collection of all skills in this profile.
         /// </summary>
         /// <value>
-        /// A <see cref="IReadOnlyCollection{T}"/> of <see cref="Skill"/> instances.
+        /// An <see cref="IReadOnlyCollection{T}"/> of <see cref="Skill"/> instances.
         /// </value>
         public IReadOnlyCollection<Skill> Skills
             => new ReadOnlyCollection<Skill>(_skills.Values.ToList());

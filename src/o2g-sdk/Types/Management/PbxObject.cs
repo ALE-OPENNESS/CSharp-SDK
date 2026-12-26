@@ -28,7 +28,7 @@ namespace o2g.Types.ManagementNS
     /// </summary>
     /// <remarks>
     /// A <c>PbxObject</c> is referenced by it's object instance definition, a hierarchical path from the root object, and a unique instance id.<br/>
-    /// For exemple:
+    /// For example:
     /// <list type="table">
     /// <listheader><term>objectInstanceDefinition</term><description>Description</description></listheader>
     /// <item>
@@ -53,7 +53,7 @@ namespace o2g.Types.ManagementNS
         /// Return this object name.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> that represents this object name. Exemple "Subscriber".
+        /// A <see langword="string"/> that represents this object name. Example "Subscriber".
         /// </value>
         public string ObjectName { get; init; }
 
@@ -74,7 +74,7 @@ namespace o2g.Types.ManagementNS
         public List<String> ObjectNames { get; init; }
 
         /// <summary>
-        /// Return wheter this object can be deleted.
+        /// Return whether this object can be deleted.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the object can be deleted; <see langword="false"/> otherwise.
@@ -86,13 +86,13 @@ namespace o2g.Types.ManagementNS
         public bool Delete { get; init; }
 
         /// <summary>
-        /// Return wheter this object can be modified.
+        /// Return whether this object can be modified.
         /// </summary>
         /// <value>
         /// <see langword="true"/> if the object can be modified; <see langword="false"/> otherwise.
         /// </value>
         /// <remarks>
-        /// <c>Delete</c> equal to <see langword="true"/> means the Set operation can be invoked, but not that it will succeed.
+        /// <c>Set</c> equal to <see langword="true"/> means the Set operation can be invoked, but not that it will succeed.
         /// </remarks>
         /// <seealso cref="IPbxManagement.SetObjectAsync(int, string, string, List{PbxAttribute})"/>
         public bool Set { get; init; }

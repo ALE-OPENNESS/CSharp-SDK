@@ -38,10 +38,10 @@ namespace o2g.Events.EventSummary
         public string LoginName { get; init; }
 
         /// <summary>
-        /// The associated eent summary object.
+        /// The associated event summary object.
         /// </summary>
         /// <value>
-        /// An <see cref="o2g.Types.EventSummaryNS.EventSummary"/> object that represent the user new counters.
+        /// An <see cref="o2g.Types.EventSummaryNS.EventSummary"/> object that represents the user new counters.
         /// </value>
         public o2g.Types.EventSummaryNS.EventSummary EventSummary { get; init; }
     }

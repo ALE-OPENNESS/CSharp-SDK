@@ -22,76 +22,81 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RsiNS
 {
-    /// <summary>
-    /// <c>RouteRequest</c> represents a routing request done from a RSI point to the listening application.
-    /// </summary>
+    // <summary>
+    // <c>RouteRequest</c> represents a routing request done from a RSI point to the listening application.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class RouteRequest
     {
-        /// <summary>
-        /// Return the routing session identifier.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value thats represents the unique identifier of this route request.
-        /// </value>
+        // <summary>
+        // Return the routing session identifier.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the unique identifier of this route request.
+        // </value>
         public string RouteCrid { get; init; }
 
-        /// <summary>
-        /// Returne the caller number.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value thats represents the number of the caller who made the call.
-        /// </value>
+        // <summary>
+        // Return the caller number.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the number of the caller who made the call.
+        // </value>
         public string Caller { get; init; }
 
-        /// <summary>
-        /// Return the calling name.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value thats represents the name of the caller who made the call.
-        /// </value>
+        // <summary>
+        // Return the calling name.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the name of the caller who made the call.
+        // </value>
         public string CallingName { get; init; }
 
-        /// <summary>
-        /// Return whether the call is internal or external.
-        /// </summary>
-        /// <value>
-        /// A <see cref="RoutingCallerType"/> that represents the call origin.
-        /// </value>
+        // <summary>
+        // Return whether the call is internal or external.
+        // </summary>
+        // <value>
+        // A <see cref="RoutingCallerType"/> that represents the call origin.
+        // </value>
         public RoutingCallerType CallerType { get; init; }
 
-        /// <summary>
-        /// Return the called number.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value thats represents the called number.
-        /// </value>
+        // <summary>
+        // Return the called number.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the called number.
+        // </value>
         public string Called { get; init; }
 
-        /// <summary>
-        /// Return the call reference of the call for which the route request is made.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represents the call reference.
-        /// </value>
+        // <summary>
+        // Return the call reference of the call for which the route request is made.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the call reference.
+        // </value>
         public string RoutedCallRef { get; init; }
 
-        /// <summary>
-        /// Return the number of overflows.
-        /// </summary>
-        /// <value>
-        /// An <see langword="int"/> value that represents the maximum number of route requests that can be done before considering an error.
-        /// </value>
+        // <summary>
+        // Return the number of overflows.
+        // </summary>
+        // <value>
+        // An <see langword="int"/> value that represents the maximum number of route requests that can be done before considering an error.
+        // </value>
         public int NbOverflows { get; init; }
 
-        /// <summary>
-        /// Return the reason associated to this request.
-        /// </summary>
-        /// <value>
-        /// A <see cref="RoutingReason"/> value that represents the reason associated the route request.
-        /// </value>
+        // <summary>
+        // Return the reason associated to this request.
+        // </summary>
+        // <value>
+        // A <see cref="RoutingReason"/> value that represents the reason associated the route request.
+        // </value>
         public RoutingReason Reason { get; init; }
     }
 }

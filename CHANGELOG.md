@@ -30,7 +30,7 @@ First release targeting O2G 2.8. Applications must be recompiled with this versi
 - `CallCapabilities.RedirectToDVA`, `IntrusionMode.Stop`, `Cause.NetworkNotObtainable` and `Cause.NotAnswered`.
 - `AgentPhoneState.Email`, `AgentPhoneState.Campaign`, `AgentPhoneState.Chat` and `AgentPhoneState.Callback`.
 - `Type` in the attributes of the agents, queues and processing groups that can be monitored in real time.
-- "Error Handling" section in the README.
+- "Error Handling", "After a recovery" and "Administrator sessions" sections in the README, and the OPEX licenses.
 
 ### Changed
 
@@ -58,7 +58,8 @@ First release targeting O2G 2.8. Applications must be recompiled with this versi
 - `IUsers.GetLoginsAsync()` and `IUserManagement.GetLoginsAsync()` separate the node ids with a comma, as documented by O2G, instead of a semicolon. Only requests with several nodes are affected.
 - `IMessaging.DeleteVoiceMessagesAsync()` separates the message ids with a comma, as documented by O2G, instead of a semicolon. Only requests with several messages are affected.
 - `O2G.SdkVersion` returns the version of the SDK. It used to return an O2G version.
-- Documentation: 11 examples that did not compile, the license names, the events of each subscription, and when to set `HttpClientBuilder.DisableSSValidation`.
+- Documentation: 11 examples that did not compile, the license names, the events of each subscription, and when to set `HttpClientBuilder.DisableSSValidation`. Comments that contradicted the behaviour (`ComRecord.Acknowledged`, `Participant.Undroppable`, `PbxStatus`, `Behavior.Abort()`), copy-paste errors, typos and missing comments are also fixed.
+- The documentation and IntelliSense no longer show the RSI and recording (OXR) types: the SDK does not give access to these services. The types are still public.
 
 ### Security
 

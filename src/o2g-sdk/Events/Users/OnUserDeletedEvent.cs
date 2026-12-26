@@ -20,7 +20,7 @@
 namespace o2g.Events.Users
 {
     /// <summary>
-    /// <c>OnUserDeletedEvent</c> is raised when user is deleted (only for administrator).
+    /// <c>OnUserDeletedEvent</c> is raised when a user is deleted (only for administrator).
     /// </summary>
     /// <remarks>
     /// There is no control on the 'ids' provided in the 'Selector' filter of the subscription filter (subscription done for all users).

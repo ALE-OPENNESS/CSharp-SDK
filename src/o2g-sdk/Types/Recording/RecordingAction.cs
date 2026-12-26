@@ -19,36 +19,41 @@
 
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RecordingNS
 {
-    /// <summary>
-    /// <c>RecordingAction</c> represents the possible recording actions.
-    /// </summary>
+    // <summary>
+    // <c>RecordingAction</c> represents the possible recording actions.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RecordingAction.Unknown)]
     public enum RecordingAction
     {
-        /// <summary>
-        /// Start the recording.
-        /// </summary>
+        // <summary>
+        // Start the recording.
+        // </summary>
         [EnumMember(Value = "START")]
         StartRecording,
 
-        /// <summary>
-        /// Pause the recording.
-        /// </summary>
+        // <summary>
+        // Pause the recording.
+        // </summary>
         [EnumMember(Value = "PAUSE")]
         PauseRecording,
 
-        /// <summary>
-        /// Resume the recording.
-        /// </summary>
+        // <summary>
+        // Resume the recording.
+        // </summary>
         [EnumMember(Value = "RESUME")]
         ResumeRecording,
 
-        /// <summary>
-        /// The RecordingStartType can not be retrieved.
-        /// </summary>
+        // <summary>
+        // The recording action cannot be retrieved.
+        // </summary>
         [EnumMember(Value = "UNKNOWN")]
         Unknown
     }

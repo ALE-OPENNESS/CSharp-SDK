@@ -73,7 +73,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the number of charged calls.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the number of charged calls.
+        /// An <see langword="int"/> value that represents the number of charged calls.
         /// </value>
         /// <remarks>
         /// This information is provided only if the query has been done with the <c>all</c> option.
@@ -86,7 +86,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the number of charged units.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the number of charged units.
+        /// An <see langword="int"/> value that represents the number of charged units.
         /// </value>
         /// <remarks>
         /// This information is provided only if the query has been done with the <c>all</c> option.
@@ -125,7 +125,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the call duration.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents total duration of the charged calls.
+        /// An <see langword="int"/> value that represents total duration of the charged calls.
         /// </value>
         public int Duration { get; init; }
 
@@ -146,7 +146,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the effective call duration.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the effective call duration.
+        /// An <see langword="int"/> value that represents the effective call duration.
         /// </value>
         public int EffectiveCallDuration { get; init; }
 
@@ -154,7 +154,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the acting extension node number.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the acting extension node number.
+        /// An <see langword="int"/> value that represents the acting extension node number.
         /// </value>
         public int ActingExtensionNumberNode { get; init; }
 
@@ -162,7 +162,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the internal facilities.
         /// </summary>
         /// <value>
-        /// A List of <see cref="TelFacility"/> value that represents the internal factilities.
+        /// A List of <see cref="TelFacility"/> value that represents the internal facilities.
         /// </value>
         /// <remarks>
         /// This information is provided only if the query has been done with the <c>all</c> option.
@@ -175,7 +175,7 @@ namespace o2g.Types.AnalyticsNS
         /// Return the external facilities.
         /// </summary>
         /// <value>
-        /// A List of <see cref="TelFacility"/> value that represents the external factilities.
+        /// A List of <see cref="TelFacility"/> value that represents the external facilities.
         /// </value>
         /// <remarks>
         /// This information is provided only if the query has been done with the <c>all</c> option.

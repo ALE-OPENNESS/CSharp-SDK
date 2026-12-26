@@ -27,7 +27,7 @@ namespace o2g.Types.UsersNS
         /// This property gives the preferred GUI language. This is the language the user prefers when it uses an application with a graphical user interface.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> that is the user prefered GUI language.
+        /// A <see langword="string"/> that is the user preferred GUI language.
         /// </value>
         public string GuiLanguage { get; init; }
 
@@ -35,7 +35,7 @@ namespace o2g.Types.UsersNS
         /// This property gives the preferred OXE language. This is the language the user prefers when it uses his phone set.
         /// </summary>
         /// <value>
-        /// A <see langword="string"/> that is the user prefered OXE language.
+        /// A <see langword="string"/> that is the user preferred OXE language.
         /// </value>
         public string OxeLanguage { get; init; }
     }

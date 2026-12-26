@@ -17,68 +17,74 @@
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+using System.ComponentModel;
+
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RsiNS
 {
-    /// <summary>
-    /// <c>AdditionalDigitCollectionCriteria</c> class is used to provide advanced digit collection criteria.
-    /// </summary>
+    // <summary>
+    // <c>AdditionalDigitCollectionCriteria</c> class is used to provide advanced digit collection criteria.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public class AdditionalDigitCollectionCriteria
     {
-        /// <summary>
-        /// Return the set of digits used to consider that digits collection is aborted. 
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represent the abort digits.
-        /// </value>
+        // <summary>
+        // Return the set of digits used to consider that digits collection is aborted. 
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the abort digits.
+        // </value>
         public string AbortDigits { get; set; }
 
-        /// <summary>
-        /// Return the digits ignored during the collection.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represent the ignored digits.
-        /// </value>
+        // <summary>
+        // Return the digits ignored during the collection.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the ignored digits.
+        // </value>
         public string IgnoreDigits { get; set; }
 
-        /// <summary>
-        /// Return the digits used to deleted the collected digit from the collection.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represent the delete digits.
-        /// </value>
+        // <summary>
+        // Return the digits used to deleted the collected digit from the collection.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the delete digits.
+        // </value>
         public string BackspaceDigits { get; set; }
 
-        /// <summary>
-        /// Return the digits used to validate the collection. If the flushChar ECMA3 standard parameter is present, 
-        /// the termDigits parameter is ignored by the OmniPCX Enterprise.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represent the termination digits.
-        /// </value>
+        // <summary>
+        // Return the digits used to validate the collection. If the flushChar ECMA3 standard parameter is present, 
+        // the termDigits parameter is ignored by the OmniPCX Enterprise.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the termination digits.
+        // </value>
         public string TermDigits { get; set; }
 
-        /// <summary>
-        /// Return the digits used by caller to restart the collection.
-        /// </summary>
-        /// <value>
-        /// A <see langword="string"/> value that represent the reset digits.
-        /// </value>
+        // <summary>
+        // Return the digits used by caller to restart the collection.
+        // </summary>
+        // <value>
+        // A <see langword="string"/> value that represents the reset digits.
+        // </value>
         public string ResetDigits { get; set; }
 
-        /// <summary>
-        /// Return the number of seconds waiting for DTMF inputs from caller.
-        /// </summary>
-        /// <value>
-        /// A <see langword="int"/> value that represent the timeout in seconds.
-        /// </value>
+        // <summary>
+        // Return the number of seconds waiting for DTMF inputs from caller.
+        // </summary>
+        // <value>
+        // An <see langword="int"/> value that represents the timeout in seconds.
+        // </value>
         public int StartTimeout { get; set; }
 
-        /// <summary>
-        /// Return the number of seconds to wait between DTMF inputs.
-        /// </summary>
-        /// <value>
-        /// A <see langword="int"/> value that represent the time between 2 dtmf in seconds.
-        /// </value>
+        // <summary>
+        // Return the number of seconds to wait between DTMF inputs.
+        // </summary>
+        // <value>
+        // An <see langword="int"/> value that represents the time between 2 dtmf in seconds.
+        // </value>
         public int DigitTimeout { get; set; }
     }
 }

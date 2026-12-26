@@ -22,7 +22,7 @@ using System;
 namespace o2g.Types.AnalyticsNS
 {
     /// <summary>
-    /// <c>ChargingFile</c> class represent a chaging file on OmniPCX Enterprise.
+    /// <c>ChargingFile</c> class represents a charging file on OmniPCX Enterprise.
     /// </summary>
     public class ChargingFile
     {

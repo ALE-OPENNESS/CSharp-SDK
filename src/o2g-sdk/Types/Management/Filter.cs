@@ -51,7 +51,7 @@ namespace o2g.Types.ManagementNS
         NotEquals,
 
         /// <summary>
-        /// The attribute is greather than or equals to the value.
+        /// The attribute is greater than or equals to the value.
         /// </summary>
         GreatherThanOrEquals,
 
@@ -155,7 +155,7 @@ namespace o2g.Types.ManagementNS
         /// <param name="filter2">The second filter.</param>
         /// <param name="otherFilters">Other optional filters</param>
         /// <returns>
-        /// A new <see cref="Filter"/> object that represents the logical And combination of the givern filters.
+        /// A new <see cref="Filter"/> object that represents the logical And combination of the given filters.
         /// </returns>
         /// <example>
         /// <code>
@@ -176,7 +176,7 @@ namespace o2g.Types.ManagementNS
         /// <param name="filter2">The second filter.</param>
         /// <param name="otherFilters">Other optional filters</param>
         /// <returns>
-        /// A new <see cref="Filter"/> object that represents the logical Or combination of the givern filters.
+        /// A new <see cref="Filter"/> object that represents the logical Or combination of the given filters.
         /// </returns>
         /// <example>
         /// <code>

@@ -42,7 +42,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return the number of licenses.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the number of licenses.
+        /// An <see langword="int"/> value that represents the number of licenses.
         /// </value>
         public int Total { get; init; }
 
@@ -50,7 +50,7 @@ namespace o2g.Types.MaintenanceNS
         /// Return the number of licenses used.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the number of licenses used.
+        /// An <see langword="int"/> value that represents the number of licenses used.
         /// </value>
         public int CurrentUsed { get; init; }
 

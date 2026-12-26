@@ -141,7 +141,8 @@ finally
 
 Replace the following placeholders:
 - `YOUR_O2G_SERVER_ADDRESS` — the hostname or IP address of your O2G server
-  (e.g. `192.168.1.100`)
+  (e.g. `192.168.1.100`). Your computer must also be able to resolve the host
+  name (FQDN) of this server by DNS, because the server returns URLs that contain it
 - `YOUR_LOGIN` — your O2G user login name
 - `YOUR_PASSWORD` — your O2G user password
 

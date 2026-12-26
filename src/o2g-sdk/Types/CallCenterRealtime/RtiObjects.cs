@@ -24,7 +24,7 @@ using System.Text.Json.Serialization;
 namespace o2g.Types.CallCenterRealtimeNS
 {
     /// <summary>
-    /// <c>RtiObjects</c> represents the global configured object that can be monitoried by the CallCenterRealtime service.
+    /// <c>RtiObjects</c> represents the global configured object that can be monitored by the CallCenterRealtime service.
     /// </summary>
     public class RtiObjects
     {
@@ -32,7 +32,7 @@ namespace o2g.Types.CallCenterRealtimeNS
         /// Return the list of CCD operators.
         /// </summary>
         /// <value>
-        /// A list of <see langword="string"/> that represents the configured CCD operators.
+        /// A list of <see cref="RtiObjectIdentifier"/> that represents the configured CCD operators.
         /// </value>
         public List<RtiObjectIdentifier> Agents { get; init; }
 
@@ -40,7 +40,7 @@ namespace o2g.Types.CallCenterRealtimeNS
         /// Return the list of CCD pilots.
         /// </summary>
         /// <value>
-        /// A list of <see langword="string"/> that represents the configured CCD pilots.
+        /// A list of <see cref="RtiObjectIdentifier"/> that represents the configured CCD pilots.
         /// </value>
         public List<RtiObjectIdentifier> Pilots { get; init; }
 
@@ -48,7 +48,7 @@ namespace o2g.Types.CallCenterRealtimeNS
         /// Return the list of CCD queues.
         /// </summary>
         /// <value>
-        /// A list of <see langword="string"/> that represents the configured CCD queues.
+        /// A list of <see cref="RtiObjectIdentifier"/> that represents the configured CCD queues.
         /// </value>
         public List<RtiObjectIdentifier> Queues { get; init; }
 
@@ -56,7 +56,7 @@ namespace o2g.Types.CallCenterRealtimeNS
         /// Return the list of agent processing groups.
         /// </summary>
         /// <value>
-        /// A list of <see langword="string"/> that represents the configured agent processing groups.
+        /// A list of <see cref="RtiObjectIdentifier"/> that represents the configured agent processing groups.
         /// </value>
         [JsonPropertyName("pgAgents")]
         public List<RtiObjectIdentifier> AgentProcessingGroups { get; init; }
@@ -65,7 +65,7 @@ namespace o2g.Types.CallCenterRealtimeNS
         /// Return the list of other processing groups.
         /// </summary>
         /// <value>
-        /// A list of <see langword="string"/> that represents the configured other processing groups.
+        /// A list of <see cref="RtiObjectIdentifier"/> that represents the configured other processing groups.
         /// </value>
         [JsonPropertyName("pgOthers")]
         public List<RtiObjectIdentifier> OtherProcessingGroups { get; init; }

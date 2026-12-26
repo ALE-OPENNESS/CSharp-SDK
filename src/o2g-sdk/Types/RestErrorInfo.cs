@@ -23,7 +23,7 @@ using System.Text.Json.Serialization;
 namespace o2g.Types
 {
     /// <summary>
-    /// <c>ErrorInfo</c> gives the detail information on an error raised during a service invocation.
+    /// <c>RestErrorInfo</c> gives the detail information on an error raised during a service invocation.
     /// </summary>
     /// <remarks>
     /// Most of the O2G services return the following code in case of error:
@@ -44,7 +44,7 @@ namespace o2g.Types
         public class RoutingErrorInfo
         {
             /// <summary>
-            /// <c>RoutingErrorType</c> represents the different type of routing errors.
+            /// <c>RoutingErrorType</c> represents the different types of routing errors.
             /// </summary>
             [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RoutingErrorType.Unknown)]
             public enum RoutingErrorType
@@ -62,7 +62,7 @@ namespace o2g.Types
                 BadParameterValue,
 
                 /// <summary>
-                /// Routing service request has been rejected because of limitation configured on the concerned user. For examples:
+                /// Routing service request has been rejected because of limitation configured on the concerned user. For example:
                 /// <list type="bullet">
                 /// <item><description>Overflow on busy is not allowed (barring limitation).</description></item>
                 /// <item><description>Cancel overflow is not allowed: (barring limitation).</description></item>
@@ -79,7 +79,7 @@ namespace o2g.Types
                 InvalidOperation,
 
                 /// <summary>
-                /// The provided phone number can not be fully resolved in the current dial plan. For example:
+                /// The provided phone number cannot be fully resolved in the current dial plan. For example:
                 /// <list type="bullet">
                 /// <item><description>Setting route with a destination type Other, containing a partially matching number (e.g. 3253 instead of 32535).</description></item>
                 /// </list>
@@ -88,7 +88,7 @@ namespace o2g.Types
                 IncompletePhoneNumber,
 
                 /// <summary>
-                /// The provided phone number can not be resolved in the current dial plan. For example:
+                /// The provided phone number cannot be resolved in the current dial plan. For example:
                 /// <list type="bullet">
                 /// <item><description>Setting route with a destination type NUMBER, containing an unknown number.</description></item>
                 /// </list>
@@ -98,7 +98,7 @@ namespace o2g.Types
             }
 
             /// <summary>
-            /// <c>RoutingErrorCause</c> represents the differents routing error causes.
+            /// <c>RoutingErrorCause</c> represents the different routing error causes.
             /// </summary>
             [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: RoutingErrorCause.Unknown)]
             public enum RoutingErrorCause
@@ -110,7 +110,7 @@ namespace o2g.Types
                 Unknown,
 
                 /// <summary>
-                /// The phone number does not comply with formating rules. For examples:
+                /// The phone number does not comply with formatting rules. For example:
                 /// <list type="bullet">
                 /// <item><description>The phone number does not respect the following regular expression: [+]?[0-9A-D*#\\(\\) ]{1,49}.</description></item>
                 /// </list>
@@ -119,7 +119,7 @@ namespace o2g.Types
                 BadPhoneNumberFormat,
 
                 /// <summary>
-                /// The given device number as current device is not valid. For examples:
+                /// The given device number as current device is not valid. For example:
                 /// <list type="bullet">
                 /// <item><description>The device is not in an acceptable state to be used.</description></item>
                 /// </list>
@@ -128,7 +128,7 @@ namespace o2g.Types
                 InvalidCurrentDevice,
 
                 /// <summary>
-                /// The given forward route is not valid. For examples:
+                /// The given forward route is not valid. For example:
                 /// <list type="bullet">
                 /// <item><description>The forwarded destination type is not one of VOICEMAIL or NUMBER.</description></item>
                 /// <item><description>The forwarded destination is not acceptable.</description></item>
@@ -139,7 +139,7 @@ namespace o2g.Types
                 InvalidForwardRoute,
 
                 /// <summary>
-                /// The given overflow route is not valid. For examples:
+                /// The given overflow route is not valid. For example:
                 /// <list type="bullet">
                 /// <item><description>The overflow destination is not acceptable.</description></item>
                 /// </list>
@@ -178,10 +178,10 @@ namespace o2g.Types
                 UnauthorizedOverflow,
 
                 /// <summary>
-                /// The given phone number is unauthorized. For examples:
+                /// The given phone number is unauthorized. For example:
                 /// <list type="bullet">
                 /// <item><description>Barring as rejected the number.</description></item>
-                /// <item><description>The destination can not be a service number.</description></item>
+                /// <item><description>The destination cannot be a service number.</description></item>
                 /// <item><description>The destination is a voicemail, but user has no rights to use it.</description></item>
                 /// </list>
                 /// </summary>
@@ -231,13 +231,13 @@ namespace o2g.Types
                 [EnumMember(Value = "UNKNOWN")]
                 Unknown,
                 /// <summary>
-                /// The specified call reference in invalid.
+                /// The specified call reference is invalid.
                 /// </summary>
                 [EnumMember(Value = "CALL_REFERENCE_NOT_FOUND")]
                 CallReferenceNotFound,
                 /// <summary>
-                /// The telephony service can not execute the request because the specified leg can not be found.
-                /// <para>For exemple: request an online recording while there is no active leg.</para>
+                /// The telephony service cannot execute the request because the specified leg cannot be found.
+                /// <para>For example: request an online recording while there is no active leg.</para>
                 /// </summary>
                 [EnumMember(Value = "LEG_NOT_FOUND")]
                 MegNotFound,
@@ -247,18 +247,18 @@ namespace o2g.Types
                 [EnumMember(Value = "BAD_PARAMETER_VALUE")]
                 BasParameterValue,
                 /// <summary>
-                /// The telephony service can not execute the request because the current telephony state does not permit such operation.
+                /// The telephony service cannot execute the request because the current telephony state does not permit such operation.
                 /// </summary>
                 [EnumMember(Value = "INCOMPATIBLE_WITH_STATE")]
                 IncompatibleWithState,
                 /// <summary>
-                /// The telephony service can not execute the request because the corresponding service is not provided in this context.
+                /// The telephony service cannot execute the request because the corresponding service is not provided in this context.
                 /// </summary>
                 [EnumMember(Value = "SERVICE_NOT_PROVIDED")]
                 ServiceNotProvided,
                 /// <summary>
-                /// The telephony service can not execute the request because it relies on another service which is unavailable.
-                /// <para>For exemple: Redirecting to voicemail is requested, but user has no voicemail.</para>
+                /// The telephony service cannot execute the request because it relies on another service which is unavailable.
+                /// <para>For example: Redirecting to voicemail is requested, but user has no voicemail.</para>
                 /// </summary>
                 [EnumMember(Value = "SERVICE_UNAVAILABLE")]
                 ServiceUnavailable,
@@ -269,7 +269,7 @@ namespace o2g.Types
                 Initialization,
                 /// <summary>
                 /// Telephony service request has been rejected.
-                /// <para>For exemple: The user has already a call ongoing and he has no Advanced Telephony license.</para>
+                /// <para>For example: The user already has a call ongoing and has no Advanced Telephony license.</para>
                 /// </summary>
                 [EnumMember(Value = "UNAUTHORIZED")]
                 Unauthorized,
@@ -297,7 +297,7 @@ namespace o2g.Types
                 [EnumMember(Value = "UNKNOWN")]
                 Unknown,
                 /// <summary>
-                /// The call server can not process the request because the calling device is not an acceptable one.
+                /// The call server cannot process the request because the calling device is not an acceptable one.
                 /// </summary>
                 [EnumMember(Value = "INVALID_CALLING")]
                 InvalidCalling,
@@ -322,7 +322,7 @@ namespace o2g.Types
                 [EnumMember(Value = "DEVICE_OUT_OF_SERVICE")]
                 DeviceOutOfService,
                 /// <summary>
-                /// The device is not in valid.
+                /// The device is not valid.
                 /// </summary>
                 [EnumMember(Value = "INVALID_DEVICE")]
                 InvalidDevice,
@@ -344,11 +344,11 @@ namespace o2g.Types
             }
 
             /// <summary>
-            /// An <see cref="TelephonyErrorType"/> value that represent the error type.
+            /// A <see cref="TelephonyErrorType"/> value that represents the error type.
             /// </summary>
             public TelephonyErrorType ErrorType { get; set; }
             /// <summary>
-            /// An <see cref="TelephonyErrorCause"/> value that represent the error cause.
+            /// A <see cref="TelephonyErrorCause"/> value that represents the error cause.
             /// </summary>
             public TelephonyErrorCause ErrorCause { get; set; }
             /// <summary>
@@ -424,7 +424,7 @@ namespace o2g.Types
 
 
         /// <summary>
-        /// The Http status as define in <see href="https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html"/>.
+        /// The HTTP status, as defined in <see href="https://www.rfc-editor.org/rfc/rfc9110#name-status-codes">RFC 9110</see>.
         /// </summary>
         /// <value>
         /// A <see langword="string"/> that represents the http error code.
@@ -435,7 +435,7 @@ namespace o2g.Types
         /// Return the REST API error code. It allows to quickly identify the possible error.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the REST API error code.
+        /// An <see langword="int"/> value that represents the REST API error code.
         /// </value>
         public int Code { get; init; }
 
@@ -448,7 +448,7 @@ namespace o2g.Types
         public string HelpMessage { get; init; }
 
         /// <summary>
-        /// Return the REST API error type, which group all possible underlying errors in a finite number of possibilities.
+        /// Return the REST API error type, which groups all possible underlying errors in a finite number of possibilities.
         /// </summary>
         /// <value>
         /// A <see langword="string"/> that represents the REST API error type.

@@ -28,7 +28,7 @@ namespace o2g.Internal.Services
     /// Services are available from an opened session.
     /// <list type="table">
     ///     <listheader><term>Service</term><description>Description</description></listheader>
-    ///     <item><term><see cref="ITelephony"/></term><description>The telephony service provides access to the basic and advanced OmniPCX Enterprise telpehony services.</description></item>
+    ///     <item><term><see cref="ITelephony"/></term><description>The telephony service provides access to the basic and advanced OmniPCX Enterprise telephony services.</description></item>
     ///     <item><term><see cref="IUsers"/></term><description>The users service allows to get information about users and to change passwords.</description></item>
     ///     <item><term><see cref="IRouting"/></term><description>The routing service allows to configure the forward, overflow and do not disturb feature.</description></item>
     ///     <item><term><see cref="IMessaging"/></term><description>The messaging service allows to retrieve voice messages.</description></item>

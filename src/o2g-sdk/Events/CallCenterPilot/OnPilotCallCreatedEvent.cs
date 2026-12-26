@@ -22,7 +22,7 @@ using o2g.Types.TelephonyNS.CallNS;
 namespace o2g.Events.CallCenterPilot
 {
     /// <summary>
-    /// This event is raised when a new call arrive on a CCD pilot.
+    /// This event is raised when a new call arrives on a CCD pilot.
     /// </summary>
     public class OnPilotCallCreatedEvent : O2GEvent
     {
@@ -46,7 +46,7 @@ namespace o2g.Events.CallCenterPilot
         /// Return the cause of this call creation.
         /// </summary>
         /// <value>
-        /// A <see cref="Cause"/> that give the reason of this call creation.
+        /// A <see cref="Cause"/> that gives the reason of this call creation.
         /// </value>
         public Cause Cause { get; init; }
 

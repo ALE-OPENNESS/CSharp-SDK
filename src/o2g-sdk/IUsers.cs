@@ -41,13 +41,17 @@ namespace o2g
         /// <summary>
         /// Raised on any change on a user's data.
         /// </summary>
+        /// <remarks>
+        /// To receive this event, subscribe with <see cref="Subscription.IBuilder.AddUserEvents(string[])"/>.
+        /// </remarks>
         public event EventHandler<O2GEventArgs<OnUserInfoChangedEvent>> UserInfoChanged;
 
         /// <summary>
         /// Raised when a user is created.
         /// </summary>
         /// <remarks>
-        /// This event can only be received by an administrator.
+        /// This event can only be received by an administrator, who must subscribe with
+        /// <see cref="Subscription.IBuilder.AddUserManagementEvents(string[])"/>.
         /// </remarks>
         public event EventHandler<O2GEventArgs<OnUserCreatedEvent>> UserCreated;
 
@@ -55,7 +59,8 @@ namespace o2g
         /// Raised when a user is deleted.
         /// </summary>
         /// <remarks>
-        /// This event can only be received by an administrator.
+        /// This event can only be received by an administrator, who must subscribe with
+        /// <see cref="Subscription.IBuilder.AddUserManagementEvents(string[])"/>.
         /// </remarks>
         public event EventHandler<O2GEventArgs<OnUserDeletedEvent>> UserDeleted;
 

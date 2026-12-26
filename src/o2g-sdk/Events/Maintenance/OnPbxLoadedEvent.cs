@@ -20,7 +20,7 @@
 namespace o2g.Events.Maintenance
 {
     /// <summary>
-    /// <c>OnPbxLoadedEvent</c> is raised when datas are fully loaded from an OmniPCX Enterprise node.
+    /// <c>OnPbxLoadedEvent</c> is raised when data are fully loaded from an OmniPCX Enterprise node.
     /// </summary>
     public class OnPbxLoadedEvent : O2GEvent
     {

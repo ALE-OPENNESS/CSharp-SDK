@@ -76,13 +76,22 @@ namespace o2g_sdk.Sample
         // Configuration
         // ---------------------------------------------------------------------------
         const string ServerHost  = "localhost:8443";
-        const string LoginName   = "YOUR_LOGIN";
-        const string Password    = "YOUR_PASSWORD";
+        // The login and the password are read from these environment variables: never write them in the code.
+        const string LoginVariable    = "O2G_LOGIN";
+        const string PasswordVariable = "O2G_PASSWORD";
         const string WebHookUrl  = "http://localhost:8080/o2g/events/";
         // ---------------------------------------------------------------------------
 
         static async Task Main(string[] args)
         {
+            string? loginName = Environment.GetEnvironmentVariable(LoginVariable);
+            string? password  = Environment.GetEnvironmentVariable(PasswordVariable);
+            if (string.IsNullOrEmpty(loginName) || string.IsNullOrEmpty(password))
+            {
+                Console.WriteLine($"Set the {LoginVariable} and {PasswordVariable} environment variables before starting this sample.");
+                return;
+            }
+
             HttpClientBuilder.DisableSSValidation = true;
 
             O2G.Application app = new("o2g-sdk-sample");
@@ -97,8 +106,8 @@ namespace o2g_sdk.Sample
 
             try
             {
-                Console.WriteLine($"Connecting to '{ServerHost}' as '{LoginName}'...");
-                await app.LoginAsync(LoginName, Password);
+                Console.WriteLine($"Connecting to '{ServerHost}' as '{loginName}'...");
+                await app.LoginAsync(loginName, password);
                 Console.WriteLine("Login successful.");
 
                 // Register telephony event handlers

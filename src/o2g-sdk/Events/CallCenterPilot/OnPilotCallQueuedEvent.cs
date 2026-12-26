@@ -44,10 +44,10 @@ namespace o2g.Events.CallCenterPilot
         public string CallRef { get; init; }
 
         /// <summary>
-        /// Return the cause of this call creation.
+        /// Return the cause of this call queuing.
         /// </summary>
         /// <value>
-        /// A <see cref="Cause"/> that give the reason of this call creation.
+        /// A <see cref="Cause"/> that gives the reason of this call queuing.
         /// </value>
         public Cause Cause { get; init; }
 
@@ -71,7 +71,7 @@ namespace o2g.Events.CallCenterPilot
         /// Return the number of calls in the queue.
         /// </summary>
         /// <value>
-        /// A <see langword="int"/> value that represents the number of calls in the queue.
+        /// An <see langword="int"/> value that represents the number of calls in the queue.
         /// </value>
         [JsonPropertyName("numberOfQueued")]
         public int CallCount { get; init; }

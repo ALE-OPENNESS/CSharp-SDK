@@ -27,7 +27,7 @@ using System.Threading.Tasks;
 namespace o2g.Events.CallCenterAgent
 {
     /// <summary>
-    /// This event is raised when agent has requested the assistance of his supervisor and when 
+    /// This event is raised when an agent has requested the assistance of their supervisor and when 
     /// the request is canceled by the agent or when the request is rejected by the supervisor.
     /// This event is received by both the agent and the supervisor.
     /// </summary>

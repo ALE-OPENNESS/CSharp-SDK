@@ -19,48 +19,53 @@
 
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
+using System.ComponentModel;
 
+// This service is not available in the SDK: its types are hidden from the documentation.
+// To document them again, restore the "///" comments and remove EditorBrowsable.
+#pragma warning disable CS1591
 namespace o2g.Types.RsiNS
 {
-    /// <summary>
-    /// <c>Tones</c> represents tones that can be generated.
-    /// </summary>
+    // <summary>
+    // <c>Tones</c> represents tones that can be generated.
+    // </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: Tones.Unknown)]
     public enum Tones
     {
-        /// <summary>
-        /// The busy tone.
-        /// </summary>
+        // <summary>
+        // The busy tone.
+        // </summary>
         [EnumMember(Value = "BUSY")]
         Busy,
 
-        /// <summary>
-        /// The ring back tone.
-        /// </summary>
+        // <summary>
+        // The ring back tone.
+        // </summary>
         [EnumMember(Value = "RINGBACK")]
         Ringback,
 
-        /// <summary>
-        /// The silent tone.
-        /// </summary>
+        // <summary>
+        // The silent tone.
+        // </summary>
         [EnumMember(Value = "SILENCE")]
         Silence,
 
-        /// <summary>
-        /// The music tone.
-        /// </summary>
+        // <summary>
+        // The music tone.
+        // </summary>
         [EnumMember(Value = "MUSIC")]
         Music,
 
-        /// <summary>
-        /// The annoucement tone.
-        /// </summary>
+        // <summary>
+        // The announcement tone.
+        // </summary>
         [EnumMember(Value = "ANNOUNCEMENT")]
         Announcement,
 
-        /// <summary>
-        /// Unknown tone.
-        /// </summary>
+        // <summary>
+        // Unknown tone.
+        // </summary>
         Unknown
     }
 }
