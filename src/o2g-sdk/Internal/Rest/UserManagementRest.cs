@@ -81,21 +81,6 @@ namespace o2g.Internal.Rest
             return await GetResult<User>(response);
         }
 
-        private static string MakeNodeQuery(int[] nodeIds)
-        {
-            StringBuilder sb = new();
-            for (int i = 0; i < nodeIds.Length; i++)
-            {
-                if (i > 0)
-                {
-                    sb.Append(';');
-                }
-                sb.Append(nodeIds[i]);
-            }
-
-            return sb.ToString();
-        }
-
 
         public async Task<List<string>> GetLoginsAsync(int[] nodeIds = null)
         {
@@ -103,7 +88,7 @@ namespace o2g.Internal.Rest
 
             if (nodeIds != null)
             {
-                uriGet = uriGet.AppendQuery("nodeIds", MakeNodeQuery(nodeIds));
+                uriGet = uriGet.AppendQuery("nodeIds", string.Join(',', nodeIds));
             }
 
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
@@ -120,7 +105,7 @@ namespace o2g.Internal.Rest
 
         public async Task<string> GetLoginAsync(string deviceNumber)
         {
-            Uri uriGet = uri.AppendQuery(deviceNumber, AssertUtil.NotNullOrEmpty(deviceNumber, "deviceNumber"));
+            Uri uriGet = uri.AppendQuery("deviceNumber", AssertUtil.NotNullOrEmpty(deviceNumber, "deviceNumber"));
 
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
             LoginsResponse logins = await GetResult<LoginsResponse>(response);

@@ -146,7 +146,7 @@ namespace o2g.Types.DirectoryNS
         {
             return new()
             {
-                Operation = "AND",
+                Operation = "OR",
                 Operand = new List<Criteria>(criterias)
             };
         }

@@ -86,6 +86,43 @@ namespace o2g.Tests.Services
             result.Should().BeFalse();
         }
 
+        [Fact]
+        public async Task GetVoiceMessagesAsync_NewOnly()
+        {
+            SetupHttpClient("{\"voicemails\":[{\"voicemailId\":\"vm1\"}]}");
+
+            var messages = await Service().GetVoiceMessagesAsync("mbx1", true, null, null, null);
+
+            messages.Should().HaveCount(1);
+            AssertRequest().Uri("/api/messaging/mbx1/voicemails?newOnly=true");
+        }
+
+        [Fact]
+        public async Task OnError_LastErrorIsSet()
+        {
+            const string error = "{\"httpStatus\":\"NOT_FOUND\",\"code\":404}";
+
+            SetupHttpClient(error, HttpStatusCode.NotFound);
+            var service = Service();
+            (await service.GetVoiceMessagesAsync("mbx1", false, null, null, null)).Should().BeNull();
+            service.LastError.Should().NotBeNull();
+
+            SetupHttpClient(error, HttpStatusCode.NotFound);
+            service = Service();
+            (await service.DeleteVoiceMessagesAsync("mbx1", new[] { "vm1" }, null)).Should().BeFalse();
+            service.LastError.Should().NotBeNull();
+        }
+
+        [Fact]
+        public async Task DeleteVoiceMessagesAsync_SeparatesTheIdsByComma()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().DeleteVoiceMessagesAsync("mbx1", new[] { "vm1", "vm2" }, null);
+
+            AssertRequest().Method(HttpMethod.Delete).Uri("/api/messaging/mbx1/voicemails?msgIds=vm1%2Cvm2");
+        }
+
         #endregion
     }
 }

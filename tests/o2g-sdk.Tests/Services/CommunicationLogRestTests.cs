@@ -381,6 +381,36 @@ namespace o2g.Tests.Services
                 .JsonBody(json => json.AssertValue("$.recordIds[0]", 42));
         }
 
+        [Theory]
+        [InlineData("fr-FR")]
+        [InlineData("ar-SA")]
+        public async Task Dates_AreSentInUtc_WhateverTheCulture(string culture)
+        {
+            var filter = new QueryFilter
+            {
+                After = new System.DateTime(2026, 12, 25, 14, 30, 0, 5, System.DateTimeKind.Utc),
+                Before = new System.DateTime(2026, 12, 26, 9, 0, 0, System.DateTimeKind.Utc).ToLocalTime()
+            };
+            const string query = "/api/comlog?afterDate=2026-12-25T14%3A30%3A00.005Z&beforeDate=2026-12-26T09%3A00%3A00.000Z";
+            var current = System.Globalization.CultureInfo.CurrentCulture;
+            try
+            {
+                System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo(culture);
+
+                SetupHttpClient("{}");
+                await Service().GetComRecordsAsync(filter);
+                AssertRequest().Uri(query);
+
+                SetupHttpClient("", HttpStatusCode.NoContent);
+                await Service().DeleteComRecordsAsync(filter);
+                AssertRequest().Method(HttpMethod.Delete).Uri(query);
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentCulture = current;
+            }
+        }
+
         #endregion
     }
 }

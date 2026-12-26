@@ -31,7 +31,11 @@ namespace o2g.Types.TelephonyNS
         /// <value>
         /// A <see langword="bool"/> value that indicates whether the user is logged.
         /// </value>
-        [JsonPropertyName("Logon")]
+        [JsonPropertyName("logon")]
         public bool LoggedOn { get; init; }
+
+        // Name read by the previous versions of the SDK
+        [JsonInclude, JsonPropertyName("Logon")]
+        internal bool LogonAlias { init => LoggedOn = value; }
     }
 }

@@ -23,7 +23,6 @@ using o2g.Tests.Helpers;
 using o2g.Types.TelephonyNS.CallNS;
 using o2g.Types.CommonNS;
 using System.Text;
-using o2g.Internal.Types.Telephony;
 
 namespace o2g.Tests.Types.Telephony.Call
 {
@@ -95,7 +94,7 @@ namespace o2g.Tests.Types.Telephony.Call
             "callUUID": "uuid-004",
             "state": "ACTIVE",
             "recordState": "UNKNOWN",
-            "hexaBinaryAssociatedData": "transactionId=abc123"
+            "hexaBinaryAssociatedData": "7472616e73616374696f6e49643d616263313233"
         }
         """;
 
@@ -104,7 +103,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_MinimalCallData_MapsScalarProperties()
         {
-            var callData = Deserialize<O2GCallData>(MinimalCallData).ToCallData();
+            var callData = Deserialize<CallData>(MinimalCallData);
 
             callData.Should().NotBeNull();
             callData.CallUUID.Should().Be("uuid-001");
@@ -117,7 +116,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_MinimalCallData_NullablePropertiesAreNull()
         {
-            var callData = Deserialize<O2GCallData>(MinimalCallData).ToCallData();
+            var callData = Deserialize<CallData>(MinimalCallData);
 
             callData.InitialCalled.Should().BeNull();
             callData.LastRedirecting.Should().BeNull();
@@ -130,7 +129,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_FullCallData_MapsAllProperties()
         {
-            var callData = Deserialize<O2GCallData>(FullCallData).ToCallData();
+            var callData = Deserialize<CallData>(FullCallData);
 
             callData.CallUUID.Should().Be("uuid-002");
             callData.DeviceCall.Should().BeTrue();
@@ -141,7 +140,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_FullCallData_MapsInitialCalled()
         {
-            var callData = Deserialize<O2GCallData>(FullCallData).ToCallData();
+            var callData = Deserialize<CallData>(FullCallData);
 
             callData.InitialCalled.Should().NotBeNull();
             callData.InitialCalled.FirstName.Should().Be("John");
@@ -155,7 +154,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_FullCallData_MapsLastRedirecting()
         {
-            var callData = Deserialize<O2GCallData>(FullCallData).ToCallData();
+            var callData = Deserialize<CallData>(FullCallData);
 
             callData.LastRedirecting.Should().NotBeNull();
             callData.LastRedirecting.Id.LoginName.Should().Be("asmith");
@@ -164,7 +163,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_FullCallData_MapsTags()
         {
-            var callData = Deserialize<O2GCallData>(FullCallData).ToCallData();
+            var callData = Deserialize<CallData>(FullCallData);
 
             callData.Tags.Should().HaveCount(1);
             callData.Tags[0].Name.Should().Be("transactionId");
@@ -175,7 +174,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_FullCallData_MapsAcdCallData()
         {
-            var callData = Deserialize<O2GCallData>(FullCallData).ToCallData();
+            var callData = Deserialize<CallData>(FullCallData);
 
             callData.AcdCallData.Should().NotBeNull();
             callData.AcdCallData.PilotNumber.Should().Be("3000");
@@ -186,7 +185,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void Deserialize_FullCallData_MapsTrunkIdentification()
         {
-            var callData = Deserialize<O2GCallData>(FullCallData).ToCallData();
+            var callData = Deserialize<CallData>(FullCallData);
 
             callData.TrunkIdentification.Should().NotBeNull();
             callData.TrunkIdentification.NetworkTimeslot.Should().Be(5);
@@ -196,7 +195,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void GetCorrelatorData_FromStringAssociatedData_ReturnsCorrectValue()
         {
-            var callData = Deserialize<O2GCallData>(WithStringAssociatedData).ToCallData();
+            var callData = Deserialize<CallData>(WithStringAssociatedData);
 
             var correlator = callData.CorrelatorData;
 
@@ -207,7 +206,7 @@ namespace o2g.Tests.Types.Telephony.Call
         [Fact]
         public void GetCorrelatorData_FromHexaBinaryAssociatedData_ReturnsCorrectBytes()
         {
-            var callData = Deserialize<O2GCallData>(WithHexaBinaryAssociatedData).ToCallData();
+            var callData = Deserialize<CallData>(WithHexaBinaryAssociatedData);
 
             var correlator = callData.CorrelatorData;
 
@@ -216,10 +215,28 @@ namespace o2g.Tests.Types.Telephony.Call
                 Encoding.UTF8.GetBytes("transactionId=abc123"));
         }
 
+        [Theory]
+        [InlineData("00ff")]
+        [InlineData("zz")]
+        [InlineData("")]
+        public void GetCorrelatorData_InvalidHexa_ReturnsNull(string value)
+        {
+            Deserialize<CallData>("{\"hexaBinaryAssociatedData\":\"" + value + "\"}").CorrelatorData.Should().BeNull();
+        }
+
+        [Fact]
+        public void GetCorrelatorData_ReceivedInAnEvent()
+        {
+            var ev = (o2g.Events.Telephony.OnCallCreatedEvent)o2g.Internal.Events.EventBuilder.Get(
+                "{\"eventName\":\"OnCallCreated\",\"callRef\":\"1\",\"callData\":{\"hexaBinaryAssociatedData\":\"f1f201a0b3\"}}").Event;
+
+            ev.CallData.CorrelatorData.AsByteArray().Should().Equal(0xf1, 0xf2, 0x01, 0xa0, 0xb3);
+        }
+
         [Fact]
         public void GetCorrelatorData_WhenAbsent_ReturnsNull()
         {
-            var callData = Deserialize<O2GCallData>(MinimalCallData).ToCallData();
+            var callData = Deserialize<CallData>(MinimalCallData);
             callData.CorrelatorData.Should().BeNull();
         }
 
@@ -236,7 +253,7 @@ namespace o2g.Tests.Types.Telephony.Call
             }
             """;
 
-            var callData = Deserialize<O2GCallData>(json).ToCallData();
+            var callData = Deserialize<CallData>(json);
             callData.State.Should().Be(MediaState.Unknown);
         }
     }

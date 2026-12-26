@@ -37,7 +37,7 @@ namespace o2g.Tests.Types.Analytics
                 "main": true,
                 "rack": "R1",
                 "board": "B2",
-                "equipement": "E3",
+                "equipment": "E3",
                 "termination": "T4"
             }
             """;
@@ -72,7 +72,7 @@ namespace o2g.Tests.Types.Analytics
             o2g.Main.Should().BeTrue();
             o2g.Rack.Should().Be("R1");
             o2g.Board.Should().Be("B2");
-            o2g.Equipement.Should().Be("E3");
+            o2g.Equipment.Should().Be("E3");
             o2g.Termination.Should().Be("T4");
         }
 
@@ -83,7 +83,7 @@ namespace o2g.Tests.Types.Analytics
 
             o2g.Rack.Should().BeNull();
             o2g.Board.Should().BeNull();
-            o2g.Equipement.Should().BeNull();
+            o2g.Equipment.Should().BeNull();
             o2g.Termination.Should().BeNull();
         }
 

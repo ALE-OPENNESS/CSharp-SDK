@@ -24,6 +24,7 @@ using o2g.Internal.Utility;
 using o2g.Types.CommunicationLogNS;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
@@ -138,6 +139,12 @@ namespace o2g.Internal.Rest
             return await GetResult<ComRecord>(response);
         }
 
+        // The server expects UTC dates. A date whose kind is not specified is a local date
+        private static string FormatDate(DateTime date)
+        {
+            return date.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+        }
+
         public async Task<QueryResult> GetComRecordsAsync(QueryFilter filter = null, Page page = null, bool optimized = false, string loginName = null)
         {
             Uri uriGet = uri;
@@ -150,11 +157,11 @@ namespace o2g.Internal.Rest
             {
                 if (filter.After.HasValue)
                 {
-                    uriGet = uriGet.AppendQuery("afterDate", filter.After.Value.ToString());
+                    uriGet = uriGet.AppendQuery("afterDate", FormatDate(filter.After.Value));
                 }
                 if (filter.Before.HasValue)
                 {
-                    uriGet = uriGet.AppendQuery("beforeDate", filter.Before.Value.ToString());
+                    uriGet = uriGet.AppendQuery("beforeDate", FormatDate(filter.Before.Value));
                 }
 
                 if (filter.Options.HasValue)
@@ -228,11 +235,11 @@ namespace o2g.Internal.Rest
             {
                 if (filter.After.HasValue)
                 {
-                    uriDelete = uriDelete.AppendQuery("afterDate", filter.After.Value.ToString());
+                    uriDelete = uriDelete.AppendQuery("afterDate", FormatDate(filter.After.Value));
                 }
                 if (filter.Before.HasValue)
                 {
-                    uriDelete = uriDelete.AppendQuery("beforeDate", filter.Before.Value.ToString());
+                    uriDelete = uriDelete.AppendQuery("beforeDate", FormatDate(filter.Before.Value));
                 }
 
                 if (filter.Options.HasValue)

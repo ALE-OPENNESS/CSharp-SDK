@@ -35,7 +35,11 @@ namespace o2g.Internal.Types.Analytics
         public bool Main { get; set; }
         public string Rack { get; set; }
         public string Board { get; set; }
+        public string Equipment { get; set; }
+
+        // Name read by the previous versions of the SDK
         public string Equipement { get; set; }
+
         public string Termination { get; set; }
 
         internal Incident ToIncident()
@@ -51,7 +55,7 @@ namespace o2g.Internal.Types.Analytics
                 Main = Main,
                 Rack = Rack,
                 Board = Board,
-                Equipment = Equipement,
+                Equipment = Equipment ?? Equipement,
                 Termination = Termination
             };
         }

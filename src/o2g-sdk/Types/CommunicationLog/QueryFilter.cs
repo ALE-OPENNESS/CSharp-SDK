@@ -35,6 +35,7 @@ namespace o2g.Types.CommunicationLogNS
         /// </value>
         /// <remarks>
         /// When used, the query returns the records not older than this date. When omitted the query searches for matching records starting from the oldest.
+        /// The date is converted to UTC; it is a local date if its <see cref="DateTime.Kind"/> is not specified.
         /// </remarks>
         public DateTime? After { get; set; }
 
@@ -46,6 +47,7 @@ namespace o2g.Types.CommunicationLogNS
         /// </value>
         /// <remarks>
         /// When used the query returns the records older than this date. When omitted the query searches for matching records until the newest.
+        /// The date is converted to UTC; it is a local date if its <see cref="DateTime.Kind"/> is not specified.
         /// </remarks>
         public DateTime? Before { get; set; }
 

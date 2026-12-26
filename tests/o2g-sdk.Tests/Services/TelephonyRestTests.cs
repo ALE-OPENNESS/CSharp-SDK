@@ -417,11 +417,43 @@ namespace o2g.Tests.Services
         {
             SetupHttpClient("", HttpStatusCode.NoContent);
 
-            await Service().UnParkAsync("1000", "call-001");
+            await Service().UnParkAsync("1000", "1001");
 
             await AssertCalledWith(HttpMethod.Post,
                 "/api/devices/1000/unpark",
-                "{\"heldCallRef\":\"call-001\"}");
+                "{\"unParkFrom\":\"1001\"}");
+        }
+
+        [Fact]
+        public async Task UnParkAsync_FromCurrentDevice_SendsNoBody()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().UnParkAsync("1000");
+
+            await AssertCalledWith(HttpMethod.Post, "/api/devices/1000/unpark");
+        }
+
+        [Fact]
+        public async Task MakePilotOrRSICallAsync_FollowsThePilotConfiguration()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().MakePilotOrRSICallAsync("1000", "3000");
+
+            await AssertCalledWith(HttpMethod.Post, "/api/calls",
+                "{\"deviceId\":\"1000\",\"callee\":\"3000\",\"autoAnswer\":true,\"inhibitProgressTone\":false,\"acdCall\":{}}");
+        }
+
+        [Fact]
+        public async Task MakeSupervisorCallAsync_OnlySendsCallToSupervisor()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().MakeSupervisorCallAsync("1000");
+
+            await AssertCalledWith(HttpMethod.Post, "/api/calls",
+                "{\"deviceId\":\"1000\",\"autoAnswer\":true,\"inhibitProgressTone\":false,\"acdCall\":{\"callToSupervisor\":true}}");
         }
 
         [Fact]
@@ -771,7 +803,7 @@ namespace o2g.Tests.Services
         [Fact]
         public async Task GetHuntingGroupStatusAsync_ReturnsStatus()
         {
-            SetupHttpClient("""{ "Logon": true }""");
+            SetupHttpClient("""{ "logon": true }""");
 
             var status = await Service().GetHuntingGroupStatusAsync(null);
 

@@ -351,6 +351,16 @@ namespace o2g.Tests.Services
             result.Should().BeFalse();
         }
 
+        [Fact]
+        public async Task DeleteObjectAsync_Forced_AppendsForce()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().DeleteObjectAsync(1, "Subscriber", "1001", true);
+
+            await AssertCalledWith(HttpMethod.Delete, "/api/pbxmanagement/1/instances/Subscriber/1001?force");
+        }
+
         #endregion
     }
 }

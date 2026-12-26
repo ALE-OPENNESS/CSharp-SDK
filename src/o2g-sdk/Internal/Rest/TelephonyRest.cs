@@ -74,6 +74,11 @@ namespace o2g.Internal.Rest
         public string DeviceId { get; set; }
     }
 
+    class UnParkRequest
+    {
+        public string UnParkFrom { get; set; }
+    }
+
     class HeldCallRefRequest
     {
         public string HeldCallRef { get; set; }
@@ -160,9 +165,10 @@ namespace o2g.Internal.Rest
 
     class AcdCallParam
     {
-        public bool SupervisedTransfer { get; set; }
+        // Null to follow the configuration of the pilot
+        public bool? SupervisedTransfer { get; set; }
         public ACRSkills Skills { get; set; }
-        public bool CallToSupervisor { get; set; }
+        public bool? CallToSupervisor { get; set; }
     }
 
 
@@ -941,13 +947,18 @@ namespace o2g.Internal.Rest
             return await IsSucceeded(response);
         }
 
-        public async Task<bool> UnParkAsync(string deviceId, string heldCallRef)
+        public async Task<bool> UnParkAsync(string deviceId, string unParkFrom = null)
         {
             Uri uriPost = uri.Append("devices", AssertUtil.NotNullOrEmpty(deviceId, "deviceId"), "unpark");
 
-            HeldCallRefRequest req = new()
+            if (unParkFrom == null)
             {
-                HeldCallRef = AssertUtil.NotNullOrEmpty(heldCallRef, "heldCallRef")
+                return await IsSucceeded(await httpClient.PostAsync(uriPost, null));
+            }
+
+            UnParkRequest req = new()
+            {
+                UnParkFrom = AssertUtil.NotNullOrEmpty(unParkFrom, "unParkFrom")
             };
 
             var json = JsonSerializer.Serialize(req, serializeOptions);

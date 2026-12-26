@@ -122,7 +122,7 @@ namespace o2g.Tests.Services
 
             await Service().GetLoginsAsync(new[] { 1, 2 });
 
-            AssertRequest().Uri("/api/logins?nodeIds=1%3B2");
+            AssertRequest().Uri("/api/logins?nodeIds=1%2C2");
         }
 
         [Fact]

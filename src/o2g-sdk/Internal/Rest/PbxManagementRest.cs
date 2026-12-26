@@ -272,7 +272,7 @@ namespace o2g.Internal.Rest
 
             if (forceDelete)
             {
-                uriDelete.AppendQuery("force");
+                uriDelete = uriDelete.AppendQuery("force");
             }
 
 

@@ -124,36 +124,6 @@ namespace o2g.Internal.Rest
             return await GetResult<SupportedLanguages>(response);
         }
 
-        private static string MakeNodeQuery(string[] nodeIds)
-        {
-            StringBuilder sb = new();
-            for (int i = 0; i < nodeIds.Length; i++)
-            {
-                if (i > 0)
-                {
-                    sb.Append(';');
-                }
-                sb.Append(nodeIds[i]);
-            }
-
-            return sb.ToString();
-        }
-
-        private static string MakeNodeQuery(int[] nodeIds)
-        {
-            StringBuilder sb = new();
-            for (int i = 0; i < nodeIds.Length; i++)
-            {
-                if (i > 0)
-                {
-                    sb.Append(';');
-                }
-                sb.Append(nodeIds[i]);
-            }
-
-            return sb.ToString();
-        }
-
 
         public async Task<List<string>> GetLoginsAsync(int[] nodeIds = null, bool onlyACD = false)
         {
@@ -161,7 +131,7 @@ namespace o2g.Internal.Rest
 
             if (nodeIds != null)
             {
-                uriGet = uriGet.AppendQuery("nodeIds", MakeNodeQuery(nodeIds));
+                uriGet = uriGet.AppendQuery("nodeIds", string.Join(',', nodeIds));
             }
 
             if (onlyACD)

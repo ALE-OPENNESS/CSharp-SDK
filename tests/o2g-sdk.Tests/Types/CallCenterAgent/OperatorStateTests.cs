@@ -56,6 +56,14 @@ namespace o2g.Tests.Types.CallCenterAgent
 
         #region MainState
 
+        [Theory]
+        [InlineData("withdrawn")]
+        [InlineData("withdraw")]
+        public void Deserialize_Withdrawn(string name)
+        {
+            Deserialize<OperatorState>("{\"mainState\":\"LOG_ON\",\"" + name + "\":true}").Withdraw.Should().BeTrue();
+        }
+
         [Fact]
         public void Deserialize_LoggedOn_MapsMainState()
         {

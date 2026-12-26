@@ -187,6 +187,15 @@ namespace o2g.Tests.Services
             result.Should().BeFalse();
         }
 
+        [Fact]
+        public void Criteria_AndOr_UseTheirOwnOperation()
+        {
+            Criteria criteria = Criteria.Create(AttributeFilter.LastName, OperationFilter.BeginsWith, "Doe");
+
+            Criteria.Or(criteria, criteria).Operation.Should().Be("OR");
+            Criteria.And(criteria, criteria).Operation.Should().Be("AND");
+        }
+
         #endregion
     }
 }

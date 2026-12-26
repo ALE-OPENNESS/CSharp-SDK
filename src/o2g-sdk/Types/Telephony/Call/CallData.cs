@@ -16,9 +16,12 @@
  * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
+using o2g.Internal.Utility;
 using o2g.Types.CommonNS;
 using o2g.Types.TelephonyNS.CallNS.AcdNS;
+using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace o2g.Types.TelephonyNS.CallNS
 {
@@ -27,6 +30,8 @@ namespace o2g.Types.TelephonyNS.CallNS
     /// </summary>
     public class CallData
     {
+        private static readonly NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
+
         /// <summary>
         /// The initial intended destination of the call, before any redirection.
         /// </summary>
@@ -123,7 +128,41 @@ namespace o2g.Types.TelephonyNS.CallNS
         /// travels with a call across telephony operations such as transfer.
         /// See <see cref="CorrelatorData"/> for details.
         /// </remarks>
-        public CorrelatorData CorrelatorData { get; init; }
+        [JsonIgnore]
+        public CorrelatorData CorrelatorData
+        {
+            get => _correlatorData ?? ReadCorrelatorData();
+            init => _correlatorData = value;
+        }
+
+        private readonly CorrelatorData _correlatorData;
+
+        // The server sends the correlator data either as a string or as an hexadecimal string
+        [JsonInclude, JsonPropertyName("associateData")]
+        internal string AssociateData { get; init; }
+
+        [JsonInclude, JsonPropertyName("hexaBinaryAssociatedData")]
+        internal string HexaBinaryAssociatedData { get; init; }
+
+        private CorrelatorData ReadCorrelatorData()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(AssociateData))
+                {
+                    return new CorrelatorData(AssociateData);
+                }
+                if (!string.IsNullOrEmpty(HexaBinaryAssociatedData))
+                {
+                    return new CorrelatorData(HexaUtil.ToByteArray(HexaBinaryAssociatedData));
+                }
+            }
+            catch (Exception e) when (e is FormatException or ArgumentException)
+            {
+                logger.Warn("Correlator data ignored: {error}", e.Message);
+            }
+            return null;
+        }
 
         /// <summary>
         /// The account code associated to this call, if any.

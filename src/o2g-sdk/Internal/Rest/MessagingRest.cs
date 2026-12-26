@@ -65,7 +65,7 @@ namespace o2g.Internal.Rest
             }
 
             HttpResponseMessage response = await httpClient.DeleteAsync(uriDelete);
-            return response.IsSuccessStatusCode;
+            return await IsSucceeded(response);
         }
 
         public async Task<bool> AcknowledgeVoiceMessageAsync(string mailboxId, string voicemailId, string loginName = null)
@@ -83,7 +83,7 @@ namespace o2g.Internal.Rest
             request.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(0, 1);
 
             HttpResponseMessage response = await httpClient.SendAsync(request);
-            return response.IsSuccessStatusCode;
+            return await IsSucceeded(response);
         }
 
         public async Task<bool> DeleteVoiceMessagesAsync(string mailboxId, string[] msgIds, string loginName)
@@ -96,11 +96,11 @@ namespace o2g.Internal.Rest
 
             if (msgIds != null)
             {
-                uriDelete = uriDelete.AppendQuery("msgIds", string.Join(';', msgIds));
+                uriDelete = uriDelete.AppendQuery("msgIds", string.Join(',', msgIds));
             }
 
             HttpResponseMessage response = await httpClient.DeleteAsync(uriDelete);
-            return response.IsSuccessStatusCode;
+            return await IsSucceeded(response);
         }
 
         public Task<bool> DeleteVoiceMessagesAsync(string mailboxId, List<string> msgIds, string loginName)
@@ -190,32 +190,12 @@ namespace o2g.Internal.Rest
             }
             if (newOnly)
             {
-                uriGet = uriGet.AppendQuery("newOnly", newOnly.ToString());
+                uriGet = uriGet.AppendQuery("newOnly", "true");
             }
 
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
-
-            response.EnsureSuccessStatusCode();
-            string jsonCode = await response.Content.ReadAsStringAsync();
-
-            VoicemailsList voicemails = JsonSerializer.Deserialize<VoicemailsList>(jsonCode, serializeOptions);
-            return voicemails.Voicemails;
+            VoicemailsList voicemails = await GetResult<VoicemailsList>(response);
+            return voicemails?.Voicemails;
         }
-
-        private static string MakeMsgQuery(string[] msgIds)
-        {
-            StringBuilder sb = new();
-            for (int i = 0; i < msgIds.Length; i++)
-            {
-                if (i > 0)
-                {
-                    sb.Append(';');
-                }
-                sb.Append(msgIds[i]);
-            }
-
-            return sb.ToString();
-        }
-
     }
 }

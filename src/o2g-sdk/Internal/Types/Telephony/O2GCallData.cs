@@ -17,12 +17,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+using o2g.Internal.Utility;
 using o2g.Types.CommonNS;
 using o2g.Types.TelephonyNS;
 using o2g.Types.TelephonyNS.CallNS;
 using o2g.Types.TelephonyNS.CallNS.AcdNS;
 using System.Collections.Generic;
-using System.Text;
 
 namespace o2g.Internal.Types.Telephony
 {
@@ -52,7 +52,7 @@ namespace o2g.Internal.Types.Telephony
             }
             else if (HexaBinaryAssociatedData != null)
             {
-                correlatorData = new CorrelatorData(Encoding.UTF8.GetBytes(HexaBinaryAssociatedData));
+                correlatorData = new CorrelatorData(HexaUtil.ToByteArray(HexaBinaryAssociatedData));
             }
 
             return new CallData

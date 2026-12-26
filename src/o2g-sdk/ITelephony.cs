@@ -768,10 +768,13 @@ namespace o2g
         /// Unparks a previously parked call onto the specified device.
         /// </summary>
         /// <param name="deviceId">The device from which the unpark is requested.</param>
-        /// <param name="heldCallRef">The reference of the parked call to retrieve.</param>
+        /// <param name="unParkFrom">
+        /// The phone number of the device where the call has been parked. If not provided, the call has been parked
+        /// on the current device.
+        /// </param>
         /// <returns><see langword="true"/> on success; <see langword="false"/> otherwise.</returns>
         /// <seealso cref="ParkAsync(string, string, string)"/>
-        Task<bool> UnParkAsync(string deviceId, string heldCallRef);
+        Task<bool> UnParkAsync(string deviceId, string unParkFrom = null);
 
         /// <summary>
         /// Toggles interphony or hands-free mode on the specified device.

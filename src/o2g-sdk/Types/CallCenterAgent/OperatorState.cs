@@ -204,6 +204,11 @@ namespace o2g.Types.CallCenterAgentNS
         /// <see langword="false"/> otherwise.
         /// </value>
         /// <seealso cref="ICallCenterAgent.SetWithdrawAsync(WithdrawReason, string)"/>
+        [JsonPropertyName("withdrawn")]
         public bool Withdraw { get; init; }
+
+        // Name read by the previous versions of the SDK
+        [JsonInclude, JsonPropertyName("withdraw")]
+        internal bool WithdrawAlias { init => Withdraw = value; }
     }
 }

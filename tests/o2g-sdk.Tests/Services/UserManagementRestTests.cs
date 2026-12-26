@@ -82,17 +82,17 @@ namespace o2g.Tests.Services
         }
 
         [Fact]
-        public async Task GetLoginsAsync_WithNodeIds_AppendsSemicolonSeparatedNodeIdsParam()
+        public async Task GetLoginsAsync_WithNodeIds_AppendsCommaSeparatedNodeIdsParam()
         {
             SetupHttpClient("""{"loginNames":["jdoe"]}""");
 
             await Service().GetLoginsAsync(new[] { 1, 2 });
 
-            AssertRequest().Uri("/api/usermanagement?nodeIds=1%3B2");
+            AssertRequest().Uri("/api/usermanagement?nodeIds=1%2C2");
         }
 
         [Fact]
-        public async Task GetLoginsAsync_SingleNodeId_AppendsNodeIdWithoutSemicolon()
+        public async Task GetLoginsAsync_SingleNodeId_AppendsNodeIdWithoutComma()
         {
             SetupHttpClient("""{"loginNames":["jdoe"]}""");
 
@@ -128,13 +128,13 @@ namespace o2g.Tests.Services
         #region GetLoginAsync
 
         [Fact]
-        public async Task GetLoginAsync_SendsGetWithDeviceNumberAsQueryNameAndValue()
+        public async Task GetLoginAsync_SendsDeviceNumberQueryParam()
         {
             SetupHttpClient("""{"loginNames":["jdoe"]}""");
 
             await Service().GetLoginAsync("3000");
 
-            AssertRequest().Method(HttpMethod.Get).Uri("/api/usermanagement?3000=3000");
+            AssertRequest().Method(HttpMethod.Get).Uri("/api/usermanagement?deviceNumber=3000");
         }
 
         [Fact]

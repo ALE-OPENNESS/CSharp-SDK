@@ -250,7 +250,7 @@ namespace o2g.Tests.Services
                             "main": true,
                             "rack": "R1",
                             "board": "B2",
-                            "equipement": "E3",
+                            "equipment": "E3",
                             "termination": "T4"
                         }
                     ]
