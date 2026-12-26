@@ -13,7 +13,7 @@ A C# SDK for the ALE International O2G (OmniPCX OpenTouch Gateway) platform, pro
 
 ## Getting Started
 
-New to .NET or O2G? Follow the [Getting Started guide](GETTING_STARTED.md)
+New to .NET or O2G? Follow the [Getting Started guide](https://github.com/ALE-OPENNESS/CSharp-SDK/blob/main/GETTING_STARTED.md)
 for a complete step-by-step walkthrough from installing the tools to your first login.
 
 ## Installation
@@ -75,7 +75,7 @@ await app.ShutdownAsync();
 - Directory search, supervised sessions and user events
 - Call center real-time events and statistics files now work as documented
 
-This version contains breaking changes. Read the [changelog](CHANGELOG.md)
+This version contains breaking changes. Read the [changelog](https://github.com/ALE-OPENNESS/CSharp-SDK/blob/main/CHANGELOG.md)
 before upgrading.
 
 ## Server Configuration
@@ -240,7 +240,7 @@ await app.SubscribeAsync(subscription);
 ```
 
 The SDK provides no built-in HTTP server — the application is responsible
-for exposing the endpoint. See the [samples](samples/) directory for a
+for exposing the endpoint. See the [samples](https://github.com/ALE-OPENNESS/CSharp-SDK/tree/main/samples) directory for a
 complete working example using `HttpListener`. The sample listens on
 `http://localhost:8080` to stay simple: this address only works for a test on
 the same computer as the O2G server. In production, expose an HTTPS address that
@@ -495,4 +495,4 @@ For example, `2.1.x` targets O2G API version 2.8.
 
 Copyright 2026 ALE International
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License — see the [LICENSE](https://github.com/ALE-OPENNESS/CSharp-SDK/blob/main/LICENSE) file for details.
