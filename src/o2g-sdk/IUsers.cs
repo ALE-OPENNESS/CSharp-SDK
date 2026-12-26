@@ -64,11 +64,12 @@ namespace o2g
         /// </summary>
         /// <param name="nodeIds">A list of OXE node ids to restrict the query to. This parameter is only valid for an administrator session.</param>
         /// <param name="onlyACD">If <see langword="true"/>, selects only ACD operators (agents or supervisors). This parameter is only valid for an administrator session.</param>
+        /// <param name="onlyWithExtLogin">If <see langword="true"/>, selects only the users with a valid external login. This parameter is only valid for an administrator session.</param>
         /// <returns>The list of user login names. If used from a user session, returns only the current user's login name.</returns>
         /// <remarks>
         /// If <c>nodeIds</c> is <see langword="null"/>, retrieves the login names from all connected OmniPCX Enterprise nodes.
         /// </remarks>
-        Task<List<string>> GetLoginsAsync(int[] nodeIds = null, bool onlyACD = false);
+        Task<List<string>> GetLoginsAsync(int[] nodeIds = null, bool onlyACD = false, bool onlyWithExtLogin = false);
 
         /// <summary>
         /// Retrieves the information of a user identified by their login name.

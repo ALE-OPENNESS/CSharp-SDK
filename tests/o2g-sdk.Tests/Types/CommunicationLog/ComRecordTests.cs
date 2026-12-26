@@ -167,6 +167,29 @@ namespace o2g.Tests.Types.CommunicationLog
             result.Count.Should().Be(0);
         }
 
+        [Fact]
+        public void Deserialize_ComRecord_ConversationFields()
+        {
+            var record = Deserialize<ComRecord>("""
+                {
+                    "recordId": 1,
+                    "convDate": "2026-12-26T09:00:00Z",
+                    "holdDuration": 12,
+                    "transferredBy": "1002",
+                    "associatedData": "tx=1"
+                }
+                """);
+
+            record.ConversationDate!.Value.ToUniversalTime().Should().Be(new System.DateTime(2026, 12, 26, 9, 0, 0));
+            record.HoldDuration.Should().Be(12);
+            record.TransferredBy.Should().Be("1002");
+            record.CorrelatorData.AsString().Should().Be("tx=1");
+
+            record = Deserialize<ComRecord>("{\"recordId\":1}");
+            record.ConversationDate.Should().BeNull();
+            record.CorrelatorData.Should().BeNull();
+        }
+
         #endregion
     }
 }

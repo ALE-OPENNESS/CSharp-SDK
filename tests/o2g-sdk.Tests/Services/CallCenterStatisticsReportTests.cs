@@ -38,7 +38,7 @@ namespace o2g.Tests.Services
     public class CallCenterStatisticsReportTests : ServiceTestBase
     {
         private CallCenterStatisticsRest Statistics() =>
-            DependancyResolver.Resolve(new CallCenterStatisticsRest(new Uri("https://fake-o2g:8443/api/acdstatistics")));
+            Resolver.Resolve(new CallCenterStatisticsRest(new Uri("https://fake-o2g:8443/api/acdstatistics")));
 
         private static Task<string> GetReport(CallCenterStatisticsRest service, StatsFormat format = StatsFormat.CSV, string? directory = null) =>
             service.GetDayFileDataAsync(new StatsContext { Id = "c", RequesterId = "r" }, false, new DateTime(2024, 1, 15), null, format, directory);
@@ -80,9 +80,9 @@ namespace o2g.Tests.Services
         public async Task Report_NetworkError_DoesNotBlockTheNextOne()
         {
             SetupHttpClient("");
-            DependancyResolver.Reset();
-            DependancyResolver.RegisterService(EventHandlers);
-            DependancyResolver.RegisterService(new HttpClient(new FailingHandler()));
+            Resolver = new();
+            Resolver.RegisterService(EventHandlers);
+            Resolver.RegisterService(new HttpClient(new FailingHandler()));
             var service = Statistics();
 
             await FluentActions.Awaiting(() => GetReport(service)).Should().ThrowAsync<HttpRequestException>();
@@ -112,10 +112,10 @@ namespace o2g.Tests.Services
         public async Task Report_PathOnTheServer_IsDownloaded(string field)
         {
             SetupHttpClient("");
-            DependancyResolver.Reset();
-            DependancyResolver.RegisterService(EventHandlers);
+            Resolver = new();
+            Resolver.RegisterService(EventHandlers);
             var handler = new ZipHandler();
-            DependancyResolver.RegisterService(new HttpClient(handler));
+            Resolver.RegisterService(new HttpClient(handler));
             string directory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
             Directory.CreateDirectory(directory);
 

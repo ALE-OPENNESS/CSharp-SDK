@@ -37,7 +37,7 @@ namespace o2g.Tests.Services
         private static readonly Uri StatisticsUri = new("https://fake-o2g/api/acdstatistics");
 
         private CallCenterStatisticsRest Service() =>
-            DependancyResolver.Resolve(new CallCenterStatisticsRest(StatisticsUri));
+            Resolver.Resolve(new CallCenterStatisticsRest(StatisticsUri));
 
         private static StatsRequester TestRequester() => new StatsRequester
         {
@@ -1166,6 +1166,22 @@ namespace o2g.Tests.Services
             var result = await Service().UpdateScheduledReportAsync(TestReport());
 
             result.Should().BeTrue();
+        }
+
+        [Fact]
+        public async Task UpdateContextAsync_SendsTheContext()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+            var context = new StatsContext { Id = "11", RequesterId = "60114", Label = "label", Description = "desc" };
+
+            // The filter is not returned by the server, it must not be erased
+            await Service().Awaiting(s => s.UpdateContextAsync(context)).Should().ThrowAsync<ArgumentException>();
+
+            context.Filter = StatsFilter.CreateAgentFilter().AddNumbers("60113");
+            (await Service().UpdateContextAsync(context)).Should().BeTrue();
+
+            await AssertCalledWith(HttpMethod.Put, "/api/acdstatistics/scope/60114/ctx/11",
+                "{\"supervisorId\":\"60114\",\"label\":\"label\",\"description\":\"desc\",\"filter\":{\"agentFilter\":{\"numbers\":[\"60113\"]}}}");
         }
 
         #endregion

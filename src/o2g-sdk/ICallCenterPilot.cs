@@ -33,7 +33,7 @@ namespace o2g
     /// then receiving events on calls arriving on the pilot, calls being queued, and calls being removed
     /// from the queue. When monitoring is no longer needed, stop it with <see cref="MonitorStopAsync(string)"/>.
     /// <para>
-    /// Using this service requires having a <b>CONTACTCENTER_SERVICE</b> license in CAPEX mode,
+    /// Using this service requires having a <b>CONTACTCENTER_SVCS</b> license in CAPEX mode,
     /// or 40 api-tel-f subscriptions in OPEX mode (Purple On Demand).
     /// </para>
     /// </remarks>

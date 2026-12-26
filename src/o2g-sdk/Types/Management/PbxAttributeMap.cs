@@ -56,9 +56,10 @@ namespace o2g.Types.ManagementNS
         /// </value>
         /// <example>
         /// <code>
-        ///     PbxAttributeMap skillSequence = ...
+        ///     PbxAttributeMap skillSequence = PbxAttributeMap.Create()
+        ///                                                 .Add(PbxAttribute.Create("Skill_nb", 21));
         ///    
-        ///     PbxAttribute attr = skillSequence["Skill_nb"]
+        ///     PbxAttribute attr = skillSequence["Skill_nb"];
         /// </code>
         /// </example>
         public PbxAttribute this[string name]

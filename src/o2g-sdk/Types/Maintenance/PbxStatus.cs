@@ -17,6 +17,7 @@
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
+using System.Text.Json.Serialization;
 namespace o2g.Types.MaintenanceNS
 {
     /// <summary>
@@ -108,5 +109,39 @@ namespace o2g.Types.MaintenanceNS
         /// An <see langword="int"/> value thats is the number of monitored users on this OmniPCX Enterprise node.
         /// </value>
         public int MonitoredUserNumber { get; init; }
+
+        /// <summary>
+        /// Return whether the CSTA link between the O2G server and this OmniPCX Enterprise node is secured with TLS.
+        /// </summary>
+        /// <value>
+        /// <see langword="true"/> if the CSTA link is secured; <see langword="false"/> otherwise.
+        /// </value>
+        /// <remarks>
+        /// Requires O2G 2.8 or later.
+        /// </remarks>
+        public bool CtiSecuredLink { get; init; }
+
+        /// <summary>
+        /// Return the status of the AFE connection of this OmniPCX Enterprise node.
+        /// </summary>
+        /// <value>
+        /// <see langword="true"/> if the AFE is connected; <see langword="false"/> otherwise.
+        /// </value>
+        /// <remarks>
+        /// Requires O2G 2.8 or later.
+        /// </remarks>
+        public bool AfeConnectionStatus { get; init; }
+
+        /// <summary>
+        /// Return whether the AFE real-time information (RTI) is started on this OmniPCX Enterprise node.
+        /// </summary>
+        /// <value>
+        /// <see langword="true"/> if the AFE RTI is started; <see langword="false"/> otherwise.
+        /// </value>
+        /// <remarks>
+        /// Requires O2G 2.8 or later.
+        /// </remarks>
+        [JsonPropertyName("afeRTIStatus")]
+        public bool AfeRtiStatus { get; init; }
     }
 }

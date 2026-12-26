@@ -109,6 +109,14 @@ namespace o2g.Types.TelephonyNS
         public bool RedirectToVoiceMail { get; init; }
 
         /// <summary>
+        /// Return whether the call can be redirected to the DVA.
+        /// </summary>
+        /// <value>
+        /// <see langword="true"/> if the call can be redirected to the DVA; <see langword="false"/> otherwise.
+        /// </value>
+        public bool RedirectToDVA { get; init; }
+
+        /// <summary>
         /// Return whether a call can be overflowed on the voice mail of the called user.
         /// </summary>
         /// <value>

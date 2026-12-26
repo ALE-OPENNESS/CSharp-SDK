@@ -17,6 +17,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+using o2g.Types.TelephonyNS.CallNS.AcdNS;
 using o2g.Internal.Services;
 using o2g.Types.CallCenterManagementNS;
 using o2g.Types.CallCenterManagementNS.CalendarNS;
@@ -30,7 +31,7 @@ namespace o2g
     /// <c>ICallCenterManagement</c> provides operations to configure and manage CCD pilots
     /// and their associated calendars.
     /// <para>
-    /// Usage of this service requires a <b>CONTACTCENTER_SERVICE</b> license in CAPEX mode,
+    /// Usage of this service requires a <b>CONTACTCENTER_SVCS</b> license in CAPEX mode,
     /// or 40 api-tel-f subscriptions in OPEX mode (Purple On Demand).
     /// </para>
     /// <para>
@@ -72,6 +73,20 @@ namespace o2g
         /// The <see cref="Pilot"/>, or <see langword="null"/> if not found.
         /// </returns>
         Task<Pilot> GetPilotAsync(int nodeId, string pilotNumber);
+
+        /// <summary>
+        /// Returns the CCD pilot with the specified directory number, with the possibility to transfer a call to it
+        /// according to the specified criteria, such as a call profile.
+        /// </summary>
+        /// <param name="nodeId">The OmniPCX Enterprise node identifier.</param>
+        /// <param name="pilotNumber">The pilot directory number.</param>
+        /// <param name="pilotTransferQueryParameters">The transfer criteria.</param>
+        /// <returns>
+        /// The <see cref="Pilot"/>, or <see langword="null"/> if not found.
+        /// </returns>
+        /// <seealso cref="Pilot.PossibleTransfer"/>
+        /// <seealso cref="Pilot.SupervisedTransfer"/>
+        Task<Pilot> GetPilotAsync(int nodeId, string pilotNumber, PilotTransferQueryParameters pilotTransferQueryParameters);
 
         /// <summary>
         /// Returns the full calendar associated with the specified CCD pilot.

@@ -32,7 +32,7 @@ namespace o2g.Tests.Services
         private static readonly Uri MaintenanceUri = new("https://fake-o2g/api/maintenance");
 
         private MaintenanceRest Service() =>
-            DependancyResolver.Resolve(new MaintenanceRest(MaintenanceUri));
+            Resolver.Resolve(new MaintenanceRest(MaintenanceUri));
 
         private const string FullSystemStatus = """
             {

@@ -47,7 +47,7 @@ namespace o2g.Utility
         /// <b>Do not disable the SSL certificate validation on a production environment!</b>
         /// </para>
         /// <para>
-        /// Disabling the SSL certificate validation must be done before the creation of the <see cref="HttpClient"/>, so before the call to the <see cref="O2G.Application.LoginAsync(string, string)"/> method.
+        /// Disabling the SSL certificate validation must be done before the creation of the <see cref="O2G.Application"/> object. It has no effect on an application already created.
         /// </para>
         /// </remarks>
         /// <example>
@@ -89,7 +89,7 @@ namespace o2g.Utility
         /// data such as names, phone numbers and calls: do not activate them on a production environment.
         /// </para>
         /// <para>
-        /// Activating REST traces must be done before the creation of the <see cref="HttpClient"/>, so before the call to the <see cref="O2G.Application.LoginAsync(string, string)"/> method.
+        /// Activating REST traces must be done before the creation of the <see cref="O2G.Application"/> object. It has no effect on an application already created.
         /// </para>
         /// </remarks>
         /// <example>

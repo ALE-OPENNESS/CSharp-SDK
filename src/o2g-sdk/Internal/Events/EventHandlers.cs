@@ -108,6 +108,7 @@ namespace o2g.Internal.Events
         public event EventHandler<O2GEventArgs<OnQueueRtiChangedEvent>> QueueRtiChanged;
         public event EventHandler<O2GEventArgs<OnPGAgentRtiChangedEvent>> PGAgentRtiChanged;
         public event EventHandler<O2GEventArgs<OnPGOtherRtiChangedEvent>> PGOtherRtiChanged;
+        public event EventHandler<O2GEventArgs<OnAgentPOSRtiChangedEvent>> AgentPOSRtiChanged;
 
         // Call center statistics
         public event EventHandler<O2GEventArgs<OnAcdStatsProgressEvent>> AcdStatsProgress;

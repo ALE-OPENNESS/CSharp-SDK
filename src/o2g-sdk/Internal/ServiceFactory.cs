@@ -101,8 +101,12 @@ namespace o2g.Internal
         public AccessMode AccessMode { get; private set; }
 
 
-        public ServiceFactory(string apiVersion)
+        // Objects injected in the services, specific to each application
+        internal DependancyResolver Resolver { get; }
+
+        public ServiceFactory(string apiVersion, DependancyResolver resolver)
         {
+            Resolver = resolver;
             ApiVersion = apiVersion;
         }
 
@@ -334,7 +338,7 @@ namespace o2g.Internal
                 if (service == null)
                 {
                     service = (IService)Activator.CreateInstance(typeof(T), servicesUri[serviceName]);
-                    services.Add(serviceName, DependancyResolver.Resolve(service));
+                    services.Add(serviceName, Resolver.Resolve(service));
                 }
 
                 return (T)service;

@@ -75,6 +75,12 @@ namespace o2g.Internal.Rest
         }
 
 
+        public event EventHandler<O2GEventArgs<OnAgentPOSRtiChangedEvent>> AgentPOSRtiChanged
+        {
+            add => _eventHandlers.AgentPOSRtiChanged += value;
+            remove => _eventHandlers.AgentPOSRtiChanged -= value;
+        }
+
         public CallCenterRealtimeRest(Uri uri) : base(uri)
         {
         }

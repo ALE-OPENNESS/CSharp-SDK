@@ -33,7 +33,7 @@ namespace o2g.Tests.Services
         private static readonly System.Uri EventSummaryUri = new("https://fake-o2g/api/eventsummary");
 
         private EventSummaryRest Service() =>
-            DependancyResolver.Resolve(new EventSummaryRest(EventSummaryUri));
+            Resolver.Resolve(new EventSummaryRest(EventSummaryUri));
 
         #region GetAsync
 

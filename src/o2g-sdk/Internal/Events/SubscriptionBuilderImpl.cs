@@ -84,6 +84,25 @@ namespace o2g.Internal.Events
             return this;
         }
 
+        public IBuilder AddUserEvents(string[] ids)
+        {
+            if (ids == null)
+            {
+                _filter.Add(EventPackage.User);
+            }
+            else
+            {
+                _filter.Add(ids, EventPackage.User);
+            }
+            return this;
+        }
+
+        public IBuilder AddUserManagementEvents(string[] ids)
+        {
+            _filter.Add(ids ?? new[] { "*" }, EventPackage.Users);
+            return this;
+        }
+
         public IBuilder AddCommunicationLogEvents(string[] ids)
         {
             if (ids == null)

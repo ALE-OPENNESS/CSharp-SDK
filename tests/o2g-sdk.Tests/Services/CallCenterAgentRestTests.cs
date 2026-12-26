@@ -35,7 +35,7 @@ namespace o2g.Tests.Services
         private static readonly System.Uri AgentUri = new("https://fake-o2g/api/cca");
 
         private CallCenterAgentRest Service() =>
-            DependancyResolver.Resolve(new CallCenterAgentRest(AgentUri));
+            Resolver.Resolve(new CallCenterAgentRest(AgentUri));
 
         #region GetStateAsync
 
@@ -457,6 +457,16 @@ namespace o2g.Tests.Services
             var result = await Service().LogonAsync("1000", null, false, null);
 
             result.Should().BeFalse();
+        }
+
+        [Fact]
+        public async Task ChangeIntrusionModeAsync_Stop()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().ChangeIntrusionModeAsync(IntrusionMode.Stop, null);
+
+            await AssertRequest().Method(HttpMethod.Put).Body("{\"mode\":\"STOP\"}");
         }
 
         #endregion

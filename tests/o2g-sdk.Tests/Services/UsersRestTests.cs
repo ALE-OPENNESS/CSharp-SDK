@@ -34,7 +34,7 @@ namespace o2g.Tests.Services
         private static readonly System.Uri UsersUri = new("https://fake-o2g/api/users");
 
         private UsersRest Service() =>
-            DependancyResolver.Resolve(new UsersRest(UsersUri));
+            Resolver.Resolve(new UsersRest(UsersUri));
 
         #region GetByLoginNameAsync
 
@@ -239,6 +239,16 @@ namespace o2g.Tests.Services
             languages.GuiLanguages.Should().HaveCount(3);
             AssertRequest().Method(HttpMethod.Get)
                 .Uri("/api/users/jdoe/preferences/supportedLanguages");
+        }
+
+        [Fact]
+        public async Task GetLoginsAsync_OnlyWithExtLogin()
+        {
+            SetupHttpClient("{}");
+
+            await Service().GetLoginsAsync(onlyWithExtLogin: true);
+
+            AssertRequest().Method(HttpMethod.Get).Uri("/api/logins?onlyWithExtLogin");
         }
 
         #endregion

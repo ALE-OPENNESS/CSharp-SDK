@@ -18,13 +18,13 @@ for a complete step-by-step walkthrough from installing the tools to your first 
 The o2g C# SDK is available on [NuGet](https://www.nuget.org/packages/o2g-sdk).
 
 ```bash
-dotnet add package o2g-sdk --version 2.0.0
+dotnet add package o2g-sdk --version 2.1.0
 ```
 
 Or add the following to your `.csproj` file:
 
 ```xml
-<PackageReference Include="o2g-sdk" Version="2.0.0" />
+<PackageReference Include="o2g-sdk" Version="2.1.0" />
 ```
 
 ## Quick Start
@@ -66,9 +66,14 @@ await app.TelephonyService.MakeCallAsync("1234", "5678");
 await app.ShutdownAsync();
 ```
 
-## What's New in 2.0.1
+## What's New in 2.1.0
 
-- Add new field `EmailAddress` in object `User`
+- O2G 2.8 features, such as putting a device in or out of service
+- Directory search, supervised sessions and user events
+- Call center real-time events and statistics files now work as documented
+
+This version contains breaking changes. Read the [changelog](CHANGELOG.md)
+before upgrading.
 
 ## Server Configuration
 
@@ -228,7 +233,7 @@ complete working example using `HttpListener`.
 | `TelephonyService` | Call control, transfer, conference, recording | `TELEPHONY_ADVANCED` |
 | `RoutingService` | Forward, overflow, Do Not Disturb | `TELEPHONY_ADVANCED` |
 | `CommunicationLogService` | Communication history records | `TELEPHONY_ADVANCED` |
-| `MessagingService` | Voicemail and mailbox management | `TELEPHONY_ADVANCED` |
+| `MessagingService` | Voicemail and mailbox management | `MESSAGING` |
 | `DirectoryService` | Enterprise directory search | `TELEPHONY_ADVANCED` |
 | `EventSummaryService` | Missed calls, voicemail counters | `TELEPHONY_ADVANCED` |
 | `UsersService` | User profile and preferences | — |
@@ -239,16 +244,67 @@ complete working example using `HttpListener`.
 | `CallCenterManagementService` | CCD pilot and calendar management | `CONTACTCENTER_SVCS` |
 | `MaintenanceService` | System status and PBX health | — |
 | `PbxManagementService` | PBX object model management | `MANAGEMENT` |
-| `PhoneSetProgrammingService` | Phone device keys and settings | — |
+| `PhoneSetProgrammingService` | Phone device keys and settings | `PHONESETPROG` |
 | `UserManagementService` | Administrator user management | — |
-| `AnalyticsService` | Charging and incident data | — |
+| `AnalyticsService` | Charging and incident data | `ANALYTICS` |
+
+In CAPEX mode, the license server displays these licenses with the `ROXE_API_`
+prefix, for example `ROXE_API_MESSAGING`. `TELEPHONY_ADVANCED` is displayed as
+`ROXE_API_TEL_ADVANCED`.
+
+## Error Handling
+
+### Failed requests
+
+Most service methods do not throw when the O2G server rejects a request. They
+return `false`, or `null` when they return an object. Read the `LastError`
+property of the service to get the reason:
+
+```csharp
+bool done = await app.TelephonyService.MakeCallAsync("1234", "5678");
+if (!done)
+{
+    RestErrorInfo error = app.TelephonyService.LastError;
+    Console.WriteLine($"Call failed: {error?.HttpStatus} {error?.HelpMessage}");
+}
+```
+
+`LastError` describes the last request sent by this service, so read it
+immediately after the call. It is `null` when the server gives no detail.
+`CallCenterStatisticsService` does not provide this property.
+
+### Exceptions
+
+| Situation | Behaviour |
+|---|---|
+| Login or password rejected | `LoginAsync` throws `O2GAuthenticationException` |
+| Server unreachable | `LoginAsync` retries every 5 seconds, without limit. It throws `O2GException` only if `OnConnectFailure` returns `Behavior.Abort()` |
+| Subscription refused | `SubscribeAsync` throws `O2GException` |
+| Service requiring another license or an administrator session | Reading the service property, for example `app.AnalyticsService`, throws `O2GException` |
+| Service used before `LoginAsync` has completed | `NullReferenceException` |
+| Network failure during a request | The service method throws, for example `HttpRequestException` |
+
+```csharp
+try
+{
+    await app.LoginAsync("loginName", "password");
+}
+catch (O2GAuthenticationException)
+{
+    Console.WriteLine("The login or the password is incorrect.");
+}
+catch (O2GException e)
+{
+    Console.WriteLine($"Unable to connect: {e.Message}");
+}
+```
 
 ## Examples
 
 ### Forward calls to voicemail when busy
 
 ```csharp
-using o2g.Types.Routing;
+using o2g.Types.RoutingNS;
 
 await app.RoutingService.ForwardOnVoiceMailAsync(Forward.ForwardCondition.Busy);
 ```
@@ -280,41 +336,50 @@ await app.CallCenterPilotService.MonitorStartAsync("60141");
 ### Search the directory
 
 ```csharp
-using o2g.Types.Directory;
+using o2g.Types.DirectoryNS;
 
 var criteria = Criteria.Create(AttributeFilter.LastName, OperationFilter.BeginsWith, "doe");
-await app.DirectoryService.SearchAsync(criteria);
 
-bool finished = false;
-while (!finished)
+// Return at most 50 contacts (the maximum is 100)
+bool searching = await app.DirectoryService.SearchAsync(criteria, 50);
+while (searching)
 {
     SearchResult result = await app.DirectoryService.GetResultsAsync();
-    if (result?.ResultCode == SearchResult.Code.Ok)
+    switch (result?.ResultCode)
     {
-        foreach (var item in result.ResultElements)
-            foreach (var contact in item.Contacts)
-                Console.WriteLine($"{contact.FirstName} {contact.LastName}");
+        case SearchResult.Code.Ok:
+            foreach (var item in result.ResultElements)
+                foreach (var contact in item.Contacts)
+                    Console.WriteLine($"{contact.FirstName} {contact.LastName}");
+            break;
+
+        case SearchResult.Code.Nok:
+            // No result available yet
+            await Task.Delay(500);
+            break;
+
+        default:
+            // Finish, Timeout, or null in case of error
+            searching = false;
+            break;
     }
-    else if (result?.ResultCode == SearchResult.Code.Finish)
-        finished = true;
-    else
-        await Task.Delay(500);
 }
 ```
 
 ### Query communication log records
 
 ```csharp
-using o2g.Types.CommunicationLog;
+using o2g.Types.CommunicationLogNS;
 
-var filter = QueryFilter.Builder
-    .SetAfterDate(new DateTime(2026, 1, 1))
-    .SetBeforeDate(new DateTime(2026, 1, 31))
-    .SetOptions([Option.Unanswered])
-    .Build();
+QueryFilter filter = new()
+{
+    After = new DateTime(2026, 1, 1),
+    Before = new DateTime(2026, 1, 31),
+    Options = Option.Unanswered
+};
 
-var result = await app.CommunicationLogService.GetComRecordsAsync(filter);
-Console.WriteLine($"Total records: {result?.TotalCount}");
+QueryResult result = await app.CommunicationLogService.GetComRecordsAsync(filter);
+Console.WriteLine($"Total records: {result?.Count}");
 ```
 
 ### Manage a CCD agent
@@ -372,10 +437,10 @@ Add an `NLog.config` file to your project to control verbosity:
 This SDK follows the O2G API version it targets:
 
 - **Major**: O2G API major version (currently 2)
-- **Minor**: O2G API patch version (currently 7.5 → 0)
+- **Minor**: incremented when the SDK targets a new O2G API version (0 for O2G 2.7.5, 1 for O2G 2.8)
 - **Patch**: SDK release number 
 
-For example, `2.0.x` targets O2G API version 2.7.5.
+For example, `2.1.x` targets O2G API version 2.8.
 
 ## License
 

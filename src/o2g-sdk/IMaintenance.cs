@@ -74,6 +74,9 @@ namespace o2g
         /// <summary>
         /// Occurs when the O2G server has started (all OmniPCX Enterprise nodes are connected and loaded).
         /// </summary>
+        /// <remarks>
+        /// This event is received only if the subscription uses a webhook. See <see cref="Subscription.IBuilder.SetWebHook(IWebHook)"/>.
+        /// </remarks>
         public event EventHandler<O2GEventArgs<OnServerStartEvent>> ServerStart;
 
         /// <summary>

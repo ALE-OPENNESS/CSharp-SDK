@@ -53,7 +53,7 @@ namespace o2g
     /// change. Each event contains only the attributes that have changed since the previous notification.
     /// </para>
     /// <para>
-    /// Access to this service requires a valid license: <c>CONTACTCENTER_SERVICE</c> in CAPEX mode,
+    /// Access to this service requires a valid license: <c>CONTACTCENTER_SVCS</c> in CAPEX mode,
     /// or 40 api-tel-f subscriptions in OPEX mode (Purple On Demand).
     /// </para>
     /// </remarks>
@@ -83,6 +83,14 @@ namespace o2g
         /// Occurs when the real-time information of a CCD other processing group has changed.
         /// </summary>
         public event System.EventHandler<O2GEventArgs<OnPGOtherRtiChangedEvent>> PGOtherRtiChanged;
+
+        /// <summary>
+        /// Occurs at the end of each statistics observation period, with the time spent by a CCD agent in each phone state.
+        /// </summary>
+        /// <remarks>
+        /// This event requires O2G 2.8 or later.
+        /// </remarks>
+        public event System.EventHandler<O2GEventArgs<OnAgentPOSRtiChangedEvent>> AgentPOSRtiChanged;
 
 
         /// <summary>

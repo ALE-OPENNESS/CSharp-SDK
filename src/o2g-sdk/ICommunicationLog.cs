@@ -101,28 +101,33 @@ namespace o2g
         /// <code>
         ///     ICommunicationLog comLog = myApp.CommunicationLogService;
         ///
-        ///     Page page = new()
-        ///     {
-        ///         Offset = 0,
-        ///         Limit = 10
-        ///     }
+        ///     Page page = new(0, 10);     // offset, limit
         ///
         ///     for (;;)
         ///     {
         ///         QueryResult result = await comLog.GetComRecordsAsync(null, page);
         ///
-        ///         // Display page of result
-        ///         if (result.Count > (page.Offset + page.Limit))
+        ///         if (result == null)
         ///         {
-        ///             // Load next page
-        ///             page.Next();
+        ///             // Error: see comLog.LastError
+        ///             break;
+        ///         }
         ///
-        ///             // Wait for a user action (e.g., button click) and load the next page.
-        ///         }
-        ///         else
+        ///         // Display the page
+        ///         foreach (ComRecord record in result.Records)
         ///         {
-        ///             // End of pages — stop.
+        ///             Console.WriteLine(record.CallRef);
         ///         }
+        ///
+        ///         // Count is the total number of matching records
+        ///         if (result.Count &lt;= (page.Offset + page.Limit))
+        ///         {
+        ///             // This was the last page
+        ///             break;
+        ///         }
+        ///
+        ///         // Load the next page
+        ///         page.Next();
         ///     }
         /// </code>
         /// </example>

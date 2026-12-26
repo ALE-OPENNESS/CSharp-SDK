@@ -53,6 +53,13 @@ namespace o2g.Types.CallCenterAgentNS
         /// <summary>
         /// Unknown intrusion mode
         /// </summary>
-        Unknown
+        Unknown,
+
+        /// <summary>
+        /// Stops the intrusion. This value is only used to change the mode of an intrusion in progress.
+        /// </summary>
+        /// <seealso cref="ICallCenterAgent.ChangeIntrusionModeAsync(IntrusionMode, string)"/>
+        [EnumMember(Value = "STOP")]
+        Stop
     }
 }

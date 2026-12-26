@@ -37,7 +37,7 @@ namespace o2g.Tests.Services
     public class TelephonyRestTests : ServiceTestBase
     {
         private TelephonyRest Service() =>
-            DependancyResolver.Resolve(new TelephonyRest(BaseUri));
+            Resolver.Resolve(new TelephonyRest(BaseUri));
 
         #region Basic calls
 
@@ -1137,6 +1137,59 @@ namespace o2g.Tests.Services
             var states = await Service().GetDevicesStateAsync(null);
 
             states.Should().BeNull();
+        }
+
+        [Theory]
+        [InlineData(true, "/api/devices/1000/putInService")]
+        [InlineData(false, "/api/devices/1000/putOutOfService")]
+        public async Task PutDeviceInOrOutOfServiceAsync_SendsCorrectRequest(bool inService, string uri)
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            var result = inService ? await Service().PutDeviceInServiceAsync("1000") : await Service().PutDeviceOutOfServiceAsync("1000");
+
+            result.Should().BeTrue();
+            await AssertCalledWith(HttpMethod.Post, uri);
+        }
+
+        [Theory]
+        [InlineData(PilotTransferMode.NotForced, "{}")]
+        [InlineData(PilotTransferMode.ForceSupervised, "{\"supervisedTransfer\":true}")]
+        [InlineData(PilotTransferMode.ForceNotSupervised, "{\"supervisedTransfer\":false}")]
+        public async Task MakePilotOrRSIConsultationCallAsync_SendsTheTransferMode(PilotTransferMode mode, string acdCall)
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().MakePilotOrRSIConsultationCallAsync("1000", "3000", mode, loginName: "jdoe");
+
+            await AssertCalledWith(HttpMethod.Post, "/api/calls?loginName=jdoe",
+                "{\"deviceId\":\"1000\",\"callee\":\"3000\",\"autoAnswer\":false,\"inhibitProgressTone\":false,\"acdCall\":" + acdCall + "}");
+        }
+
+        [Fact]
+        public async Task MakeCallAsync_SecretIdentity_IsOnlySentWhenRequested()
+        {
+            const string body = "{\"deviceId\":\"1000\",\"callee\":\"00123\",\"autoAnswer\":true,\"inhibitProgressTone\":false,\"callingNumber\":\"5000\"";
+
+            SetupHttpClient("", HttpStatusCode.NoContent);
+            await Service().MakeCallAsync("1000", "00123", true, false, null, "5000", true, "jdoe");
+            await AssertCalledWith(HttpMethod.Post, "/api/calls?loginName=jdoe", body + ",\"secretIdentity\":true}");
+
+            SetupHttpClient("", HttpStatusCode.NoContent);
+            await Service().MakeCallAsync("1000", "00123", true, false, null, "5000", "jdoe");
+            await AssertCalledWith(HttpMethod.Post, "/api/calls?loginName=jdoe", body + "}");
+        }
+
+        [Fact]
+        public async Task AttachDataAsync_CallProfile_CorrelatorDataAreOptional()
+        {
+            SetupHttpClient("", HttpStatusCode.NoContent);
+
+            await Service().AttachDataAsync("c1", "1000", null, new CallProfile(new CallProfile.Skill(101, 2, true)));
+
+            await AssertCalledWith(HttpMethod.Post, "/api/calls/c1/attachdata",
+                "{\"deviceId\":\"1000\",\"skills\":{\"skills\":[{\"skillNumber\":101,\"expertEvalLevel\":2,\"acrStatus\":true}]}}");
+            await Service().Awaiting(s => s.AttachDataAsync("c1", "1000", null, null)).Should().ThrowAsync<ArgumentException>();
         }
 
         #endregion

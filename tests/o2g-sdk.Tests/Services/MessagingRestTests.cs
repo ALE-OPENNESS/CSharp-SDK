@@ -32,7 +32,7 @@ namespace o2g.Tests.Services
         private static readonly Uri MessagingUri = new("https://fake-o2g/api/messaging");
 
         private MessagingRest Service() =>
-            DependancyResolver.Resolve(new MessagingRest(MessagingUri));
+            Resolver.Resolve(new MessagingRest(MessagingUri));
 
         #region AcknowledgeVoiceMessageAsync
 

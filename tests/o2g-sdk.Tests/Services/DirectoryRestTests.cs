@@ -34,7 +34,7 @@ namespace o2g.Tests.Services
         private static readonly System.Uri DirectoryUri = new("https://fake-o2g/api/directory");
 
         private DirectoryRest Service() =>
-            DependancyResolver.Resolve(new DirectoryRest(DirectoryUri));
+            Resolver.Resolve(new DirectoryRest(DirectoryUri));
 
         #region SearchAsync
 

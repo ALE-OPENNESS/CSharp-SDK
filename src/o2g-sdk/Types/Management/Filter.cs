@@ -73,7 +73,7 @@ namespace o2g.Types.ManagementNS
     ///                                 Filter.Create("Station_Type", AttributeFilter.Equals, "ANALOG"),
     ///                                 Filter.Create("Station_Type", AttributeFilter.Equals, "ALE-300")
     ///                             ),
-    ///                             Filter.Create("Directory_Name", OperationFilter.StartsWith, "f")
+    ///                             Filter.Create("Directory_Name", AttributeFilter.StartsWith, "f")
     ///                        );
     /// 
     /// </code>

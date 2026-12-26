@@ -33,7 +33,7 @@ namespace o2g.Tests.Services
         private static readonly Uri UserManagementUri = new("https://fake-o2g/api/usermanagement");
 
         private UserManagementRest Service() =>
-            DependancyResolver.Resolve(new UserManagementRest(UserManagementUri));
+            Resolver.Resolve(new UserManagementRest(UserManagementUri));
 
         private const string SingleUserJson = """
             {

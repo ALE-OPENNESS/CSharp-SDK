@@ -165,7 +165,7 @@ namespace o2g.Types.ManagementNS
         ///             {
         ///                 PbxAttribute.Create("Elem1", true),
         ///                 PbxAttribute.Create("Elem2", 23)
-        ///             }); 
+        ///             })); 
         /// </code>
         /// </example>
         public static PbxAttribute Create(string attrName, PbxAttributeMap sequence)
@@ -183,7 +183,7 @@ namespace o2g.Types.ManagementNS
         /// <param name="attrName">The attribute name.</param>
         /// <param name="sequences">The list of sequences</param>
         /// <returns>The created <see cref="PbxAttribute"/> object.</returns>
-        /// <exemple>
+        /// <example>
         /// <code>
         ///     PbxAttribute skillSet = PbxAttribute.Create("skillSet", new List&lt;PbxAttributeMap&gt;() 
         ///     {
@@ -192,15 +192,16 @@ namespace o2g.Types.ManagementNS
         ///             PbxAttribute.Create("Skill_nb", 21),
         ///             PbxAttribute.Create("Skill_Level", 2),
         ///             PbxAttribute.Create("Skill_Activate", true)
-        ///         },
+        ///         }),
         ///         PbxAttributeMap.Create(new List&lt;PbxAttribute&gt;()
+        ///         {
         ///             PbxAttribute.Create("Skill_nb", 22),
         ///             PbxAttribute.Create("Skill_Level", 1),
         ///             PbxAttribute.Create("Skill_Activate", true)
-        ///         }
+        ///         })
         ///     });
         /// </code>
-        /// </exemple>
+        /// </example>
         public static PbxAttribute Create(string attrName, List<PbxAttributeMap> sequences)
         {
             return new()
@@ -243,8 +244,8 @@ namespace o2g.Types.ManagementNS
         /// <remarks>
         /// This method is used when the attribute is a set of sequences. 
         /// </remarks>
-        /// <exemple>
-        /// for exemple the SkillSet attribute in object ACD2_Operator_data:
+        /// <example>
+        /// For example, the SkillSet attribute in object ACD2_Operator_data:
         /// <pre>
         ///   SkillSet := Set
         ///     [
@@ -257,10 +258,10 @@ namespace o2g.Types.ManagementNS
         ///     ]
         /// </pre>
         /// <code>
-        ///     PbxAttribute attr = pbxObject.Attribute["SkillSet"];
+        ///     PbxAttribute attr = pbxObject.Attributes["SkillSet"];
         ///     int skillLevel = attr[0]["Skill_Level"].AsInt();
         /// </code>
-        /// </exemple>
+        /// </example>
         ///         
         public PbxAttributeMap this[int index]
         {

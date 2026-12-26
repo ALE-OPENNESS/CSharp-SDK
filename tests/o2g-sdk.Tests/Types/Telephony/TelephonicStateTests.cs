@@ -155,5 +155,27 @@ namespace o2g.Tests.Services
 
             state.DeviceStates[0].State.Should().Be(OperationalState.Unknown);
         }
+
+        [Theory]
+        [InlineData("\"NETWORK_NOT_OBTAINABLE\"", o2g.Types.TelephonyNS.CallNS.Cause.NetworkNotObtainable)]
+        [InlineData("\"NOT_ANSWERED\"", o2g.Types.TelephonyNS.CallNS.Cause.NotAnswered)]
+        [InlineData("\"OTHER\"", o2g.Types.TelephonyNS.CallNS.Cause.Unknown)]
+        public void Deserialize_Cause(string json, o2g.Types.TelephonyNS.CallNS.Cause expected)
+            => Deserialize<o2g.Types.TelephonyNS.CallNS.Cause>(json).Should().Be(expected);
+
+        [Fact]
+        public void Deserialize_O2G28Fields()
+        {
+            Deserialize<o2g.Types.TelephonyNS.CallCapabilities>("{\"redirectToDVA\":true}").RedirectToDVA.Should().BeTrue();
+
+            var status = Deserialize<o2g.Types.MaintenanceNS.PbxStatus>("{\"ctiSecuredLink\":true,\"afeConnectionStatus\":true,\"afeRTIStatus\":true}");
+            (status.CtiSecuredLink && status.AfeConnectionStatus && status.AfeRtiStatus).Should().BeTrue();
+
+            static o2g.Types.CommonNS.PartyInfo.ParticipantType.TypeOfNumber? Type(string json)
+                => Deserialize<o2g.Types.CommonNS.PartyInfo.ParticipantType>(json).TypeOfExternalNumber;
+            Type("{\"main\":\"EXTERNAL\",\"typeOfExternalNumber\":\"INTERNATIONAL\"}").Should().Be(o2g.Types.CommonNS.PartyInfo.ParticipantType.TypeOfNumber.International);
+            Type("{\"typeOfExternalNumber\":\"NEW\"}").Should().Be(o2g.Types.CommonNS.PartyInfo.ParticipantType.TypeOfNumber.Unknown);
+            Type("{\"main\":\"USER\"}").Should().BeNull();
+        }
     }
 }

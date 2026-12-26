@@ -34,7 +34,7 @@ namespace o2g.Tests.Services
         private static readonly System.Uri RoutingUri = new("https://fake-o2g/api/routing");
 
         private RoutingRest Service() =>
-            DependancyResolver.Resolve(new RoutingRest(RoutingUri));
+            Resolver.Resolve(new RoutingRest(RoutingUri));
 
         #region GetCapabilitiesAsync
 

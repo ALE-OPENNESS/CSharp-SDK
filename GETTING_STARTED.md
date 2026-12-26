@@ -73,7 +73,7 @@ and a `MyO2GApp.csproj` file in the folder.
 Still in the `MyO2GApp` folder, run:
 
 ```bash
-dotnet add package o2g-sdk --version 2.0.0
+dotnet add package o2g-sdk --version 2.1.0
 ```
 
 This downloads the SDK and adds it as a dependency to your project.
@@ -86,7 +86,7 @@ You can verify it was added by opening `MyO2GApp.csproj`:
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="o2g-sdk" Version="2.0.0" />
+    <PackageReference Include="o2g-sdk" Version="2.1.0" />
   </ItemGroup>
 </Project>
 ```
@@ -124,9 +124,13 @@ try
     Console.WriteLine("Press any key to exit.");
     Console.ReadKey(intercept: true);
 }
+catch (O2GAuthenticationException)
+{
+    Console.WriteLine("Login failed: the login or the password is incorrect.");
+}
 catch (O2GException ex)
 {
-    Console.WriteLine($"Login failed: {ex.Message}");
+    Console.WriteLine($"Error: {ex.Message}");
 }
 finally
 {
@@ -206,14 +210,16 @@ await app.LoginAsync("YOUR_LOGIN", "YOUR_PASSWORD");
 ## Troubleshooting
 
 **`Login failed`**
-- Double-check the server address, login name and password
-- Make sure the O2G server is reachable from your computer
-- If the server uses a self-signed SSL certificate, add the following line
-  **before** `LoginAsync` for testing:
-  ```csharp
-  HttpClientBuilder.DisableSSValidation = true;
-  ```
-  Remove this in production.
+- Double-check the login name and the password
+
+**A service method returns `false` or `null`**
+- The O2G server has rejected the request. Read the `LastError` property of the
+  service immediately after the call to get the reason. See
+  [Error Handling](README.md#error-handling) in the README.
+
+**`Service: ... is not available in this context`**
+- The service requires another license, or a login with administrator rights.
+  See [Services](README.md#services) in the README.
 
 **`Could not resolve package`**
 - Make sure you have an internet connection
@@ -222,8 +228,15 @@ await app.LoginAsync("YOUR_LOGIN", "YOUR_PASSWORD");
 
 **Program keeps retrying and never connects**
 - The SDK retries automatically when the server is unreachable — this is
-  normal behaviour. Check that the server address is correct and the server
-  is running.
+  normal behaviour. Check that the server address is correct, that the server
+  is running and that it is reachable from your computer.
+- If the server uses a self-signed SSL certificate, add the following line
+  **before creating the `O2G.Application` object** for testing. It has no effect
+  if it is set later:
+  ```csharp
+  HttpClientBuilder.DisableSSValidation = true;
+  ```
+  Remove this in production.
 - To abort immediately instead of retrying, override `OnConnectFailure` in
   your monitoring policy and return `Behavior.Abort()`.
 

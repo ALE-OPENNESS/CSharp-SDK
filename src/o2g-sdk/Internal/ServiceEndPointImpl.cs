@@ -38,7 +38,7 @@ namespace o2g.Internal
             ServerInfo = serverInfo;
         }
 
-        async Task<Session> ServiceEndPoint.OpenSession(Credential credential, string applicationName, SessionMonitoringPolicy policy)
+        async Task<Session> ServiceEndPoint.OpenSession(Credential credential, string applicationName, SessionMonitoringPolicy policy, SupervisedAccount supervisedAccount)
         {
             AssertUtil.NotNullOrEmpty(credential.Login, "Login");
             AssertUtil.NotNullOrEmpty(credential.Password, "Password");
@@ -57,7 +57,7 @@ namespace o2g.Internal
             logger.Trace("OpenSession -> OpenSession {application}", applicationName);
 
             ISessions sessionsService = serviceFactory.GetSessionsService();
-            SessionInfo sessionInfo = await sessionsService.Open(applicationName);
+            SessionInfo sessionInfo = await sessionsService.Open(applicationName, supervisedAccount);
             serviceFactory.SetServices(sessionInfo);
             logger.Debug("Session opened: TimeToLive = {timeToLive}", sessionInfo.TimeToLive);
 

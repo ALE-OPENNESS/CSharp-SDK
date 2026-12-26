@@ -31,7 +31,7 @@ namespace o2g.Tests.Services
         private static readonly Uri AnalyticsUri = new("https://fake-o2g/api/analytics");
 
         private AnalyticsRest Service() =>
-            DependancyResolver.Resolve(new AnalyticsRest(AnalyticsUri));
+            Resolver.Resolve(new AnalyticsRest(AnalyticsUri));
 
         #region GetChargingFilesAsync
 

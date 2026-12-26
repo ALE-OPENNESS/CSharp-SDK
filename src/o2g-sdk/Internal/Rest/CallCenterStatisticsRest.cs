@@ -697,6 +697,26 @@ namespace o2g.Internal.Rest
             return ToStatsContext(json);
         }
 
+        public async Task<bool> UpdateContextAsync(StatsContext context)
+        {
+            Uri uriPut = uri.Append(
+                "scope",
+                AssertUtil.NotNull(context, "context").RequesterId,
+                "ctx",
+                context.Id);
+
+            var req = new CreateContextRequestJson
+            {
+                SupervisorId = context.RequesterId,
+                Label = context.Label,
+                Description = context.Description,
+                Filter = BuildFilterJson(AssertUtil.NotNull(context.Filter, "context.Filter"))
+            };
+
+            HttpResponseMessage response = await httpClient.PutAsync(uriPut, Serialize(req));
+            return await IsSucceeded(response);
+        }
+
         public async Task<bool> DeleteContextAsync(StatsContext context)
         {
             Uri uriDelete = uri.Append(

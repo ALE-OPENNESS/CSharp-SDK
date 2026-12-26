@@ -33,7 +33,7 @@ namespace o2g
     /// </para>
     /// <para>
     /// Set an instance on the application before calling
-    /// <see cref="O2G.Application.LoginAsync"/> via
+    /// <see cref="O2G.Application.LoginAsync(string, string)"/> via
     /// <see cref="O2G.Application.SetSessionMonitoringPolicy"/>.
     /// If no policy is set, the built-in default policy is used.
     /// </para>

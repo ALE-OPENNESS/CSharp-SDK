@@ -110,10 +110,10 @@ namespace o2g.Tests.Services
         public async Task Authenticate_CredentialIsOnlyOnItsOwnRequest()
         {
             var handler = SetupHttpClient(("{}", HttpStatusCode.OK), ("{}", HttpStatusCode.OK));
-            IAuthentication service = DependancyResolver.Resolve(new AuthenticationRest(BaseUri));
+            IAuthentication service = Resolver.Resolve(new AuthenticationRest(BaseUri));
 
             await service.Authenticate(new Credential { Login = "u", Password = "p" });
-            await DependancyResolver.Resolve(new UsersRest(BaseUri)).GetByLoginNameAsync("jdoe");
+            await Resolver.Resolve(new UsersRest(BaseUri)).GetByLoginNameAsync("jdoe");
 
             handler.Requests[0].Headers.Authorization!.Scheme.Should().Be("Basic");
             handler.Requests[1].Headers.Authorization.Should().BeNull();
@@ -126,7 +126,7 @@ namespace o2g.Tests.Services
         public async Task Authenticate_OnError_TellsIfCredentialsAreRejected(HttpStatusCode status, bool rejected)
         {
             SetupHttpClient("", status);
-            IAuthentication service = DependancyResolver.Resolve(new AuthenticationRest(BaseUri));
+            IAuthentication service = Resolver.Resolve(new AuthenticationRest(BaseUri));
 
             var e = await service.Invoking(s => s.Authenticate(new Credential { Login = "u", Password = "p" }))
                 .Should().ThrowAsync<O2GAuthenticationException>();
@@ -137,7 +137,7 @@ namespace o2g.Tests.Services
         public async Task OpenSession_ApplicationNameIsEscaped()
         {
             SetupHttpClient("{}");
-            ISessions service = DependancyResolver.Resolve(new SessionsRest(BaseUri));
+            ISessions service = Resolver.Resolve(new SessionsRest(BaseUri));
 
             await service.Open("my \"app\"");
 
@@ -150,7 +150,7 @@ namespace o2g.Tests.Services
         public async Task ChangePassword_IsNotifiedOnlyOnSuccess(HttpStatusCode status, int expected)
         {
             SetupHttpClient("", status);
-            var service = DependancyResolver.Resolve(new UsersRest(BaseUri));
+            var service = Resolver.Resolve(new UsersRest(BaseUri));
             var calls = new List<string>();
             service.PasswordChanged = (login, password) => calls.Add(login + ":" + password);
 
@@ -269,12 +269,12 @@ namespace o2g.Tests.Services
         public async Task StatisticsReport_OnlyFromTheServer(string url, string entryName, int requests, bool saved)
         {
             SetupHttpClient("{}");
-            DependancyResolver.Reset();
-            DependancyResolver.RegisterService(EventHandlers);
+            Resolver = new();
+            Resolver.RegisterService(EventHandlers);
             var handler = new ContentHandler { Reply = r => new(HttpStatusCode.OK)
                 { Content = r.RequestUri!.AbsolutePath == "/report" ? new ByteArrayContent(Zip(entryName)) : new StringContent("{}") } };
-            DependancyResolver.RegisterService(new HttpClient(handler));
-            var service = DependancyResolver.Resolve(new CallCenterStatisticsRest(new Uri("https://fake-o2g/api/acdstatistics")));
+            Resolver.RegisterService(new HttpClient(handler));
+            var service = Resolver.Resolve(new CallCenterStatisticsRest(new Uri("https://fake-o2g/api/acdstatistics")));
             service.TrustedHosts = new HashSet<string> { "public-o2g" };
             string directory = NewDirectory();
 

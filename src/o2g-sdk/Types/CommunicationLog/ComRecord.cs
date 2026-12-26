@@ -81,5 +81,43 @@ namespace o2g.Types.CommunicationLogNS
         /// </value>
         [JsonPropertyName("endDate")]
         public DateTime End { get; init; }
+
+        /// <summary>
+        /// Return the date the call has been answered.
+        /// </summary>
+        /// <value>
+        /// A <see cref="DateTime"/> value, or <see langword="null"/> if the call has not been answered.
+        /// </value>
+        [JsonPropertyName("convDate")]
+        public DateTime? ConversationDate { get; init; }
+
+        /// <summary>
+        /// Return the total duration the call has been on hold.
+        /// </summary>
+        /// <value>
+        /// A <see langword="long"/> value that is the hold duration, as given by the O2G server.
+        /// </value>
+        public long HoldDuration { get; init; }
+
+        /// <summary>
+        /// Return who has transferred the call.
+        /// </summary>
+        /// <value>
+        /// A <see langword="string"/> value, or <see langword="null"/> if the call has not been transferred.
+        /// </value>
+        public string TransferredBy { get; init; }
+
+        /// <summary>
+        /// Return the correlator data associated to this call.
+        /// </summary>
+        /// <value>
+        /// A <see cref="TelephonyNS.CorrelatorData"/> object, or <see langword="null"/> if there is no correlator data.
+        /// </value>
+        [JsonIgnore]
+        public CorrelatorData CorrelatorData
+            => string.IsNullOrEmpty(AssociatedData) || AssociatedData.Contains('\0') ? null : new CorrelatorData(AssociatedData);
+
+        [JsonInclude, JsonPropertyName("associatedData")]
+        internal string AssociatedData { get; init; }
     }
 }

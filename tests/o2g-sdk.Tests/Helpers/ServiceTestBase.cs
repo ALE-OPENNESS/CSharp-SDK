@@ -27,33 +27,35 @@ using System.Threading.Tasks;
 
 namespace o2g.Tests.Helpers
 {
-    public abstract class ServiceTestBase : IDisposable
+    public abstract class ServiceTestBase
     {
         protected static readonly Uri BaseUri = new("https://fake-o2g/api/");
 
         private FakeHttpMessageHandler? _handler;
+
+        private protected DependancyResolver Resolver { get; set; } = new();
 
         internal EventHandlers EventHandlers { get; private set; }
 
         protected FakeHttpMessageHandler SetupHttpClient(string jsonResponse,
             HttpStatusCode status = HttpStatusCode.OK)
         {
-            DependancyResolver.Reset();
+            Resolver = new();
             _handler = new FakeHttpMessageHandler(jsonResponse, status);
-            DependancyResolver.RegisterService(new HttpClient(_handler));
+            Resolver.RegisterService(new HttpClient(_handler));
             EventHandlers = new EventHandlers();
-            DependancyResolver.RegisterService(EventHandlers);
+            Resolver.RegisterService(EventHandlers);
             return _handler;
         }
 
         protected FakeHttpMessageHandler SetupHttpClient(
             params (string jsonBody, HttpStatusCode statusCode)[] responses)
         {
-            DependancyResolver.Reset();
+            Resolver = new();
             _handler = new FakeHttpMessageHandler(responses);
-            DependancyResolver.RegisterService(new HttpClient(_handler));
+            Resolver.RegisterService(new HttpClient(_handler));
             EventHandlers = new EventHandlers();
-            DependancyResolver.RegisterService(EventHandlers);
+            Resolver.RegisterService(EventHandlers);
             return _handler;
         }
 
@@ -90,11 +92,6 @@ namespace o2g.Tests.Helpers
                 await req.Body(expectedBody);
             else
                 req.NoBody();
-        }
-
-        public void Dispose()
-        {
-            DependancyResolver.Reset();
         }
     }
 }

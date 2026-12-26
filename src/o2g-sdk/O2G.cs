@@ -54,7 +54,7 @@ namespace o2g
         static O2G()
         {
             ApiVersion = "1.0";
-            SdkVersion = "2.7.4";
+            SdkVersion = "2.1.0";
         }
 
         /// <summary>
@@ -86,10 +86,21 @@ namespace o2g
         /// Then, if required, the application subscribes a set of events.
         /// </para>
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The services are available only after <see cref="LoginAsync(string, string)"/> has completed.
+        /// Reading a service property that requires another license or an administrator session throws an <see cref="O2GException"/>.
+        /// </para>
+        /// <para>
+        /// Most service methods return <see langword="false"/> or <see langword="null"/> when the O2G server rejects the request.
+        /// The reason is given by the <see cref="o2g.Internal.Services.IService.LastError"/> property of the service, to be read immediately after the call.
+        /// </para>
+        /// </remarks>
         /// <example>
         /// <code>
         ///     
         ///     O2G.Application myApplication = new("ApplicationName");
+        ///     myApplication.SetHost(new() { PrivateAddress = "o2g.example.com" });
         ///     
         ///     try
         ///     {
@@ -103,7 +114,7 @@ namespace o2g
         ///                                         .Build();                   // Build the subscription
         ///         
         ///         // Add an event handler on the ChannelInformation event.
-        ///         myApplication.ChannelInformation += (source, ev) =>
+        ///         myApplication.ChannelInformation += async (source, ev) =>
         ///         {
         ///             // Called when the event channel is established
         ///             Console.WriteLine("Eventing channel is established.");
@@ -120,7 +131,7 @@ namespace o2g
         ///         
         ///         ...
         ///     }
-        ///     catch (O2GAuthenticateException e)
+        ///     catch (O2GAuthenticationException)
         ///     {
         ///         Console.WriteLine("Unable to authenticate the user.");
         ///     }
@@ -152,10 +163,12 @@ namespace o2g
 
             private SessionImpl _session = null;
             private readonly EventHandlers _eventHandlers = new();
+            private readonly DependancyResolver _resolver = new();
 
             private SessionMonitoringPolicy _monitoringPolicy = new DefaultSessionMonitoringPolicy();
             private string _loginName;
             private string _password;
+            private SupervisedAccount _supervisedAccount;
             private Subscription _subscription;
             private Host _activeHost;
             private readonly CancellationTokenSource _shutdownCts = new();
@@ -178,14 +191,22 @@ namespace o2g
             public IAccount Account => _session.Account;
 
             /// <summary>
+            /// Return whether the session has been opened by an administrator.
+            /// </summary>
+            /// <value>
+            /// <see langword="true"/> if the session is an administrator session; <see langword="false"/> otherwise.
+            /// </value>
+            public bool IsAdmin => _session.Admin;
+
+            /// <summary>
             /// Create a new O2G application with the specified name.
             /// </summary>
             /// <param name="applicationName">The applicationName is an identifier for logging and statistic purpose</param>
             public Application(string applicationName)
             {
                 ApplicationName = applicationName;
-                DependancyResolver.RegisterService(HttpClientBuilder.Build());
-                DependancyResolver.RegisterService(_eventHandlers);
+                _resolver.RegisterService(HttpClientBuilder.Build());
+                _resolver.RegisterService(_eventHandlers);
             }
 
             /// <summary>
@@ -203,7 +224,7 @@ namespace o2g
             /// </summary>
             /// <param name="policy">The policy to use. Must not be <see langword="null"/>.</param>
             /// <remarks>
-            /// Call this before <see cref="LoginAsync"/> so the policy is active for the initial
+            /// Call this before <see cref="LoginAsync(string, string)"/> so the policy is active for the initial
             /// connection attempt and all subsequent recovery attempts.
             /// If not called, the built-in default policy is used.
             /// </remarks>
@@ -215,8 +236,31 @@ namespace o2g
             /// </summary>
             /// <param name="loginName">The user login name</param>
             /// <param name="password">The user password</param>
-            public async Task LoginAsync(string loginName, string password)
+            /// <remarks>
+            /// <para>
+            /// <see cref="SetHost(Host, Host)"/> must be called before this method.
+            /// </para>
+            /// <para>
+            /// When the O2G server is unreachable, <see cref="SessionMonitoringPolicy.OnConnectFailure(Exception)"/> is called. The default policy
+            /// tries again every 5 seconds without limit, so this method does not return until the server is reachable. To stop, set a policy that returns
+            /// <c>Behavior.Abort()</c> with <see cref="SetSessionMonitoringPolicy(SessionMonitoringPolicy)"/>.
+            /// </para>
+            /// </remarks>
+            /// <exception cref="O2GAuthenticationException">The authentication has been rejected, for example because the login or the password is incorrect.</exception>
+            /// <exception cref="O2GException">The connection has been aborted by the session monitoring policy.</exception>
+            public Task LoginAsync(string loginName, string password) => LoginAsync(loginName, password, null);
+
+            /// <summary>
+            /// Connect the application to the O2G service endpoint on behalf of another user, using the login and the password of an administrator.
+            /// </summary>
+            /// <param name="loginName">The administrator login name</param>
+            /// <param name="password">The administrator password</param>
+            /// <param name="supervisedAccount">
+            /// The user on behalf of whom the session is opened; <see langword="null"/> to open a session for <paramref name="loginName"/>.
+            /// </param>
+            public async Task LoginAsync(string loginName, string password, SupervisedAccount supervisedAccount)
             {
+                _supervisedAccount = supervisedAccount;
                 _loginName = loginName;
                 _password = password;
                 _activeHost = null;
@@ -231,6 +275,7 @@ namespace o2g
             /// Subscribe to events from the O2G server. The requested events are specified using a <see cref="Subscription"/> object.
             /// </summary>
             /// <param name="subscription">The <see cref="Subscription"/> describing the events to receive.</param>
+            /// <exception cref="O2GException">The subscription has been refused by the O2G server.</exception>
             public async Task SubscribeAsync(Subscription subscription)
             {
                 _subscription = subscription;
@@ -339,13 +384,14 @@ namespace o2g
             private async Task<SessionImpl> OpenSession(ServiceEndPoint serviceEndPoint)
             {
                 SessionImpl session = (SessionImpl)await serviceEndPoint.OpenSession(
-                    new() { Login = _loginName, Password = _password }, ApplicationName, _monitoringPolicy);
+                    new() { Login = _loginName, Password = _password }, ApplicationName, _monitoringPolicy, _supervisedAccount);
 
                 // Keep the password up to date, it is used to recover the session
                 session.PasswordChanged = (loginName, newPassword) =>
                 {
+                    // In a supervised session, the login of the session may be the one of the supervised user
                     if (string.Equals(loginName, _loginName, StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(loginName, session.LoginName, StringComparison.OrdinalIgnoreCase))
+                        (_supervisedAccount == null && string.Equals(loginName, session.LoginName, StringComparison.OrdinalIgnoreCase)))
                     {
                         _password = newPassword;
                     }
@@ -379,7 +425,7 @@ namespace o2g
 
                     try
                     {
-                        ServiceFactory serviceFactory = new(ApiVersion);
+                        ServiceFactory serviceFactory = new(ApiVersion, _resolver);
                         ServerInfo serverInfo = await serviceFactory.Bootstrap(hostToTry);
                         _activeHost = hostToTry;
                         return new ServiceEndPointImpl(serviceFactory, serverInfo);
@@ -395,7 +441,7 @@ namespace o2g
                     {
                         try
                         {
-                            ServiceFactory serviceFactory = new(ApiVersion);
+                            ServiceFactory serviceFactory = new(ApiVersion, _resolver);
                             ServerInfo serverInfo = await serviceFactory.Bootstrap(_hostManager.Host2);
                             logger.Info("Permanently switched to secondary host {address}", _hostManager.Host2);
                             _activeHost = _hostManager.Host2;
@@ -428,6 +474,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IMaintenance"/> object that provides maintenance services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IMaintenance MaintenanceService => _session.MaintenanceService;
 
             /// <summary>
@@ -436,6 +483,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IRouting"/> object that provides routing services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IRouting RoutingService => _session.RoutingService;
 
             /// <summary>
@@ -444,6 +492,7 @@ namespace o2g
             /// <value>
             /// A <see cref="ITelephony"/> object that provides telephony services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ITelephony TelephonyService => _session.TelephonyService;
 
             /// <summary>
@@ -452,6 +501,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IEventSummary"/> object that provides event summary services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IEventSummary EventSummaryService => _session.EventSummaryService;
 
             /*
@@ -470,6 +520,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IMessaging"/> object that provides messaging services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IMessaging MessagingService => _session.MessagingService;
 
             /// <summary>
@@ -478,7 +529,17 @@ namespace o2g
             /// <value>
             /// A <see cref="IUsers"/> object that provides users services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IUsers UsersService => _session.UsersService;
+
+            /// <summary>
+            /// Return the directory service.
+            /// </summary>
+            /// <value>
+            /// A <see cref="IDirectory"/> object that provides directory services.
+            /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: missing license or right.</exception>
+            public IDirectory DirectoryService => _session.DirectoryService;
 
             /// <summary>
             /// Return the pbx management service.
@@ -486,6 +547,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IPbxManagement"/> object that provides pbx management services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IPbxManagement PbxManagementService => _session.PbxManagementService;
 
             /// <summary>
@@ -494,6 +556,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IAnalytics"/> object that provides analytics services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IAnalytics AnalyticsService => _session.AnalyticsService;
 
             /// <summary>
@@ -502,6 +565,7 @@ namespace o2g
             /// <value>
             /// A <see cref="ICommunicationLog"/> object that provides communication log services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICommunicationLog CommunicationLogService => _session.CommunicationLogService;
 
             /// <summary>
@@ -510,6 +574,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IPhoneSetProgramming"/> object that provides phone set programming services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IPhoneSetProgramming PhoneSetProgrammingService => _session.PhoneSetProgrammingService;
 
             /// <summary>
@@ -518,6 +583,7 @@ namespace o2g
             /// <value>
             /// A <see cref="ICallCenterAgent"/> object that provides call center agent services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterAgent CallCenterAgentService => _session.CallCenterAgentService;
 
             /// <summary>
@@ -526,6 +592,7 @@ namespace o2g
             /// <value>
             /// A <see cref="ICallCenterPilot"/> object that provides call center pilot services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterPilot CallCenterPilotService => _session.CallCenterPilotService;
 
             /// <summary>
@@ -534,6 +601,7 @@ namespace o2g
             /// <value>
             /// A <see cref="ICallCenterManagement"/> object that provides call center management services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterManagement CallCenterManagementService => _session.CallCenterManagementService;
 
             /// <summary>
@@ -542,6 +610,7 @@ namespace o2g
             /// <value>
             /// A <see cref="ICallCenterRealtime"/> object that provides call center real time services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterRealtime CallCenterRealtimeService => _session.CallCenterRealtimeService;
 
             /// <summary>
@@ -550,6 +619,7 @@ namespace o2g
             /// <value>
             /// A <see cref="IUserManagement"/> object that provides user management services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public IUserManagement UserManagementService => _session.UserManagementService;
 
             /// <summary>
@@ -558,6 +628,7 @@ namespace o2g
             /// <value>
             /// A <see cref="ICallCenterStatistics"/> object that provides call center statistics services.
             /// </value>
+            /// <exception cref="O2GException">The service is not available for this session: it requires another license or an administrator session.</exception>
             public ICallCenterStatistics CallCenterStatisticsService => _session.CallCenterStatisticsService;
 
             /*

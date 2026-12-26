@@ -32,7 +32,7 @@ namespace o2g.Tests.Services
         private static readonly Uri ManagementUri = new("https://fake-o2g/api/ccm");
 
         private CallCenterManagementRest Service() =>
-            DependancyResolver.Resolve(new CallCenterManagementRest(ManagementUri));
+            Resolver.Resolve(new CallCenterManagementRest(ManagementUri));
 
         #region GetPilotsAsync
 
@@ -497,6 +497,20 @@ namespace o2g.Tests.Services
 
             AssertRequest().Uri(
                 $"/api/ccm/1/pilots/3000/calendar/normal/{expectedDayInUrl}/transitions");
+        }
+
+        [Fact]
+        public async Task GetPilotAsync_WithTransferCriteria()
+        {
+            SetupHttpClient("{\"number\":\"3000\",\"possibleTransfer\":true,\"supervisedTransfer\":true}");
+
+            var pilot = await Service().GetPilotAsync(1, "3000", new o2g.Types.TelephonyNS.CallNS.AcdNS.PilotTransferQueryParameters()
+                .SetAgentNumber("1000").SetSupervisedTransfer(false));
+
+            pilot.PossibleTransfer.Should().BeTrue();
+            var request = AssertRequest().Method(HttpMethod.Post);
+            request.Uri(new Uri(ManagementUri + "").AbsolutePath + "/1/pilots/3000");
+            await request.Body("{\"agentNumber\":\"1000\",\"supervisedTransfer\":false}");
         }
 
         #endregion

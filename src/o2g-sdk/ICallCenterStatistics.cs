@@ -59,7 +59,7 @@ namespace o2g
     ///   <item><description>Delete the context and requester when done.</description></item>
     /// </list>
     /// <para>
-    /// Using this service requires a <c>CONTACTCENTER_SERVICE</c> license in CAPEX mode, or a
+    /// Using this service requires a <c>CONTACTCENTER_SVCS</c> license in CAPEX mode, or a
     /// <c>40 api-tel-f</c> subscription in OPEX mode (Purple On Demand).
     /// </para>
     /// </remarks>
@@ -149,6 +149,18 @@ namespace o2g
         /// <returns><see langword="true"/> if the context was successfully deleted; otherwise <see langword="false"/>.</returns>
         /// <seealso cref="CreateContextAsync"/>
         Task<bool> DeleteContextAsync(StatsContext context);
+
+        /// <summary>
+        /// Updates the label, the description and the filter of the specified statistics context.
+        /// </summary>
+        /// <param name="context">The context with its new values. Its filter is mandatory.</param>
+        /// <returns><see langword="true"/> if the context was successfully updated; otherwise <see langword="false"/>.</returns>
+        /// <remarks>
+        /// The contexts returned by <see cref="GetContextAsync"/> and <see cref="GetContextsAsync"/> do not contain their filter:
+        /// set <see cref="StatsContext.Filter"/> before updating them.
+        /// </remarks>
+        /// <seealso cref="CreateContextAsync"/>
+        Task<bool> UpdateContextAsync(StatsContext context);
 
         /// <summary>
         /// Returns statistics for a single day.

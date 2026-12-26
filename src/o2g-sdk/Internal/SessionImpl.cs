@@ -64,14 +64,14 @@ namespace o2g.Internal
     {
         private static readonly NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
 
-        private readonly int _intervalSeconds;
+        private readonly TimeSpan _interval;
         private readonly Func<Task<bool>> _sendKeepAlive;
         private readonly SessionMonitoringPolicy _policy;
         private readonly Action<string> _onSessionLost;
 
-        public KeepAlive(int intervalSeconds, Func<Task<bool>> sendKeepAlive, SessionMonitoringPolicy policy, Action<string> onSessionLost)
+        public KeepAlive(TimeSpan interval, Func<Task<bool>> sendKeepAlive, SessionMonitoringPolicy policy, Action<string> onSessionLost)
         {
-            _intervalSeconds = intervalSeconds;
+            _interval = interval;
             _sendKeepAlive = sendKeepAlive;
             _policy = policy;
             _onSessionLost = onSessionLost;
@@ -79,9 +79,11 @@ namespace o2g.Internal
 
         protected override async Task CancelableRun()
         {
+            TimeSpan delay = _interval;
             while (!Token.IsCancellationRequested)
             {
-                await Task.Delay(TimeSpan.FromSeconds(_intervalSeconds), Token);
+                await Task.Delay(delay, Token);
+                delay = _interval;
 
                 try
                 {
@@ -114,7 +116,10 @@ namespace o2g.Internal
                         return;
                     }
                     if (b.DelayMs > 0)
-                        await Task.Delay(b.DelayMs, Token);
+                    {
+                        // The session is about to expire: do not wait for a full period
+                        delay = TimeSpan.FromMilliseconds(b.DelayMs);
+                    }
                 }
             }
         }
@@ -229,11 +234,14 @@ namespace o2g.Internal
             _sessionLostTcs.TrySetResult(reason);
         }
 
+        // The keep alive is sent before the end of the session validity
+        internal static TimeSpan GetKeepAliveInterval(int timeToLive) => TimeSpan.FromSeconds(Math.Max(1, timeToLive * 0.9));
+
         private void StartKeepAlive()
         {
             ISessions sessionService = serviceFactory.GetSessionsService();
             keepAlive = new(
-                Info.TimeToLive,
+                GetKeepAliveInterval(Info.TimeToLive),
                 () => sessionService.SendKeepAlive(),
                 _policy,
                 SignalSessionLost);
@@ -326,7 +334,7 @@ namespace o2g.Internal
                     // Webhook eventing: queue events from the HTTP handler, dispatch from a background thread
                     BlockingCollection<O2GEventDescriptor> eventQueue = new();
 
-                    _webHookDispatcher = DependancyResolver.Resolve(new ChunkEventDispatcher(eventQueue, null, _policy));
+                    _webHookDispatcher = serviceFactory.Resolver.Resolve(new ChunkEventDispatcher(eventQueue, null, _policy));
                     _webHookDispatcher.Start();
 
                     subscription.WebHook.ConnectProcessor(new WebHookEventProcessor(eventQueue, _policy));
@@ -347,7 +355,7 @@ namespace o2g.Internal
                         chunkUri = UriExtensions.CreateHttps(subscriptionResult.PublicPollingUrl);
                     }
 
-                    chunkEventing = new(chunkUri, null, _policy, SignalSessionLost);
+                    chunkEventing = new(chunkUri, null, _policy, SignalSessionLost, serviceFactory.Resolver);
                     chunkEventing.Start();
 
                     logger.Info("Chunk eventing is started.");

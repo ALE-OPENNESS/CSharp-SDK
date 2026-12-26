@@ -125,7 +125,7 @@ namespace o2g.Internal.Rest
         }
 
 
-        public async Task<List<string>> GetLoginsAsync(int[] nodeIds = null, bool onlyACD = false)
+        public async Task<List<string>> GetLoginsAsync(int[] nodeIds = null, bool onlyACD = false, bool onlyWithExtLogin = false)
         {
             Uri uriGet = new(uri.AbsoluteUri.Replace("/users", "/logins"));
 
@@ -137,6 +137,10 @@ namespace o2g.Internal.Rest
             if (onlyACD)
             {
                 uriGet = uriGet.AppendQuery("onlyACD");
+            }
+            if (onlyWithExtLogin)
+            {
+                uriGet = uriGet.AppendQuery("onlyWithExtLogin");
             }
 
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);

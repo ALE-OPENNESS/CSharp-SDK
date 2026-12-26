@@ -194,6 +194,18 @@ namespace o2g.Types.TelephonyNS.CallNS
         /// Physical phone set device is off the hook
         /// </summary>
         [EnumMember(Value = "LOCKOUT")]
-        Lockout
+        Lockout,
+
+        /// <summary>
+        /// The network cannot be reached.
+        /// </summary>
+        [EnumMember(Value = "NETWORK_NOT_OBTAINABLE")]
+        NetworkNotObtainable,
+
+        /// <summary>
+        /// The call has been hung up before answer.
+        /// </summary>
+        [EnumMember(Value = "NOT_ANSWERED")]
+        NotAnswered
     }
 }

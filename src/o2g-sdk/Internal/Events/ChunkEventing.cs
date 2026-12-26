@@ -87,6 +87,9 @@ namespace o2g.Internal.Events
         private readonly Action<string> _onSessionLost;
         private bool _startupSignalSent = false;
 
+        // Delay before the channel is opened again, when it has been closed normally
+        private const int ReopenDelayMs = 1_000;
+
         public ChunkEventListener(BlockingCollection<O2GEventDescriptor> eventQueue, Uri uri, InfoSemaphore signalReady, SessionMonitoringPolicy policy, Action<string> onSessionLost) : base(eventQueue)
         {
             this.uri = uri;
@@ -200,7 +203,12 @@ namespace o2g.Internal.Events
                             if (b.DelayMs > 0)
                                 await Task.Delay(b.DelayMs, Token);
                         }
-                        // null means clean EOF — reconnect immediately (no policy call)
+                        else
+                        {
+                            // Clean EOF: reconnect without policy call, but never in a tight loop.
+                            // The server keeps the subscription for one minute.
+                            await Task.Delay(ReopenDelayMs, Token);
+                        }
                     }
                     catch (OperationCanceledException) when (Token.IsCancellationRequested)
                     {
@@ -243,11 +251,11 @@ namespace o2g.Internal.Events
         private readonly ChunkEventListener _chunkEventListener = null;
         private readonly ChunkEventDispatcher _chunkEventDispatcher = null;
 
-        public ChunkEventing(Uri chunkUri, OnEvent onEventDelegate, SessionMonitoringPolicy policy, Action<string> onSessionLost)
+        public ChunkEventing(Uri chunkUri, OnEvent onEventDelegate, SessionMonitoringPolicy policy, Action<string> onSessionLost, DependancyResolver resolver)
         {
             BlockingCollection<O2GEventDescriptor> eventQueue = new();
 
-            _chunkEventDispatcher = DependancyResolver.Resolve<ChunkEventDispatcher>(new(eventQueue, onEventDelegate, policy));
+            _chunkEventDispatcher = resolver.Resolve<ChunkEventDispatcher>(new(eventQueue, onEventDelegate, policy));
             _chunkEventListener = new(eventQueue, chunkUri, signalReady, policy, onSessionLost);
         }
 

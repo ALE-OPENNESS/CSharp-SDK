@@ -27,7 +27,7 @@ namespace o2g
     /// <summary>
     /// <c>IMessaging</c> service provides access to user's voice mail box. It's possible using this service to connect
     /// to the voice mail box, retrieve the information and the list of voice mails and manage the mail box.
-    /// Using this service requires having a <b>TELEPHONY_ADVANCED</b> license.
+    /// Using this service requires having a <b>MESSAGING</b> license.
     /// <para>
     /// It's possible to download a voice mail as a wav file, acknowledge (mark as read) a voice mail,
     /// and delete existing messages.

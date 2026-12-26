@@ -35,7 +35,7 @@ namespace o2g.Tests.Services
         private static readonly System.Uri PbxMgmtUri = new("https://fake-o2g/api/pbxmanagement");
 
         private PbxManagementRest Service() =>
-            DependancyResolver.Resolve(new PbxManagementRest(PbxMgmtUri));
+            Resolver.Resolve(new PbxManagementRest(PbxMgmtUri));
 
         #region GetPbxsAsync
 

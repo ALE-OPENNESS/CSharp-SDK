@@ -66,6 +66,28 @@ namespace o2g.Types.CommonNS
             }
 
             /// <summary>
+            /// <c>TypeOfNumber</c> indicates how an external phone number is formatted.
+            /// </summary>
+            [JsonStringEnumMemberConverterOptions(deserializationFailureFallbackValue: TypeOfNumber.Unknown)]
+            public enum TypeOfNumber
+            {
+                /// <summary>
+                /// National number, without the international prefix and the country code.
+                /// </summary>
+                [EnumMember(Value = "NATIONAL")]
+                National,
+                /// <summary>
+                /// International number, including the country code.
+                /// </summary>
+                [EnumMember(Value = "INTERNATIONAL")]
+                International,
+                /// <summary>
+                /// The type of number is unknown.
+                /// </summary>
+                Unknown
+            }
+
+            /// <summary>
             /// The main type of the participant.
             /// </summary>
             /// <value>
@@ -80,6 +102,17 @@ namespace o2g.Types.CommonNS
             /// A <see langword="string"/> that gives this participant sub-type. It can be "pbx", "public", "pre-off-hook", telephony-services", "voicemail", "voice-homepage", "voice-it", "sip".
             /// </value>
             public string SubType { get; set; }
+
+            /// <summary>
+            /// Return whether the number of an external participant is a national or an international number.
+            /// </summary>
+            /// <value>
+            /// A <see cref="TypeOfNumber"/> value, or <see langword="null"/> if the participant is not external or if the O2G server does not provide it.
+            /// </value>
+            /// <remarks>
+            /// Requires O2G 2.8 or later.
+            /// </remarks>
+            public TypeOfNumber? TypeOfExternalNumber { get; set; }
         }
 
         /// <summary>

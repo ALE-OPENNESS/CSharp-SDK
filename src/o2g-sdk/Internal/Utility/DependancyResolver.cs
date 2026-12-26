@@ -24,23 +24,6 @@ namespace o2g.Internal.Utility
 {
     internal class DependancyResolver
     {
-        private static DependancyResolver _instance = null;
-
-        private static DependancyResolver GetInstance()
-        {
-            if (_instance == null)
-            {
-                _instance = new();
-            }
-            return _instance;
-        }
-
-        private DependancyResolver()
-        {
-
-        }
-
-
         private readonly List<Object> singletons = new();
 
         private Object GetAssignable(Type objType)
@@ -69,22 +52,19 @@ namespace o2g.Internal.Utility
         }
 
 
-        private void _RegisterService(Object anObject)
+        internal void RegisterService(Object anObject)
         {
             AssertUtil.NotNull(anObject, "anObject");
 
             if (Exists(anObject.GetType()))
             {
-                throw new InjectionException(string.Format("Injection exception: Given type {1} is already registered", anObject.GetType()));
+                throw new InjectionException(string.Format("Injection exception: Given type {0} is already registered", anObject.GetType()));
             }
 
             singletons.Add(anObject);
         }
 
-        internal static void RegisterService(Object anObject) => GetInstance()._RegisterService(anObject);
-
-
-        private T _Resolve<T>(T anObject)
+        internal T Resolve<T>(T anObject)
         {
             AssertUtil.NotNull(anObject, "anObject");
 
@@ -101,22 +81,13 @@ namespace o2g.Internal.Utility
                     Object single = GetAssignable(fieldType);
                     if (single == null)
                     {
-                        throw new InjectionException(string.Format("Injection exception: Missing object of type {1}", fieldType));
+                        throw new InjectionException(string.Format("Injection exception: Missing object of type {0}", fieldType));
                     }
                     field.SetValue(anObject, single);
                 }
             }
 
             return anObject;
-        }
-
-        internal static T Resolve<T>(T anObject) => GetInstance()._Resolve(anObject);
-        internal static void Reset()
-        {
-            if (_instance != null)
-            {
-                _instance.singletons.Clear();
-            }
         }
     }
 }

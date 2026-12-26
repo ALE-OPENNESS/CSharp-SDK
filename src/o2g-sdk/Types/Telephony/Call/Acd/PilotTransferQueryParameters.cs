@@ -27,7 +27,7 @@ namespace o2g.Types.TelephonyNS.CallNS.AcdNS
     /// </summary>
     /// <example>
     /// <code>
-    /// var params = new PilotTransferQueryParameters()
+    /// var parameters = new PilotTransferQueryParameters()
     ///     .SetAgentNumber("1234")
     ///     .SetPriorityTransfer(true)
     ///     .SetCallProfile(profile);

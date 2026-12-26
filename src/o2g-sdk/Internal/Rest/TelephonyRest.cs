@@ -90,6 +90,7 @@ namespace o2g.Internal.Rest
         public string DeviceId { get; set; }
         public string AssociateData { get; set; }
         public string HexaBinaryAssociatedData { get; set; }
+        public ACRSkills Skills { get; set; }
     }
 
     class BlindTransferRequest
@@ -153,6 +154,9 @@ namespace o2g.Internal.Rest
     class ACRSkills
     {
         public List<CallProfile.Skill> Skills { get; set; }
+
+        internal static ACRSkills From(CallProfile callProfile)
+            => callProfile == null ? null : new() { Skills = callProfile.ToList() };
     }
 
     class PilotQueryParam
@@ -161,6 +165,14 @@ namespace o2g.Internal.Rest
         public ACRSkills Skills { get; set; }
         public bool? PriorityTransfer { get; set; }
         public bool? SupervisedTransfer { get; set; }
+
+        internal static PilotQueryParam From(PilotTransferQueryParameters parameters) => new()
+        {
+            AgentNumber = parameters.HasAgentNumber ? parameters.AgentNumber : null,
+            PriorityTransfer = parameters.HasPriorityTransferCriteria ? parameters.PriorityTransfer : null,
+            SupervisedTransfer = parameters.HasSupervisedTransferCriteria ? parameters.SupervisedTransfer : null,
+            Skills = ACRSkills.From(parameters.CallProfile)
+        };
     }
 
     class AcdCallParam
@@ -184,6 +196,7 @@ namespace o2g.Internal.Rest
         public string SecretCode { get; set; }
         public string BusinessCode { get; set; }
         public String CallingNumber { get; set; }
+        public bool? SecretIdentity { get; set; }
         public AcdCallParam AcdCall { get; set; }
     }
 
@@ -277,12 +290,22 @@ namespace o2g.Internal.Rest
         }
 
 
-        public async Task<bool> AttachDataAsync(string callRef, string deviceId, CorrelatorData correlatorData)
+        public Task<bool> AttachDataAsync(string callRef, string deviceId, CorrelatorData correlatorData)
+            => AttachDataAsync(callRef, deviceId, correlatorData, null);
+
+        public async Task<bool> AttachDataAsync(string callRef, string deviceId, CorrelatorData correlatorData, CallProfile callProfile)
         {
+            // The correlator data are only optional with a call profile
+            if (callProfile == null)
+            {
+                AssertUtil.NotNull(correlatorData, "correlatorData");
+            }
+
             SendAssociatedDataRequest req = new()
             {
                 DeviceId = AssertUtil.NotNullOrEmpty(deviceId, "deviceId"),
-                HexaBinaryAssociatedData = HexaUtil.FromByteArray(AssertUtil.NotNull(correlatorData, "correlatorData").AsByteArray())
+                HexaBinaryAssociatedData = HexaUtil.FromByteArray(correlatorData?.AsByteArray()),
+                Skills = ACRSkills.From(callProfile)
             };
 
             var json = JsonSerializer.Serialize(req, serializeOptions);
@@ -968,7 +991,10 @@ namespace o2g.Internal.Rest
             return await IsSucceeded(response);
         }
 
-        public async Task<bool> MakeCallAsync(string deviceId, string callee, bool autoAnswer, bool inhibitProgressTone, CorrelatorData correlatorData, string callingNumber, string loginName)
+        public Task<bool> MakeCallAsync(string deviceId, string callee, bool autoAnswer, bool inhibitProgressTone, CorrelatorData correlatorData, string callingNumber, string loginName)
+            => MakeCallAsync(deviceId, callee, autoAnswer, inhibitProgressTone, correlatorData, callingNumber, false, loginName);
+
+        public async Task<bool> MakeCallAsync(string deviceId, string callee, bool autoAnswer, bool inhibitProgressTone, CorrelatorData correlatorData, string callingNumber, bool secretIdentity, string loginName)
         {
             Uri uriPost = uri.Append("calls");
             if (loginName != null)
@@ -983,7 +1009,8 @@ namespace o2g.Internal.Rest
                 AutoAnswer = autoAnswer,
                 InhibitProgressTone = inhibitProgressTone,
                 HexaBinaryAssociatedData = HexaUtil.FromByteArray(correlatorData?.AsByteArray()),
-                CallingNumber = callingNumber
+                CallingNumber = callingNumber,
+                SecretIdentity = secretIdentity ? true : null
             };
 
             var json = JsonSerializer.Serialize(req, serializeOptions);
@@ -1139,6 +1166,54 @@ namespace o2g.Internal.Rest
         }
 
 
+        public async Task<bool> MakePilotOrRSIConsultationCallAsync(string deviceId, string pilot, PilotTransferMode pilotTransferMode = PilotTransferMode.NotForced, CorrelatorData correlatorData = null, CallProfile callProfile = null, string loginName = null)
+        {
+            Uri uriPost = uri.Append("calls");
+            if (loginName != null)
+            {
+                uriPost = uriPost.AppendQuery("loginName", loginName);
+            }
+
+            MakeCallRequest req = new()
+            {
+                DeviceId = AssertUtil.NotNullOrEmpty(deviceId, "deviceId"),
+                Callee = AssertUtil.NotNullOrEmpty(pilot, "pilot"),
+                HexaBinaryAssociatedData = HexaUtil.FromByteArray(correlatorData?.AsByteArray()),
+                AcdCall = new()
+                {
+                    SupervisedTransfer = pilotTransferMode switch
+                    {
+                        PilotTransferMode.ForceSupervised => true,
+                        PilotTransferMode.ForceNotSupervised => false,
+                        _ => null
+                    },
+                    Skills = ACRSkills.From(callProfile)
+                }
+            };
+
+            var json = JsonSerializer.Serialize(req, serializeOptions);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            HttpResponseMessage response = await httpClient.PostAsync(uriPost, content);
+            return await IsSucceeded(response);
+        }
+
+        public async Task<bool> PutDeviceInServiceAsync(string deviceId)
+        {
+            Uri uriPost = uri.Append("devices", AssertUtil.NotNullOrEmpty(deviceId, "deviceId"), "putInService");
+
+            HttpResponseMessage response = await httpClient.PostAsync(uriPost, null);
+            return await IsSucceeded(response);
+        }
+
+        public async Task<bool> PutDeviceOutOfServiceAsync(string deviceId)
+        {
+            Uri uriPost = uri.Append("devices", AssertUtil.NotNullOrEmpty(deviceId, "deviceId"), "putOutOfService");
+
+            HttpResponseMessage response = await httpClient.PostAsync(uriPost, null);
+            return await IsSucceeded(response);
+        }
+
         public async Task<IReadOnlyList<Participant>> GetParticipantsAsync(string callRef, string loginName = null)
         {
             Uri uriGet = uri.Append("calls", AssertUtil.NotNullOrEmpty(callRef, "callRef"), "participants");
@@ -1168,31 +1243,7 @@ namespace o2g.Internal.Rest
 
             if (pilotTransferQueryParameters != null)
             {
-                ACRSkills acrSkills = null;
-                if (pilotTransferQueryParameters.HasCallProfile)
-                {
-                    acrSkills = new()
-                    {
-                        Skills = pilotTransferQueryParameters.CallProfile.ToList()
-                    };
-                }
-
-                PilotQueryParam req = new()
-                {
-                    AgentNumber = pilotTransferQueryParameters.HasAgentNumber
-                    ? pilotTransferQueryParameters.AgentNumber
-                    : null,
-                    
-                    PriorityTransfer = pilotTransferQueryParameters.HasPriorityTransferCriteria
-                    ? pilotTransferQueryParameters.PriorityTransfer
-                    : null,
-
-                    SupervisedTransfer = pilotTransferQueryParameters.HasSupervisedTransferCriteria
-                    ? pilotTransferQueryParameters.SupervisedTransfer
-                    : null,
-
-                    Skills = acrSkills
-                };
+                PilotQueryParam req = PilotQueryParam.From(pilotTransferQueryParameters);
                 var json = JsonSerializer.Serialize(req, serializeOptions);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 

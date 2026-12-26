@@ -17,6 +17,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+using o2g.Types.TelephonyNS.CallNS.AcdNS;
 using o2g.Internal.Types.CallCenterManagementNS;
 using o2g.Internal.Utility;
 using o2g.Types.CallCenterManagementNS;
@@ -84,6 +85,22 @@ namespace o2g.Internal.Rest
                 AssertUtil.NotNullOrEmpty(pilotNumber, "pilotNumber"));
 
             HttpResponseMessage response = await httpClient.GetAsync(uriGet);
+            O2GPilot o2gPilot = await GetResult<O2GPilot>(response);
+            return o2gPilot?.ToPilot();
+        }
+
+        public async Task<Pilot> GetPilotAsync(int nodeId, string pilotNumber, PilotTransferQueryParameters pilotTransferQueryParameters)
+        {
+            Uri uriPost = uri.Append(
+                AssertUtil.AssertPositive(nodeId, "nodeId").ToString(),
+                "pilots",
+                AssertUtil.NotNullOrEmpty(pilotNumber, "pilotNumber"));
+
+            var req = PilotQueryParam.From(AssertUtil.NotNull(pilotTransferQueryParameters, "pilotTransferQueryParameters"));
+            var json = JsonSerializer.Serialize(req, serializeOptions);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            HttpResponseMessage response = await httpClient.PostAsync(uriPost, content);
             O2GPilot o2gPilot = await GetResult<O2GPilot>(response);
             return o2gPilot?.ToPilot();
         }

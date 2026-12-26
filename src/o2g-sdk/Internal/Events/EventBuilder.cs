@@ -190,6 +190,7 @@ namespace o2g.Internal.Events
             EventRegistrar.RegisterEvent(typeof(OnQueueRtiChangedEvent));
             EventRegistrar.RegisterEvent(typeof(OnPGAgentRtiChangedEvent));
             EventRegistrar.RegisterEvent(typeof(OnPGOtherRtiChangedEvent));
+            EventRegistrar.RegisterEvent(typeof(OnAgentPOSRtiChangedEvent));
         }
 
         protected static JsonSerializerOptions serializeOptions = new()

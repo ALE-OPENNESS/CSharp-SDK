@@ -1,4 +1,5 @@
-﻿using o2g.Internal.Events;
+﻿using o2g.Types;
+using o2g.Internal.Events;
 using o2g.Internal.Services;
 using o2g.Internal.Utility;
 using o2g.Utility;
@@ -31,9 +32,14 @@ namespace o2g.Internal.Rest
             return await GetResult<SessionInfo>(response);
         }
 
-        async Task<SessionInfo> ISessions.Open(string applicationName)
+        async Task<SessionInfo> ISessions.Open(string applicationName, SupervisedAccount supervisedAccount)
         {
-            var content = new StringContent(JsonSerializer.Serialize(new { applicationName }), Encoding.UTF8, "application/json");
+            var req = new
+            {
+                applicationName,
+                supervisedAccount = supervisedAccount == null ? null : new { id = supervisedAccount.Id, type = supervisedAccount.Type }
+            };
+            var content = new StringContent(JsonSerializer.Serialize(req, serializeOptions), Encoding.UTF8, "application/json");
             HttpResponseMessage response = await httpClient.PostAsync(uri, content);
             return await GetResult<SessionInfo>(response);
         }

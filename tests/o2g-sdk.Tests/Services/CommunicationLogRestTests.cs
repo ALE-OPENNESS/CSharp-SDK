@@ -35,7 +35,7 @@ namespace o2g.Tests.Services
         private static readonly System.Uri ComLogUri = new("https://fake-o2g/api/comlog");
 
         private CommunicationLogRest Service() =>
-            DependancyResolver.Resolve(new CommunicationLogRest(ComLogUri));
+            Resolver.Resolve(new CommunicationLogRest(ComLogUri));
 
         #region GetComRecordsAsync
 

@@ -175,6 +175,35 @@ namespace o2g
         Task<bool> MakeCallAsync(string deviceId, string callee, bool autoAnswer = true, bool inhibitProgressTone = false, CorrelatorData correlatorData = null, string callingNumber = null, string loginName = null);
 
         /// <summary>
+        /// Initiates a call from the specified device to the specified called number, with the possibility to mask the calling identity.
+        /// </summary>
+        /// <param name="deviceId">
+        /// The device phone number from which the call is placed. If the session is opened by a user,
+        /// this must be one of the user's devices.
+        /// </param>
+        /// <param name="callee">The called phone number.</param>
+        /// <param name="autoAnswer">
+        /// If <see langword="true"/>, the callee is called immediately; if <see langword="false"/>,
+        /// the user's device is called first before placing the call to the callee.
+        /// </param>
+        /// <param name="inhibitProgressTone">
+        /// If <see langword="true"/>, the progress tone is inhibited on the outbound call.
+        /// </param>
+        /// <param name="correlatorData">Correlator data to attach to the call, or <see langword="null"/>.</param>
+        /// <param name="callingNumber">The calling number to present on the public network.</param>
+        /// <param name="secretIdentity">
+        /// <see langword="true"/> to ask the public network to mask the calling identity of an external call.
+        /// It is ignored by O2G if there is no <paramref name="callingNumber"/>.
+        /// </param>
+        /// <param name="loginName">The user login name.</param>
+        /// <returns><see langword="true"/> on success; <see langword="false"/> otherwise.</returns>
+        /// <remarks>
+        /// If the session has been opened for a user, the <c>loginName</c> parameter is ignored,
+        /// but it is mandatory if the session has been opened by an administrator.
+        /// </remarks>
+        Task<bool> MakeCallAsync(string deviceId, string callee, bool autoAnswer, bool inhibitProgressTone, CorrelatorData correlatorData, string callingNumber, bool secretIdentity, string loginName = null);
+
+        /// <summary>
         /// Initiates a private call to the specified callee, identified by a PIN code.
         /// </summary>
         /// <param name="deviceId">
@@ -304,6 +333,32 @@ namespace o2g
         Task<bool> MakePilotOrRSICallAsync(string deviceId, string pilot, bool autoAnswer = true, CorrelatorData correlatorData = null, CallProfile callProfile = null, string loginName = null);
 
         /// <summary>
+        /// Initiates a consultation call from a CCD agent to a CCD pilot or RSI point, with the choice of the transfer mode.
+        /// </summary>
+        /// <param name="deviceId">
+        /// The device phone number from which the call is placed. If the session is opened by a user,
+        /// this must be one of the user's devices.
+        /// </param>
+        /// <param name="pilot">The CCD pilot or RSI point number to call.</param>
+        /// <param name="pilotTransferMode">How the CCD pilot or the RSI point handles the call distribution.</param>
+        /// <param name="correlatorData">Optional correlator data to attach to the call.</param>
+        /// <param name="callProfile">
+        /// The call profile required when the <em>Advanced Call Routing</em> distribution strategy is configured.
+        /// </param>
+        /// <param name="loginName">The user login name.</param>
+        /// <returns><see langword="true"/> on success; <see langword="false"/> otherwise.</returns>
+        /// <remarks>
+        /// <para>
+        /// The choice of the transfer mode requires O2G 2.8 or later.
+        /// </para>
+        /// <para>
+        /// If the session has been opened for a user, the <c>loginName</c> parameter is ignored,
+        /// but it is mandatory if the session has been opened by an administrator.
+        /// </para>
+        /// </remarks>
+        Task<bool> MakePilotOrRSIConsultationCallAsync(string deviceId, string pilot, PilotTransferMode pilotTransferMode = PilotTransferMode.NotForced, CorrelatorData correlatorData = null, CallProfile callProfile = null, string loginName = null);
+
+        /// <summary>
         /// Releases the specified call.
         /// </summary>
         /// <param name="callRef">The call reference.</param>
@@ -355,6 +410,22 @@ namespace o2g
         /// </remarks>
         /// <seealso cref="CorrelatorData"/>
         Task<bool> AttachDataAsync(string callRef, string deviceId, CorrelatorData correlatorData);
+
+        /// <summary>
+        /// Attaches the specified correlator data and call profile to the specified call.
+        /// </summary>
+        /// <param name="callRef">The call reference.</param>
+        /// <param name="deviceId">The device phone number for which the operation is performed.</param>
+        /// <param name="correlatorData">
+        /// The correlator data to attach, limited to 32 bytes. It can be <see langword="null"/> if a call profile is given.
+        /// </param>
+        /// <param name="callProfile">The call profile to attach, or <see langword="null"/>.</param>
+        /// <returns><see langword="true"/> on success; <see langword="false"/> otherwise.</returns>
+        /// <remarks>
+        /// The call profile gives the skills used by the <em>Advanced Call Routing</em> strategy. It requires O2G 2.8 or later.
+        /// </remarks>
+        /// <seealso cref="AttachDataAsync(string, string, CorrelatorData)"/>
+        Task<bool> AttachDataAsync(string callRef, string deviceId, CorrelatorData correlatorData, CallProfile callProfile);
 
         /// <summary>
         /// Transfers the active call to another party without keeping control of the call.
@@ -775,6 +846,30 @@ namespace o2g
         /// <returns><see langword="true"/> on success; <see langword="false"/> otherwise.</returns>
         /// <seealso cref="ParkAsync(string, string, string)"/>
         Task<bool> UnParkAsync(string deviceId, string unParkFrom = null);
+
+        /// <summary>
+        /// Puts the specified device in service.
+        /// </summary>
+        /// <param name="deviceId">The device phone number.</param>
+        /// <returns><see langword="true"/> on success; <see langword="false"/> otherwise.</returns>
+        /// <remarks>
+        /// The change of state is notified by the <see cref="OnDeviceStateModifiedEvent"/> and <see cref="OnUserStateModifiedEvent"/> events.
+        /// Requires O2G 2.8 or later.
+        /// </remarks>
+        /// <seealso cref="PutDeviceOutOfServiceAsync(string)"/>
+        Task<bool> PutDeviceInServiceAsync(string deviceId);
+
+        /// <summary>
+        /// Puts the specified device out of service.
+        /// </summary>
+        /// <param name="deviceId">The device phone number.</param>
+        /// <returns><see langword="true"/> on success; <see langword="false"/> otherwise.</returns>
+        /// <remarks>
+        /// The change of state is notified by the <see cref="OnDeviceStateModifiedEvent"/> and <see cref="OnUserStateModifiedEvent"/> events.
+        /// Requires O2G 2.8 or later.
+        /// </remarks>
+        /// <seealso cref="PutDeviceInServiceAsync(string)"/>
+        Task<bool> PutDeviceOutOfServiceAsync(string deviceId);
 
         /// <summary>
         /// Toggles interphony or hands-free mode on the specified device.

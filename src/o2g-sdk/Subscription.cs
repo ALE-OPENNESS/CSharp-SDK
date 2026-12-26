@@ -16,6 +16,7 @@
 * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
 * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
+using o2g.Events.Users;
 using o2g.Events;
 using o2g.Events.CallCenterAgent;
 using o2g.Events.CallCenterPilot;
@@ -351,7 +352,7 @@ namespace o2g
             /// <para>
             /// The following events associated to the <see cref="ICommunicationLog"/> service are added to the subscription:
             /// <list type="bullet">
-            /// <item><description><see cref="OnAgentRtiChangedEvent"/></description></item>
+            /// <item><description><see cref="OnComRecordCreatedEvent"/></description></item>
             /// <item><description><see cref="OnComRecordModifiedEvent"/></description></item>
             /// <item><description><see cref="OnComRecordsDeletedEvent"/></description></item>
             /// <item><description><see cref="OnComRecordsAckEvent"/></description></item>
@@ -404,7 +405,7 @@ namespace o2g
             /// </list>
             /// </para>
             /// <para>
-            /// Subscribing to the call center agent events requires having a <b>CONTACTCENTER_AGENT</b> license.
+            /// Subscribing to the call center pilot events requires having a <b>CONTACTCENTER_SVCS</b> license.
             /// </para>
             /// </remarks>
             IBuilder AddCallCenterPilotEvents(string[] ids = null);
@@ -424,6 +425,7 @@ namespace o2g
             /// <item><description><see cref="OnQueueRtiChangedEvent"/></description></item>
             /// <item><description><see cref="OnPGAgentRtiChangedEvent"/></description></item>
             /// <item><description><see cref="OnPGOtherRtiChangedEvent"/></description></item>
+            /// <item><description><see cref="OnAgentPOSRtiChangedEvent"/> (from O2G 2.8)</description></item>
             /// </list>
             /// </para>
             /// <para>
@@ -432,6 +434,48 @@ namespace o2g
             /// </para>
             /// </remarks>
             IBuilder AddCallCenterRealtimeEvents();
+
+            /// <summary>
+            /// Add the user events to this subscription.
+            /// </summary>
+            /// <param name="ids">The login names of the users to monitor; <see langword="null"/> for the user who has opened the session.</param>
+            /// <returns>
+            /// The <see cref="IBuilder"/> object to chain the build.
+            /// </returns>
+            /// <remarks>
+            /// <para>
+            /// The following events are added to the subscription:
+            /// <list type="bullet">
+            /// <item><description><see cref="OnUserInfoChangedEvent"/></description></item>
+            /// </list>
+            /// </para>
+            /// <para>
+            /// Subscribing to the user events does not require any license.
+            /// </para>
+            /// </remarks>
+            IBuilder AddUserEvents(string[] ids = null);
+
+            /// <summary>
+            /// Add the user management events to this subscription.
+            /// </summary>
+            /// <param name="ids">The login names of the users to monitor; <see langword="null"/> for all the users.</param>
+            /// <returns>
+            /// The <see cref="IBuilder"/> object to chain the build.
+            /// </returns>
+            /// <remarks>
+            /// <para>
+            /// The following events are added to the subscription:
+            /// <list type="bullet">
+            /// <item><description><see cref="OnUserCreatedEvent"/></description></item>
+            /// <item><description><see cref="OnUserDeletedEvent"/></description></item>
+            /// <item><description><see cref="OnUserInfoChangedEvent"/></description></item>
+            /// </list>
+            /// </para>
+            /// <para>
+            /// The session must have been opened by an administrator.
+            /// </para>
+            /// </remarks>
+            IBuilder AddUserManagementEvents(string[] ids = null);
 
             /// <summary>
             /// Add the call center statistics events to this subscription.
@@ -467,7 +511,7 @@ namespace o2g
             /// </list>
             /// </para>
             /// <para>
-            /// Subscribing to the call center agent events requires having a <b>MANAGEMENT</b> license.
+            /// Subscribing to the pbx management events requires having a <b>MANAGEMENT</b> license.
             /// </para>
             /// </remarks>
             IBuilder AddPbxManagementEvents();
@@ -485,6 +529,12 @@ namespace o2g
             /// <item><description><see cref="OnCtiLinkDownEvent"/></description></item>
             /// <item><description><see cref="OnCtiLinkUpEvent"/></description></item>
             /// <item><description><see cref="OnPbxLoadedEvent"/></description></item>
+            /// <item><description><see cref="OnPbxLinkDownEvent"/></description></item>
+            /// <item><description><see cref="OnPbxLinkUpEvent"/></description></item>
+            /// <item><description><see cref="OnRemoteServerLinkDownEvent"/></description></item>
+            /// <item><description><see cref="OnRemoteServerLinkUpEvent"/></description></item>
+            /// <item><description><see cref="OnServerStartEvent"/>, only with a webhook (see <see cref="SetWebHook(IWebHook)"/>)</description></item>
+            /// <item><description><see cref="OnLicenseExpirationEvent"/></description></item>
             /// </list>
             /// </para>
             /// <para>

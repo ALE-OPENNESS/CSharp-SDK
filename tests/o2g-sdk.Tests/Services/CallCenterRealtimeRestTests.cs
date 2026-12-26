@@ -35,7 +35,7 @@ namespace o2g.Tests.Services
     public class CallCenterRealtimeRestTests : ServiceTestBase
     {
         private CallCenterRealtimeRest Service() =>
-            DependancyResolver.Resolve(new CallCenterRealtimeRest(new Uri("https://fake-o2g/api/acd/rti")));
+            Resolver.Resolve(new CallCenterRealtimeRest(new Uri("https://fake-o2g/api/acd/rti")));
 
         private static T Event<T>(string json) where T : O2GEvent => (T)EventBuilder.Get(json).Event;
 
@@ -193,5 +193,23 @@ namespace o2g.Tests.Services
         }
 
         #endregion
+
+        [Fact]
+        public void AgentPOSRtiChanged_IsRaised()
+        {
+            SetupHttpClient("");
+            OnAgentPOSRtiChangedEvent? received = null;
+            Service().AgentPOSRtiChanged += (_, e) => received = e.Event;
+
+            EventHandlers.Throw(o2g.Internal.Events.EventBuilder.Get(
+                "{\"eventName\":\"OnAgentPOSRtiChanged\",\"name\":\"doe\",\"number\":\"60113\",\"node\":1,\"phoneStateRatio\":[{\"state\":\"Idle\",\"duration\":120},{\"state\":\"AcdConversation\",\"duration\":0}]}"));
+
+            received!.Number.Should().Be("60113");
+            received.Node.Should().Be(1);
+            received.GetDuration(AgentPhoneState.Idle).Should().Be(120);
+            received.GetDuration(AgentPhoneState.AcdConversation).Should().Be(0);
+            received.GetDuration(AgentPhoneState.Pause).Should().BeNull();
+            new OnAgentPOSRtiChangedEvent().GetDuration(AgentPhoneState.Idle).Should().BeNull();
+        }
     }
 }
